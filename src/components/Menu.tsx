@@ -12,6 +12,8 @@ type Props = {
   onClose: () => void;
   /** The Menu/Close button, kept in the Tab loop while the menu is open. */
   toggleRef: React.RefObject<HTMLButtonElement | null>;
+  /** This year, read in the browser (blank until then). */
+  year: number | null;
 };
 
 const items = site.menu;
@@ -23,7 +25,7 @@ function loopDelta(a: number, n: number) {
   return ((((a + n / 2) % n) + n) % n) - n / 2;
 }
 
-export default function Menu({ open, onClose, toggleRef }: Props) {
+export default function Menu({ open, onClose, toggleRef, year }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -33,9 +35,36 @@ export default function Menu({ open, onClose, toggleRef }: Props) {
   const target = useRef(0);
   const [active, setActive] = useState(0);
 
+  // Tablets and phones (991px and under) get a plain scrolling list, no
+  // wheel and no Bible, as on the reference site.
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 991px)");
+    const sync = () => setCompact(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // Set the Bible up quietly once the page has loaded, so opening the menu
+  // does not stall while the model and its pages are prepared.
+  const [warm, setWarm] = useState(false);
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 1500));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => setWarm(true), { timeout: 4000 });
+    return () => cancel(id);
+  }, []);
+
   // ---------- draw the wheel ----------
   useEffect(() => {
     if (!open) return;
+    if (compact) {
+      // The list lays itself out; clear anything the wheel left behind.
+      linkRefs.current.forEach((a) => a?.parentElement?.removeAttribute("style"));
+      pos.current = target.current = 0;
+      return;
+    }
     let raf = 0;
     const draw = () => {
       raf = requestAnimationFrame(draw);
@@ -56,7 +85,7 @@ export default function Menu({ open, onClose, toggleRef }: Props) {
     };
     draw();
     return () => cancelAnimationFrame(raf);
-  }, [open]);
+  }, [open, compact]);
 
   // ---------- move the wheel: mouse wheel, drag, arrow keys ----------
   useEffect(() => {
@@ -108,6 +137,7 @@ export default function Menu({ open, onClose, toggleRef }: Props) {
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (compact && (e.key === "ArrowDown" || e.key === "ArrowUp")) return;
       if (e.key === "ArrowDown") {
         e.preventDefault();
         target.current = Math.round(target.current) + 1;
@@ -135,11 +165,14 @@ export default function Menu({ open, onClose, toggleRef }: Props) {
       }
     };
 
-    root.addEventListener("wheel", onWheel, { passive: false });
-    root.addEventListener("pointerdown", onDown);
-    window.addEventListener("pointermove", onMove);
-    window.addEventListener("pointerup", onUp);
-    root.addEventListener("click", onClickCapture, true);
+    // The list scrolls on its own on small screens; only the keys are ours.
+    if (!compact) {
+      root.addEventListener("wheel", onWheel, { passive: false });
+      root.addEventListener("pointerdown", onDown);
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onUp);
+      root.addEventListener("click", onClickCapture, true);
+    }
     window.addEventListener("keydown", onKey);
     return () => {
       root.removeEventListener("wheel", onWheel);
@@ -149,7 +182,7 @@ export default function Menu({ open, onClose, toggleRef }: Props) {
       root.removeEventListener("click", onClickCapture, true);
       window.removeEventListener("keydown", onKey);
     };
-  }, [open, onClose, toggleRef]);
+  }, [open, onClose, toggleRef, compact]);
 
   // ---------- open: start on Home, lock the page, focus the middle item ----------
   useEffect(() => {
@@ -162,6 +195,7 @@ export default function Menu({ open, onClose, toggleRef }: Props) {
 
   // Tabbing onto an item turns the wheel to it.
   const onItemFocus = (i: number) => {
+    if (compact) return;
     const d = loopDelta(i - target.current, N);
     target.current = Math.round(target.current + d);
   };
@@ -188,7 +222,7 @@ export default function Menu({ open, onClose, toggleRef }: Props) {
       </div>
 
       <div className={s.mark}>
-        {open && <BibleScene turnRef={pos} />}
+        {!compact && (open || warm) && <BibleScene turnRef={pos} />}
         <div className={s.markFade} />
       </div>
 
@@ -202,7 +236,7 @@ export default function Menu({ open, onClose, toggleRef }: Props) {
                     linkRefs.current[i] = el;
                   }}
                   href={item.href}
-                  className={`${s.link} ${i === active ? s.active : ""}`}
+                  className={`${s.link} ${i === (compact ? 0 : active) ? s.active : ""}`}
                   aria-current={item.href === "/" ? "page" : undefined}
                   onFocus={() => onItemFocus(i)}
                   onClick={() => {
@@ -235,6 +269,17 @@ export default function Menu({ open, onClose, toggleRef }: Props) {
               ))}
             </span>
           </div>
+        </div>
+
+        {/* Tablets and phones: the Join Online button (and, on phones,
+            the ©) close the menu, as the header has no room for them. */}
+        <div className={s.foot}>
+          <a href={site.joinOnline} target="_blank" rel="noopener" className={s.footBtn}>
+            Join Online
+          </a>
+          <p className={s.footCopy}>
+            © {year ?? ""} {site.name}.
+          </p>
         </div>
       </div>
     </div>

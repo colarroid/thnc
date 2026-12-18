@@ -117,6 +117,19 @@ function shapeSheet(geo: THREE.BufferGeometry, f: number, lift: number) {
   geo.computeBoundingSphere();
 }
 
+/**
+ * True when WebGL is drawn by the processor, not a graphics card (no driver,
+ * remote desktops, some laptops). Then the scene is drawn more simply.
+ */
+function softwareGraphics() {
+  const gl = document.createElement("canvas").getContext("webgl2") ?? document.createElement("canvas").getContext("webgl");
+  if (!gl) return true;
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return /swiftshader|basic render|llvmpipe|software|microsoft basic/i.test(name);
+}
+
 function disposeMaterial(m: THREE.Material) {
   for (const v of Object.values(m)) if (v instanceof THREE.Texture) v.dispose();
   m.dispose();
@@ -145,12 +158,13 @@ export default function BibleScene({ turnRef, className }: Props) {
       const { pages, psalmsStart } = layoutBible();
 
       // ---------- renderer ----------
-      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      const lite = softwareGraphics();
+      const renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(lite ? 0.7 : Math.min(window.devicePixelRatio, 2));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 0.9;
-      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.enabled = !lite;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.domElement.style.cssText = "display:block;width:100%;height:100%";
       host.appendChild(renderer.domElement);

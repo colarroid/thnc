@@ -308,6 +308,43 @@ function paintText(g: CanvasRenderingContext2D, page: Page, pageNo: number, gutt
   });
 }
 
+const papers: HTMLCanvasElement[] = [];
+
+/** Paper sheets, painted once and shared round the pages (they are costly). */
+function paper(index: number) {
+  const k = ((index % 3) + 3) % 3;
+  if (papers[k]) return papers[k];
+  const c = document.createElement("canvas");
+  c.width = PAGE_W;
+  c.height = PAGE_H;
+  const g = c.getContext("2d")!;
+  const r = rand(k * 7919 + 17);
+  g.fillStyle = "#ece5d4";
+  g.fillRect(0, 0, PAGE_W, PAGE_H);
+  for (let i = 0; i < 26; i++) {
+    const x = r() * PAGE_W;
+    const y = r() * PAGE_H;
+    const rad = 120 + r() * 380;
+    const light = r() > 0.5;
+    const blot = g.createRadialGradient(x, y, 0, x, y, rad);
+    blot.addColorStop(0, light ? `rgba(255,252,244,${0.05 + r() * 0.07})` : `rgba(120,100,70,${0.03 + r() * 0.04})`);
+    blot.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = blot;
+    g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  for (let i = 0; i < 2600; i++) {
+    g.fillStyle = `rgba(100, 80, 50, ${0.012 + r() * 0.025})`;
+    g.fillRect(r() * PAGE_W, r() * PAGE_H, 1 + r() * 6, 1);
+  }
+  const age = g.createRadialGradient(PAGE_W / 2, PAGE_H / 2, PAGE_H * 0.4, PAGE_W / 2, PAGE_H / 2, PAGE_H * 0.85);
+  age.addColorStop(0, "rgba(0,0,0,0)");
+  age.addColorStop(1, "rgba(120, 90, 50, 0.16)");
+  g.fillStyle = age;
+  g.fillRect(0, 0, PAGE_W, PAGE_H);
+  papers[k] = c;
+  return c;
+}
+
 /**
  * Paints page `index` (wrapping round the excerpt). gutterLeft: a right-hand
  * page, spine on its left. mirror: flipped, for a page seen from the back of
@@ -320,7 +357,6 @@ export function drawPage(pages: Page[], index: number, pageNo: number, gutterLef
   c.width = PAGE_W;
   c.height = PAGE_H;
   const g = c.getContext("2d")!;
-  const r = rand(index * 7919 + 17);
 
   if (mirror) {
     g.translate(PAGE_W, 0);
@@ -328,43 +364,32 @@ export function drawPage(pages: Page[], index: number, pageNo: number, gutterLef
   }
 
   // ---- thin Bible paper, lit unevenly like a photograph ----
-  g.fillStyle = "#ece5d4";
-  g.fillRect(0, 0, PAGE_W, PAGE_H);
-  for (let i = 0; i < 26; i++) {
-    const x = r() * PAGE_W;
-    const y = r() * PAGE_H;
-    const rad = 120 + r() * 380;
-    const light = r() > 0.5;
-    const blot = g.createRadialGradient(x, y, 0, x, y, rad);
-    blot.addColorStop(0, light ? `rgba(255,252,244,${0.05 + r() * 0.07})` : `rgba(120,100,70,${0.03 + r() * 0.04})`);
-    blot.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = blot;
-    g.fillRect(0, 0, PAGE_W, PAGE_H);
-  }
-  for (let i = 0; i < 2600; i++) {
-    g.fillStyle = `rgba(100, 80, 50, ${0.012 + r() * 0.025})`;
-    g.fillRect(r() * PAGE_W, r() * PAGE_H, 1 + r() * 6, 1);
-  }
-  const age = g.createRadialGradient(PAGE_W / 2, PAGE_H / 2, PAGE_H * 0.4, PAGE_W / 2, PAGE_H / 2, PAGE_H * 0.85);
-  age.addColorStop(0, "rgba(0,0,0,0)");
-  age.addColorStop(1, "rgba(120, 90, 50, 0.16)");
-  g.fillStyle = age;
-  g.fillRect(0, 0, PAGE_W, PAGE_H);
+  g.drawImage(paper(index), 0, 0);
+
+  // The type is drawn plainly on its own layer, then laid on the paper in
+  // one go with a slight blur. (A blur on every word would take seconds.)
+  const layer = document.createElement("canvas");
+  layer.width = PAGE_W;
+  layer.height = PAGE_H;
+  const lg = layer.getContext("2d")!;
 
   // ---- show-through: the other side of the leaf, faint and reversed ----
   const back = gutterLeft ? index + 1 : index - 1;
+  lg.save();
+  lg.translate(PAGE_W, 0);
+  lg.scale(-1, 1);
+  paintText(lg, at(back), pageNo + (gutterLeft ? 1 : -1), !gutterLeft, back * 31 + 7);
+  lg.restore();
   g.save();
   g.globalAlpha = 0.1;
-  g.filter = "blur(0.8px)";
-  g.translate(PAGE_W, 0);
-  g.scale(-1, 1);
-  paintText(g, at(back), pageNo + (gutterLeft ? 1 : -1), !gutterLeft, back * 31 + 7);
+  g.drawImage(layer, 0, 0);
   g.restore();
 
   // ---- the page itself, ink very slightly soft ----
+  lg.clearRect(0, 0, PAGE_W, PAGE_H);
+  paintText(lg, at(index), pageNo, gutterLeft, index * 31 + 7);
   g.save();
-  g.filter = "blur(0.35px)";
-  paintText(g, at(index), pageNo, gutterLeft, index * 31 + 7);
+  g.drawImage(layer, 0, 0);
   g.restore();
 
   // ---- shade where the page curves down into the spine ----

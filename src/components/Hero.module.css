@@ -100,10 +100,59 @@
 
 .menuBtn {
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.6em;
 }
 
-.join {
+/* Two thin lines, about as tall as the capitals beside them; they cross
+   into an X while the menu is open. */
+.burger {
+  position: relative;
+  flex: 0 0 auto;
+  width: 0.95em;
+  height: 0.5em;
+}
+
+.burger i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transition: top 0.4s cubic-bezier(0.59, 0.23, 0.22, 0.96), transform 0.4s cubic-bezier(0.59, 0.23, 0.22, 0.96);
+}
+
+.burger i:first-child {
+  top: 0;
+}
+
+.burger i:last-child {
+  top: calc(100% - 1px);
+}
+
+.burgerX i:first-child,
+.burgerX i:last-child {
+  top: calc(50% - 0.5px);
+}
+
+.burgerX i:first-child {
+  transform: rotate(45deg) scaleX(0.85);
+}
+
+.burgerX i:last-child {
+  transform: rotate(-45deg) scaleX(0.85);
+}
+
+.join,
+.soundTop {
+  grid-column: 3;
+  grid-row: 1;
   justify-self: end;
+}
+
+.sound.soundTop {
+  display: none;
 }
 
 .logo {
@@ -237,7 +286,7 @@
 }
 
 .scrollWrap.in {
-  opacity: calc(1 - var(--p) * 3);
+  opacity: 1;
 }
 
 .scroll {
@@ -354,21 +403,34 @@
 
 /* ============================== SMALL SCREENS ============================== */
 
+/* Phones: Join Online and the bottom edge give way, as on the reference
+   site; the sound bars sit top right and the © moves into the menu. */
 @media (max-width: 767px) {
   .logo {
     width: 10rem;
-  }
-
-  /* Phones: scroll prompt sits above the © and Sound corners. */
-  .scrollWrap {
-    bottom: 8.4rem;
   }
 
   .top {
     padding-top: 2.4rem;
   }
 
-  .corners {
-    padding-bottom: 2.4rem;
+  .join,
+  .corners,
+  .scrollWrap {
+    display: none;
+  }
+
+  .sound.soundTop {
+    display: flex;
+    align-items: center;
+    height: 1.6rem;
+    margin: 0 -2rem 0 0;
+    padding: 0 2rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .top {
+    padding-top: 1.2rem;
   }
 }

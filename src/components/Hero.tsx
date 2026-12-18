@@ -9,6 +9,7 @@ import Menu from "./Menu";
 import s from "./Hero.module.css";
 
 const LOADER_MS = 1900;
+const SOUND_KEY = "thnc-sound"; // "off" once a visitor turns the sound off
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -19,6 +20,8 @@ export default function Hero() {
   const [loaderGone, setLoaderGone] = useState(false);
   // Read in the browser when the loader ends, so it is always this year.
   const [year, setYear] = useState<number | null>(null);
+  // Sound is on unless the visitor turned it off on an earlier visit.
+  const [soundOn, setSoundOn] = useState(true);
 
   useEffect(() => {
     const seen = sessionStorage.getItem("thnc-intro") === "1";
@@ -33,6 +36,7 @@ export default function Hero() {
       else {
         sessionStorage.setItem("thnc-intro", "1");
         setYear(new Date().getFullYear());
+        setSoundOn(localStorage.getItem(SOUND_KEY) !== "off");
         setLoaded(true);
         window.setTimeout(() => setLoaderGone(true), 900);
       }
@@ -73,19 +77,38 @@ export default function Hero() {
     menuButtonRef.current?.focus();
   }, []);
 
-  // ---------- bottom right: sound ----------
-  const [soundOn, setSoundOn] = useState(false);
+  // ---------- bottom right: sound, on unless the visitor turned it off ----------
   const padRef = useRef<ReturnType<typeof startPad>>(null);
   const toggleSound = () => {
-    if (soundOn) {
+    const next = !soundOn;
+    localStorage.setItem(SOUND_KEY, next ? "on" : "off");
+    setSoundOn(next);
+  };
+
+  // Browsers hold sound back until the visitor first clicks, taps or types,
+  // so the music starts then. (Scrolling does not count.)
+  const soundBtns = useRef<HTMLButtonElement[]>([]);
+  useEffect(() => {
+    if (!loaded) return;
+    if (!soundOn) {
       padRef.current?.stop();
       padRef.current = null;
-      setSoundOn(false);
-    } else {
-      padRef.current = startPad();
-      setSoundOn(Boolean(padRef.current));
+      return;
     }
-  };
+    if (!padRef.current) padRef.current = startPad();
+    const pad = padRef.current;
+    if (!pad || pad.running) return;
+    const wake = (e: Event) => {
+      // A first click on the Sound button itself means "off", not "start".
+      if (soundBtns.current.some((b) => b?.contains(e.target as Node))) return;
+      void pad.resume();
+      unbind();
+    };
+    const events = ["pointerdown", "keydown", "touchend"] as const;
+    const unbind = () => events.forEach((t) => window.removeEventListener(t, wake, true));
+    events.forEach((t) => window.addEventListener(t, wake, true));
+    return unbind;
+  }, [loaded, soundOn]);
   useEffect(() => () => padRef.current?.stop(), []);
 
   // ---------- bottom centre: scroll on ----------
@@ -121,19 +144,42 @@ export default function Hero() {
           aria-controls="site-menu"
           onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
         >
+          <span className={`${s.burger} ${menuOpen ? s.burgerX : ""}`} aria-hidden="true">
+            <i />
+            <i />
+          </span>
           {menuOpen ? "Close" : "Menu"}
         </button>
 
         <Link href="/" className={s.logo} aria-label={`${site.name}, home`} onClick={() => setMenuOpen(false)}>
-          <Image src="/brand/HH-logo-white.png" alt="" width={530} height={240} priority />
+          <Image src="/brand/hn-logo.png" alt="" width={440} height={220} priority />
         </Link>
 
         <a className={`${s.edgeLink} ${s.join}`} href={site.joinOnline} target="_blank" rel="noopener">
           Join Online
         </a>
+
+        {/* Phones: the sound bars move up here, in place of Join Online. */}
+        <button
+          type="button"
+          className={`${s.sound} ${s.soundTop} ${soundOn ? "" : s.soundOff}`}
+          aria-pressed={soundOn}
+          aria-label="Sound"
+          onClick={toggleSound}
+          ref={(el) => {
+            if (el) soundBtns.current[0] = el;
+          }}
+        >
+          <span className={s.bars} aria-hidden="true">
+            <i />
+            <i />
+            <i />
+            <i />
+          </span>
+        </button>
       </header>
 
-      <Menu open={menuOpen} onClose={closeMenu} toggleRef={menuButtonRef} />
+      <Menu open={menuOpen} onClose={closeMenu} toggleRef={menuButtonRef} year={year} />
 
       {/* ---------------- bottom corners (over the hero and the menu) ---------------- */}
       <div className={`${s.corners} ${loaded ? s.in : ""} ${pastHero && !menuOpen ? s.away : ""}`}>
@@ -146,6 +192,9 @@ export default function Hero() {
           aria-pressed={soundOn}
           aria-label="Sound"
           onClick={toggleSound}
+          ref={(el) => {
+            if (el) soundBtns.current[1] = el;
+          }}
         >
           <span className={s.edgeText}>Sound</span>
           <span className={s.bars} aria-hidden="true">

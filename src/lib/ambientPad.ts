@@ -1,7 +1,12 @@
 // A soft, slowly breathing worship pad made in the browser, so the Sound
 // switch works without an audio file. Swap for a recorded track later.
 
-type Pad = { stop: () => void };
+type Pad = {
+  stop: () => void;
+  /** False until the browser lets the page play sound (after a first click). */
+  readonly running: boolean;
+  resume: () => Promise<void>;
+};
 
 const CHORD = [130.81, 196.0, 246.94, 293.66, 329.63]; // C3 G3 B3 D4 E4 (Cmaj9)
 
@@ -46,6 +51,10 @@ export function startPad(): Pad | null {
   });
 
   return {
+    get running() {
+      return ctx.state === "running";
+    },
+    resume: () => ctx.resume(),
     stop() {
       const t = ctx.currentTime;
       master.gain.cancelScheduledValues(t);
