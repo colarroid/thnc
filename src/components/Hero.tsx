@@ -3,21 +3,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { site } from "@/lib/site";
 import { startPad } from "@/lib/ambientPad";
 import Menu from "./Menu";
 import s from "./Hero.module.css";
 
-// three.js only runs in the browser.
-const HeartbeatMark = dynamic(() => import("./HeartbeatMark"), { ssr: false });
-
 const LOADER_MS = 1900;
-const WORD_MS = 2600;
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const progressRef = useRef(0);
 
   // ---------- loader: counts 00 to 100, once per visit ----------
   const [count, setCount] = useState(0);
@@ -47,16 +41,7 @@ export default function Hero() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  // ---------- changing word ----------
-  const [word, setWord] = useState(0);
-  useEffect(() => {
-    if (!loaded) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setWord((w) => (w + 1) % site.heroWords.length), WORD_MS);
-    return () => window.clearInterval(id);
-  }, [loaded]);
-
-  // ---------- scroll progress through the pinned hero ----------
+  // ---------- hide the bottom corners once past the hero ----------
   const [pastHero, setPastHero] = useState(false);
   useEffect(() => {
     const el = sectionRef.current;
@@ -65,10 +50,6 @@ export default function Hero() {
     const update = () => {
       raf = 0;
       const r = el.getBoundingClientRect();
-      const run = r.height - window.innerHeight;
-      const p = run > 0 ? Math.min(Math.max(-r.top / run, 0), 1) : 0;
-      progressRef.current = p;
-      el.style.setProperty("--p", p.toFixed(4));
       setPastHero(r.bottom < window.innerHeight * 0.6);
     };
     const onScroll = () => {
@@ -183,31 +164,11 @@ export default function Hero() {
           <div className={s.bg} aria-hidden="true" />
           <div className={s.shade} aria-hidden="true" />
 
-          <div className={s.mark}>
-            <HeartbeatMark progressRef={progressRef} started={loaded} />
-          </div>
+          <h1 id="hero-title" className="sr-only">
+            {site.name}
+          </h1>
 
-          <div className={s.copy}>
-            <div className={`${s.copyIn} ${loaded ? s.in : ""}`}>
-              <h1 id="hero-title" className="sr-only">
-                {site.name} is a home for {site.heroWords.join(", ").toLowerCase()}.
-              </h1>
-              <p className={s.label} aria-hidden="true">
-                {site.name} is a home for
-              </p>
-              <div className={s.words} aria-hidden="true">
-                {site.heroWords.map((w, i) => (
-                  <span key={w} className={`${s.word} ${i === word ? s.wordOn : ""}`}>
-                    {[...w].map((ch, j) => (
-                      <span key={j} style={{ "--j": j } as React.CSSProperties}>
-                        {ch}
-                      </span>
-                    ))}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
+          {/* Content for the hero goes here. */}
 
           {/* ---------------- bottom centre ---------------- */}
           <div className={`${s.scrollWrap} ${loaded ? s.in : ""}`}>

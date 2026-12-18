@@ -1,24 +1,19 @@
 /* ============================== HERO ============================== */
 
-/* Tall section: the stage stays pinned while it scrolls past, and the
-   scroll drives the 3D mark (via --p, 0 to 1). */
+/* One plain screen. To add the photo, set --hero-image: url("/hero.jpg")
+   on .hero; content for the section goes inside .stage. */
 .hero {
-  --p: 0;
   position: relative;
-  height: 250vh;
-  height: 250svh;
+  height: 100vh;
+  height: 100svh;
 }
 
 .stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+  position: relative;
+  height: 100%;
   overflow: hidden;
 }
 
-/* Plain background. To add the photo later, set
-   --hero-image: url("/hero.jpg") on .hero. */
 .bg {
   position: absolute;
   inset: 0;
@@ -36,89 +31,6 @@
   background:
     linear-gradient(to bottom, rgba(9, 9, 9, 0.75), transparent 22%),
     linear-gradient(to top, rgba(9, 9, 9, 0.85), transparent 30%);
-}
-
-.mark {
-  position: absolute;
-  inset: 0;
-}
-
-/* ---------- headline ---------- */
-.copy {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 15vh;
-  padding: 0 var(--edge);
-  text-align: center;
-  pointer-events: none;
-  /* Follows the scroll directly, with no delay. */
-  opacity: calc(1 - var(--p) * 1.6);
-  transform: translateY(calc(var(--p) * -8rem));
-}
-
-/* Entrance once the loader has gone. */
-.copyIn {
-  opacity: 0;
-  transform: translateY(2.4rem);
-  transition: opacity 1s ease 0.5s, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s;
-}
-
-.copyIn.in {
-  opacity: 1;
-  transform: none;
-}
-
-.label {
-  margin: 0 0 1.2rem;
-  font-family: var(--f-serif);
-  font-size: 5rem;
-  line-height: 1.2;
-  font-weight: 400;
-  color: var(--fg);
-}
-
-.words {
-  display: grid;
-  justify-items: center;
-}
-
-.word {
-  grid-area: 1 / 1;
-  display: inline-flex;
-  overflow: hidden;
-  padding: 0.04em 0 0.12em;
-  font-family: var(--f-serif);
-  font-size: 15rem;
-  line-height: 1;
-  /* Regular: the church's Reckless Neue only comes in this weight, and a
-     browser-faked bold would look smudged. */
-  font-weight: 400;
-  font-synthesis: none;
-  white-space: nowrap;
-  color: var(--red-bright);
-}
-
-.word > span {
-  display: inline-block;
-  transform: translateY(105%);
-  opacity: 0;
-  transition:
-    transform 0.6s cubic-bezier(0.6, 0, 0.4, 1) calc(var(--j) * 28ms),
-    opacity 0.4s ease calc(var(--j) * 28ms);
-}
-
-.wordOn > span {
-  transform: translateY(0);
-  opacity: 1;
-  transition:
-    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.25s + var(--j) * 38ms),
-    opacity 0.5s ease calc(0.25s + var(--j) * 38ms);
-}
-
-/* Words that are leaving go up and out. */
-.word:not(.wordOn) > span {
-  transform: translateY(-105%);
 }
 
 /* ============================== EDGES ============================== */
@@ -443,20 +355,8 @@
 /* ============================== SMALL SCREENS ============================== */
 
 @media (max-width: 767px) {
-  .label {
-    font-size: 2.4rem;
-  }
-
-  .word {
-    font-size: 7.2rem;
-  }
-
   .logo {
     width: 10rem;
-  }
-
-  .copy {
-    bottom: 22vh;
   }
 
   /* Phones: scroll prompt sits above the © and Sound corners. */

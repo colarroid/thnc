@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { site } from "@/lib/site";
 import s from "./Menu.module.css";
 
-const HeartbeatMark = dynamic(() => import("./HeartbeatMark"), { ssr: false });
+const BibleScene = dynamic(() => import("./BibleScene"), { ssr: false });
 
 type Props = {
   open: boolean;
@@ -27,7 +27,6 @@ export default function Menu({ open, onClose, toggleRef }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
-  const zeroProgress = useRef(0);
 
   // pos: the item in the middle, as a float so the wheel glides between items.
   const pos = useRef(0);
@@ -177,18 +176,19 @@ export default function Menu({ open, onClose, toggleRef }: Props) {
       aria-label="Site menu"
       hidden={!open}
     >
-      {/* Faint ring from the logo, filling the right side. */}
-      <svg className={s.bgShape} viewBox="0 0 1000 1000" aria-hidden="true">
-        <path
-          d="M610.3 135.5 A400 400 0 1 1 389.7 135.5 L420.1 241.2 A290 290 0 1 0 579.9 241.2 Z"
-          fill="white"
-          fillOpacity="0.045"
-        />
-        <path d="M470 -400 H530 V560 H470 Z" fill="white" fillOpacity="0.045" />
-      </svg>
+      {/* A giant faint cross, cut off by the right edge. */}
+      <div className={s.bgShape} aria-hidden="true">
+        <svg viewBox="0 0 691 1100" height="100%" fill="none">
+          <path
+            d="M470 -108H640V300H1382V470H640V1208H470V470H150V300H470Z"
+            fill="white"
+            fillOpacity="0.05"
+          />
+        </svg>
+      </div>
 
       <div className={s.mark}>
-        {open && <HeartbeatMark progressRef={zeroProgress} started variant="menu" />}
+        {open && <BibleScene turnRef={pos} />}
         <div className={s.markFade} />
       </div>
 

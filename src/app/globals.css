@@ -135,3 +135,23 @@ button {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Fine grain over the whole site, menu included. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.grain::before {
+  content: "";
+  position: absolute;
+  top: -10rem;
+  left: -10rem;
+  width: calc(100% + 20rem);
+  height: calc(100% + 20rem);
+  background-image: url("/noise.png");
+  opacity: 0.85;
+}

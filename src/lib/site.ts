@@ -22,6 +22,4 @@ export const site = {
     { label: "Give", href: `${CHURCH}/give` },
     { label: "Contact Us", href: `${CHURCH}/contact-us` },
   ],
-  // The changing word in the hero headline.
-  heroWords: ["Worship", "Family", "Purpose", "Hope"],
 } as const;
