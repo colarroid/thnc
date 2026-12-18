@@ -1,0 +1,137 @@
+:root {
+  --bg: #090909;
+  --fg: #ffffff;
+  --muted: rgba(255, 255, 255, 0.62);
+  --txt-body: #9d9d9d;
+  --txt-desc: #7b7878;
+  --line: #232323;
+  --red: #b93a36;
+  --red-bright: #e0504a;
+  --f-serif: var(--font-reckless), var(--font-fraunces), Georgia, serif;
+  --f-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --edge: 6rem;
+  --txt-edge: 1.4rem;
+}
+
+/* Sizes are in rem, and 1rem follows the screen width, so the whole layout
+   scales together (the same steps as the reference site). */
+html {
+  font-size: 0.5208333vw; /* 10px on a 1920px screen */
+}
+
+@media (min-width: 2304px) {
+  html {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 1440px) and (min-width: 991px) {
+  html {
+    font-size: 0.5690909vw;
+  }
+  :root {
+    --txt-edge: 2rem;
+  }
+}
+
+@media (max-width: 991px) {
+  html {
+    font-size: 1.1990408vw;
+  }
+  :root {
+    --edge: 3.2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  html {
+    font-size: 1.9556714vw;
+  }
+  :root {
+    --edge: 2rem;
+    --txt-edge: 1.05rem;
+  }
+}
+
+@media (max-width: 479px) {
+  html {
+    font-size: 2.5445293vw;
+  }
+  :root {
+    --edge: 1.8rem;
+    --txt-edge: 1.3rem;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

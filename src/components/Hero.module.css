@@ -1,0 +1,474 @@
+/* ============================== HERO ============================== */
+
+/* Tall section: the stage stays pinned while it scrolls past, and the
+   scroll drives the 3D mark (via --p, 0 to 1). */
+.hero {
+  --p: 0;
+  position: relative;
+  height: 250vh;
+  height: 250svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Plain background. To add the photo later, set
+   --hero-image: url("/hero.jpg") on .hero. */
+.bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg);
+  background-image: var(--hero-image, none);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Darkens the top and bottom so the edge text always reads. */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(9, 9, 9, 0.75), transparent 22%),
+    linear-gradient(to top, rgba(9, 9, 9, 0.85), transparent 30%);
+}
+
+.mark {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- headline ---------- */
+.copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 15vh;
+  padding: 0 var(--edge);
+  text-align: center;
+  pointer-events: none;
+  /* Follows the scroll directly, with no delay. */
+  opacity: calc(1 - var(--p) * 1.6);
+  transform: translateY(calc(var(--p) * -8rem));
+}
+
+/* Entrance once the loader has gone. */
+.copyIn {
+  opacity: 0;
+  transform: translateY(2.4rem);
+  transition: opacity 1s ease 0.5s, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s;
+}
+
+.copyIn.in {
+  opacity: 1;
+  transform: none;
+}
+
+.label {
+  margin: 0 0 1.2rem;
+  font-family: var(--f-serif);
+  font-size: 5rem;
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--fg);
+}
+
+.words {
+  display: grid;
+  justify-items: center;
+}
+
+.word {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  overflow: hidden;
+  padding: 0.04em 0 0.12em;
+  font-family: var(--f-serif);
+  font-size: 15rem;
+  line-height: 1;
+  /* Regular: the church's Reckless Neue only comes in this weight, and a
+     browser-faked bold would look smudged. */
+  font-weight: 400;
+  font-synthesis: none;
+  white-space: nowrap;
+  color: var(--red-bright);
+}
+
+.word > span {
+  display: inline-block;
+  transform: translateY(105%);
+  opacity: 0;
+  transition:
+    transform 0.6s cubic-bezier(0.6, 0, 0.4, 1) calc(var(--j) * 28ms),
+    opacity 0.4s ease calc(var(--j) * 28ms);
+}
+
+.wordOn > span {
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.25s + var(--j) * 38ms),
+    opacity 0.5s ease calc(0.25s + var(--j) * 38ms);
+}
+
+/* Words that are leaving go up and out. */
+.word:not(.wordOn) > span {
+  transform: translateY(-105%);
+}
+
+/* ============================== EDGES ============================== */
+
+/* Plain Inter text, underlined from the left on hover. */
+.edgeLink,
+.edgeText {
+  font-family: var(--f-body);
+  font-size: var(--txt-edge);
+  line-height: 1.2;
+  font-weight: 400;
+  color: var(--fg);
+}
+
+.edgeLink {
+  position: relative;
+  display: inline-block;
+  padding: 0.4rem 0;
+}
+
+.edgeLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.2rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.edgeLink:hover::after,
+.edgeLink:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.edgeLink:focus-visible {
+  outline: none;
+}
+
+/* ---------- top edge ---------- */
+.top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 3.2rem var(--edge) 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.2s;
+}
+
+.top > * {
+  pointer-events: auto;
+}
+
+.top.in {
+  opacity: 1;
+}
+
+.menuBtn {
+  justify-self: start;
+}
+
+.join {
+  justify-self: end;
+}
+
+.logo {
+  display: block;
+  width: 13rem;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- bottom corners: © and Sound ---------- */
+.corners {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 var(--edge) 3.6rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.corners > * {
+  pointer-events: auto;
+}
+
+.corners.in {
+  opacity: 1;
+}
+
+/* Hidden once the hero has scrolled away (kept while the menu is open). */
+.corners.in.away {
+  opacity: 0;
+}
+
+.corners.away > * {
+  pointer-events: none;
+}
+
+.copyright {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: var(--txt-edge);
+  line-height: 1.2;
+  color: var(--fg);
+}
+
+.sound {
+  display: flex;
+  align-items: flex-end;
+  column-gap: 0.8rem;
+  padding: 1rem;
+  margin: 0 -1rem -1rem 0;
+  transform-origin: 50% 1rem;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.sound:hover {
+  opacity: 1;
+}
+
+.soundOff {
+  opacity: 0.75;
+}
+
+/* Four 1px bars: tall, short, tall, middle. They pulse while sound is on. */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  column-gap: 0.6rem;
+  height: 1.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.bars i {
+  display: block;
+  width: 1px;
+  height: 100%;
+  background: var(--fg);
+  transform-origin: 50% 100%;
+  animation: pulse 1s linear infinite;
+}
+
+.bars i:nth-child(2) {
+  height: 43%;
+  animation-delay: 0.15s;
+}
+
+.bars i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.bars i:nth-child(4) {
+  height: 68%;
+  animation-delay: 0.45s;
+}
+
+.soundOff .bars i {
+  animation-play-state: paused;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.7);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- bottom centre: scroll prompt with a moving shine ---------- */
+.scrollWrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3.6rem;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.8s ease 0.6s;
+}
+
+.scrollWrap.in {
+  opacity: calc(1 - var(--p) * 3);
+}
+
+.scroll {
+  font-family: var(--f-serif);
+  font-size: var(--txt-edge);
+  line-height: 1.2;
+  padding: 0.4rem 0;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(
+    92deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0.2) 5%,
+    #fff 25%,
+    rgba(255, 255, 255, 0.2) 45%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.22) 55%,
+    #fff 75%,
+    rgba(255, 255, 255, 0.2) 95%,
+    rgba(255, 255, 255, 0.16)
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 6s linear infinite;
+}
+
+@keyframes shine {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: -100% 50%;
+  }
+}
+
+/* ============================== LOADER ============================== */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: opacity 0.9s ease, visibility 0.9s;
+}
+
+.loaderDone {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loaderGlow {
+  position: absolute;
+  width: 52rem;
+  height: 52rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(185, 58, 54, 0.28), transparent 65%);
+  filter: blur(10px);
+}
+
+.loaderRings {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+.loaderRings span {
+  grid-area: 1 / 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(224, 80, 74, 0.35);
+  animation: spin 14s linear infinite;
+}
+
+.loaderRings span:nth-child(1) {
+  width: 9.6rem;
+  height: 9.6rem;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.loaderRings span:nth-child(2) {
+  width: 15rem;
+  height: 15rem;
+  animation-direction: reverse;
+}
+
+.loaderRings span:nth-child(3) {
+  width: 22rem;
+  height: 22rem;
+}
+
+.loaderRings span:nth-child(4) {
+  width: 29rem;
+  height: 29rem;
+  border-color: rgba(224, 80, 74, 0.18);
+  animation-direction: reverse;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loaderCount {
+  position: relative;
+  font-family: var(--f-serif);
+  font-size: 4.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+/* ============================== SMALL SCREENS ============================== */
+
+@media (max-width: 767px) {
+  .label {
+    font-size: 2.4rem;
+  }
+
+  .word {
+    font-size: 7.2rem;
+  }
+
+  .logo {
+    width: 10rem;
+  }
+
+  .copy {
+    bottom: 22vh;
+  }
+
+  /* Phones: scroll prompt sits above the © and Sound corners. */
+  .scrollWrap {
+    bottom: 8.4rem;
+  }
+
+  .top {
+    padding-top: 2.4rem;
+  }
+
+  .corners {
+    padding-bottom: 2.4rem;
+  }
+}

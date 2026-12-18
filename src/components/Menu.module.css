@@ -1,0 +1,254 @@
+/* ============================== MENU ============================== */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: var(--bg);
+  touch-action: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.open {
+  opacity: 1;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Faint ring from the logo, bleeding off the right edge. */
+.bgShape {
+  position: absolute;
+  top: -12vh;
+  right: -22vh;
+  height: 124vh;
+  width: 124vh;
+  pointer-events: none;
+}
+
+/* ---------- 3D mark, cut off at the left ---------- */
+.mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 52vw;
+}
+
+.markFade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 15vw;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(9, 9, 9, 0.6), rgba(9, 9, 9, 0));
+}
+
+/* ---------- list + contact ---------- */
+.content {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 47vw;
+  right: var(--edge);
+}
+
+.wheel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 58.6rem;
+  transform: translateY(-50%);
+  overflow: hidden;
+  /* clip, not just hidden: focusing an item must not scroll the list,
+     or the wheel drifts off centre. */
+  overflow: clip;
+  /* The top and bottom of the list fade out (a mask, so the shape behind
+     still shows through). */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 36%, #000 64%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 36%, #000 64%, transparent);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  height: 100%;
+}
+
+.item {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 4.1rem);
+  height: 8.2rem;
+  display: flex;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.link {
+  position: relative;
+  display: inline-block;
+  padding: 0.2rem 0;
+  font-family: var(--f-serif);
+  font-size: 4.8rem;
+  line-height: 1.2;
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--txt-body);
+  transition: color 0.5s;
+  -webkit-user-drag: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--fg);
+}
+
+.link.active {
+  color: var(--red-bright);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+/* "Apply" / "Watch": sits beside the link, centred on its height. */
+.tag {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  margin-left: 1.2rem;
+  white-space: nowrap;
+  font-family: var(--f-body);
+  font-size: 1.8rem;
+  line-height: 1.6;
+  color: var(--fg);
+  opacity: 0.8;
+}
+
+
+.contact {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8rem;
+  display: flex;
+  align-items: flex-start;
+  column-gap: 12rem;
+  padding-top: 4rem;
+  border-top: 1px solid var(--line);
+}
+
+.contactItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.contactLabel {
+  font-family: var(--f-body);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--txt-desc);
+}
+
+.contactRow {
+  display: flex;
+  column-gap: 2.4rem;
+}
+
+.contactLink {
+  font-family: var(--f-serif);
+  font-size: 2rem;
+  line-height: 1.4;
+  color: var(--txt-body);
+  transition: color 0.5s;
+}
+
+.contactLink:hover,
+.contactLink:focus-visible {
+  color: var(--fg);
+}
+
+@media (max-width: 1440px) and (min-width: 991px) {
+  .tag {
+    font-size: 2rem;
+  }
+  .contactLabel {
+    font-size: 1.6rem;
+  }
+  .contactLink {
+    font-size: 2.4rem;
+  }
+}
+
+/* ---------- tablets and phones: list full width, mark behind ---------- */
+@media (max-width: 991px) {
+  .mark {
+    width: 100vw;
+    opacity: 0.35;
+  }
+
+  .content {
+    left: var(--edge);
+  }
+
+  .wheel {
+    top: 44%;
+    height: min(44rem, 54vh);
+  }
+
+  .item {
+    top: calc(50% - 2.8rem);
+    height: 5.6rem;
+  }
+
+  .link {
+    font-size: 3.4rem;
+  }
+
+  .tag {
+    font-size: 1.2rem;
+  }
+
+  .bgShape {
+    right: -50vh;
+  }
+
+  .contact {
+    bottom: 9rem;
+    column-gap: 4rem;
+    flex-wrap: wrap;
+    row-gap: 2rem;
+  }
+
+  .contactLabel {
+    font-size: 1.2rem;
+  }
+
+  .contactLink {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .link {
+    font-size: 3.2rem;
+  }
+}
