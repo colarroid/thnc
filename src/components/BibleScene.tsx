@@ -138,11 +138,19 @@ function disposeMaterial(m: THREE.Material) {
 type Props = {
   /** The menu list's position (a float: 2.5 is half way between items 2 and 3). */
   turnRef: React.RefObject<number>;
+  /** False while the menu is closed: the scene is kept ready but does no work. */
+  active: boolean;
   className?: string;
 };
 
-export default function BibleScene({ turnRef, className }: Props) {
+export default function BibleScene({ turnRef, active, className }: Props) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef(active);
+  const wakeRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    activeRef.current = active;
+    if (active) wakeRef.current();
+  }, [active]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -150,12 +158,23 @@ export default function BibleScene({ turnRef, className }: Props) {
     let disposed = false;
     const cleanups: (() => void)[] = [];
 
+    // Setting up is done in small steps with a breath between each, so the
+    // page never freezes while the Bible is prepared.
+    const breathe = () =>
+      new Promise<void>((r) =>
+        window.requestIdleCallback ? window.requestIdleCallback(() => r(), { timeout: 500 }) : window.setTimeout(r, 30),
+      );
+
     const start = async () => {
       const loader = new GLTFLoader();
       loader.setMeshoptDecoder(MeshoptDecoder);
       const [gltf] = await Promise.all([loader.loadAsync(MODEL_URL), document.fonts.ready]);
       if (disposed) return;
+      await breathe();
+      if (disposed) return;
       const { pages, startPage } = layoutBible();
+      await breathe();
+      if (disposed) return;
 
       // ---------- renderer ----------
       const lite = softwareGraphics();
@@ -181,6 +200,14 @@ export default function BibleScene({ turnRef, className }: Props) {
       const pmrem = new THREE.PMREMGenerator(renderer);
       const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
       scene.environment = envTex;
+      await breathe();
+      if (disposed) {
+        envTex.dispose();
+        pmrem.dispose();
+        renderer.dispose();
+        renderer.domElement.remove();
+        return;
+      }
       scene.environmentIntensity = 0.35;
 
       const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
@@ -337,6 +364,12 @@ export default function BibleScene({ turnRef, className }: Props) {
         renderer.setSize(host.clientWidth, host.clientHeight, false);
       };
       const tick = () => {
+        // Menu closed: stop. Pages still get painted ahead, in idle time.
+        if (!activeRef.current) {
+          raf = 0;
+          paintAhead();
+          return;
+        }
         raf = requestAnimationFrame(tick);
         const p = turnRef.current ?? 0;
         if (p !== last || dirty) {
@@ -369,10 +402,26 @@ export default function BibleScene({ turnRef, className }: Props) {
           texFor(prefetch.shift()!);
         }
       };
-      tick();
+      let idleId = 0;
+      const paintAhead = () => {
+        if (idleId || !prefetch.length || !window.requestIdleCallback) return;
+        idleId = window.requestIdleCallback(() => {
+          idleId = 0;
+          if (disposed || activeRef.current || !prefetch.length) return;
+          texFor(prefetch.shift()!);
+          paintAhead();
+        });
+      };
+      wakeRef.current = () => {
+        if (!raf && !disposed) {
+          dirty = true;
+          tick();
+        }
+      };
 
       cleanups.push(() => {
         cancelAnimationFrame(raf);
+        if (idleId) window.cancelIdleCallback(idleId);
         ro.disconnect();
         scene.traverse((o) => {
           if (o instanceof THREE.Mesh) {
@@ -380,12 +429,38 @@ export default function BibleScene({ turnRef, className }: Props) {
             (Array.isArray(o.material) ? o.material : [o.material]).forEach(disposeMaterial);
           }
         });
+
         cache.forEach((t) => t.dispose());
         envTex.dispose();
         pmrem.dispose();
         renderer.dispose();
         renderer.domElement.remove();
       });
+
+      // The first two pages, then the shaders (in the background where the
+      // browser can), each with a breath, then the first frame.
+      {
+        const s0 = Math.floor((turnRef.current ?? 0) + 1e-4);
+        leftMat.map = texFor(L(s0));
+        await breathe();
+        if (disposed) return;
+        rightMat.map = texFor(R(s0));
+        await breathe();
+        if (disposed) return;
+        try {
+          await renderer.compileAsync(scene, camera);
+        } catch {
+          /* compiled on first draw instead */
+        }
+        if (disposed) return;
+        await breathe();
+        if (disposed) return;
+      }
+      renderer.render(scene, camera);
+      last = turnRef.current ?? 0;
+      dirty = false;
+      prefetch = [R(1), L(1), R(-1), L(-1)].filter((k) => !cache.has(k));
+      tick();
     };
 
     start().catch((err) => console.error("Bible scene failed to load", err));

@@ -82,11 +82,39 @@ export default function Hero() {
 
   // ---------- top left: menu ----------
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuIntent, setMenuIntent] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
     menuButtonRef.current?.focus();
   }, []);
+
+  // ---------- banner film: plays while the hero is on screen ----------
+  // (Paused when scrolled away, in a background tab, or for visitors who
+  // ask for less motion; they see its first frame instead.)
+  const videoRef = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = videoRef.current;
+    const el = sectionRef.current;
+    if (!v || !el || !loaded) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let onScreen = true;
+    const sync = () => {
+      if (onScreen && !document.hidden && !menuOpen) void v.play().catch(() => {});
+      else v.pause();
+    };
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      sync();
+    });
+    io.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [loaded, menuOpen]);
 
   // ---------- bottom right: sound, on unless the visitor turned it off ----------
   const padRef = useRef<ReturnType<typeof startPad>>(null);
@@ -155,50 +183,62 @@ export default function Hero() {
 
       {/* ---------------- top edge (always on screen) ---------------- */}
       <header className={`${s.top} ${loaded ? s.in : ""}`}>
-        <button
-          ref={menuButtonRef}
-          type="button"
-          className={`${s.edgeLink} ${s.menuBtn}`}
-          aria-expanded={menuOpen}
-          aria-controls="site-menu"
-          onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
-        >
-          <span className={`${s.burger} ${menuOpen ? s.burgerX : ""}`} aria-hidden="true">
-            <i />
-            <i />
-          </span>
-          {menuOpen ? "Close" : "Menu"}
-        </button>
-
         <Link href="/" className={s.logo} aria-label={`${site.name}, home`} onClick={() => setMenuOpen(false)}>
           <Image src="/brand/hn-logo.png" alt="" width={440} height={220} priority />
         </Link>
 
-        <a className={`${s.edgeLink} ${s.join}`} href={site.joinOnline} target="_blank" rel="noopener">
-          Join Online
-        </a>
+        {/* Right: Join Online (the sound bars on phones), then Menu. */}
+        <div className={s.actions}>
+          <a className={`${s.edgeLink} ${s.join}`} href={site.joinOnline} target="_blank" rel="noopener">
+            Join Online
+          </a>
 
-        {/* Phones: the sound bars move up here, in place of Join Online. */}
-        <button
-          type="button"
-          className={`${s.sound} ${s.soundTop} ${soundOn ? "" : s.soundOff}`}
-          aria-pressed={soundOn}
-          aria-label="Sound"
-          onClick={toggleSound}
-          ref={(el) => {
-            if (el) soundBtns.current[0] = el;
-          }}
-        >
-          <span className={s.bars} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        </button>
+          {/* Phones: the sound bars move up here, in place of Join Online. */}
+          <button
+            type="button"
+            className={`${s.sound} ${s.soundTop} ${soundOn ? "" : s.soundOff}`}
+            aria-pressed={soundOn}
+            aria-label="Sound"
+            onClick={toggleSound}
+            ref={(el) => {
+              if (el) soundBtns.current[0] = el;
+            }}
+          >
+            <span className={s.bars} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          </button>
+
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className={`${s.edgeLink} ${s.menuBtn}`}
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+            onPointerEnter={() => setMenuIntent(true)}
+            onFocus={() => setMenuIntent(true)}
+          >
+            <span className={`${s.burger} ${menuOpen ? s.burgerX : ""}`} aria-hidden="true">
+              <i />
+              <i />
+            </span>
+            {menuOpen ? "Close" : "Menu"}
+          </button>
+        </div>
       </header>
 
-      <Menu open={menuOpen} onClose={closeMenu} toggleRef={menuButtonRef} year={year} />
+      <Menu
+        open={menuOpen}
+        onClose={closeMenu}
+        toggleRef={menuButtonRef}
+        year={year}
+        ready={loaded}
+        eager={menuIntent}
+      />
 
       {/* ---------------- bottom corners (over the hero and the menu) ---------------- */}
       <div className={`${s.corners} ${loaded ? s.in : ""} ${pastHero && !menuOpen ? s.away : ""}`}>
@@ -228,8 +268,20 @@ export default function Hero() {
       {/* ---------------- hero ---------------- */}
       <section ref={sectionRef} className={s.hero} aria-labelledby="hero-title">
         <div className={s.stage}>
-          {/* Plain background for now: set --hero-image on .hero to add the photo. */}
-          <div className={s.bg} aria-hidden="true" />
+          {/* The banner film, under the site's dark, grainy background. */}
+          <div className={s.bg} aria-hidden="true">
+            <video
+              ref={videoRef}
+              className={s.video}
+              src="/video/hero.mp4"
+              poster="/video/hero-poster.jpg"
+              muted
+              loop
+              playsInline
+              preload="auto"
+            />
+          </div>
+          <div className={s.veil} aria-hidden="true" />
           <div className={s.shade} aria-hidden="true" />
 
           <h1 id="hero-title" className="sr-only">

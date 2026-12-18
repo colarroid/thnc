@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -19,13 +19,6 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-// Backup serif, only seen if Reckless Neue fails to load.
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  axes: ["opsz"],
-});
-
 export const metadata: Metadata = {
   title: "The Hope Nation Church",
   description:
@@ -38,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${reckless.variable} ${inter.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${reckless.variable} ${inter.variable}`}>
       <body>
         {children}
         <div className="grain" aria-hidden="true" />

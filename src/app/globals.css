@@ -7,7 +7,7 @@
   --line: #232323;
   --red: #b93a36;
   --red-bright: #e0504a;
-  --f-serif: var(--font-reckless), var(--font-fraunces), Georgia, serif;
+  --f-serif: var(--font-reckless), Georgia, serif;
   --f-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   --edge: 6rem;
   --txt-edge: 1.4rem;

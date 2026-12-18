@@ -14,6 +14,10 @@ type Props = {
   toggleRef: React.RefObject<HTMLButtonElement | null>;
   /** This year, read in the browser (blank until then). */
   year: number | null;
+  /** The site is showing: the Bible may be prepared in the background. */
+  ready: boolean;
+  /** The visitor is pointing at the Menu button: prepare it now. */
+  eager: boolean;
 };
 
 const items = site.menu;
@@ -25,7 +29,7 @@ function loopDelta(a: number, n: number) {
   return ((((a + n / 2) % n) + n) % n) - n / 2;
 }
 
-export default function Menu({ open, onClose, toggleRef, year }: Props) {
+export default function Menu({ open, onClose, toggleRef, year, ready, eager }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -48,13 +52,20 @@ export default function Menu({ open, onClose, toggleRef, year }: Props) {
 
   // Set the Bible up quietly once the page has loaded, so opening the menu
   // does not stall while the model and its pages are prepared.
+  // (Not during the loading screen: it waits until the site is showing.)
   const [warm, setWarm] = useState(false);
   useEffect(() => {
-    const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 1500));
-    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
-    const id = idle(() => setWarm(true), { timeout: 4000 });
-    return () => cancel(id);
-  }, []);
+    if (!ready) return;
+    let idleId = 0;
+    const timer = window.setTimeout(() => {
+      if (window.requestIdleCallback) idleId = window.requestIdleCallback(() => setWarm(true), { timeout: 3000 });
+      else setWarm(true);
+    }, 1200);
+    return () => {
+      window.clearTimeout(timer);
+      if (idleId) window.cancelIdleCallback(idleId);
+    };
+  }, [ready]);
 
   // ---------- draw the wheel ----------
   useEffect(() => {
@@ -222,7 +233,7 @@ export default function Menu({ open, onClose, toggleRef, year }: Props) {
       </div>
 
       <div className={s.mark}>
-        {!compact && (open || warm) && <BibleScene turnRef={pos} />}
+        {!compact && (open || warm || eager) && <BibleScene turnRef={pos} active={open} />}
         <div className={s.markFade} />
       </div>
 
