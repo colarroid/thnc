@@ -2,16 +2,95 @@
 
 /* One screen: the banner film under the site's dark, grainy background.
    Content for the section goes inside .stage. */
+/* Twice the screen tall: the stage stays pinned for the first screen of
+   scrolling, while the title rises in, then the hero scrolls away. */
 .hero {
+  --p: 0;
   position: relative;
-  height: 100vh;
-  height: 100svh;
+  height: 200vh;
+  height: 200svh;
 }
 
 .stage {
-  position: relative;
-  height: 100%;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
   overflow: hidden;
+}
+
+/* ---------- title: two lines, each rising out of its own mask ---------- */
+.titleBlock {
+  position: absolute;
+  top: 50%;
+  left: var(--edge);
+  right: var(--edge);
+  transform: translateY(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-schabo), "Arial Narrow", sans-serif;
+  font-weight: 400;
+  font-size: 14rem;
+  line-height: 1;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--fg);
+  pointer-events: none;
+}
+
+.titleLine {
+  display: block;
+  overflow: hidden;
+  /* Room for the glyphs that sit a touch outside the line box. */
+  padding: 0.04em 0;
+  margin: -0.04em 0;
+}
+
+.titleLine > span {
+  display: block;
+  --l: clamp(0, (var(--p) - 0.04) / 0.4, 1);
+  transform: translateY(calc((1 - var(--l)) * 110%));
+  opacity: calc(0.2 + var(--l) * 0.8);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.35s ease;
+}
+
+.titleLine + .titleLine > span {
+  --l: clamp(0, (var(--p) - 0.14) / 0.4, 1);
+}
+
+/* The line under the title, in the serif of the reference site's headline. */
+.tagline {
+  margin: 2.4rem 0 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 3.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.tagline .titleLine > span {
+  --l: clamp(0, (var(--p) - 0.24) / 0.4, 1);
+}
+
+.title em {
+  font-style: normal;
+  color: #d40027;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleLine > span,
+  .titleLine + .titleLine > span,
+  .tagline .titleLine > span {
+    --l: 1;
+    transition: none;
+  }
 }
 
 .bg {
@@ -305,6 +384,11 @@
   opacity: 1;
 }
 
+/* The prompt steps aside as the title arrives. */
+.scrollWrap .scroll {
+  opacity: clamp(0, 1 - var(--p) * 5, 1);
+}
+
 .scroll {
   font-family: var(--f-serif);
   font-size: var(--txt-edge);
@@ -437,6 +521,17 @@
 
 /* Tablets: the rem grows faster here than the screen, so the logo and the
    sound bars are brought back down to size. */
+@media (max-width: 991px) {
+  .title {
+    font-size: 8rem;
+  }
+
+  .tagline {
+    margin-top: 1.6rem;
+    font-size: 2.2rem;
+  }
+}
+
 @media (min-width: 768px) and (max-width: 991px) {
   .logo {
     width: 9.5rem;
@@ -469,6 +564,15 @@
     column-gap: 2.4rem;
   }
 
+  .title {
+    font-size: 5.4rem;
+  }
+
+  .tagline {
+    margin-top: 1.2rem;
+    font-size: 1.6rem;
+  }
+
   .sound.soundTop {
     display: flex;
     align-items: center;
@@ -481,5 +585,9 @@
 @media (max-width: 479px) {
   .top {
     padding-top: 1.2rem;
+  }
+
+  .title {
+    font-size: 5.2rem;
   }
 }

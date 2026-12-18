@@ -13,6 +13,15 @@ const reckless = localFont({
   display: "swap",
 });
 
+// The hero title face, as on thehopenation.church (served from this site too).
+const schabo = localFont({
+  src: "./fonts/Schabo.woff2",
+  weight: "400",
+  style: "normal",
+  variable: "--font-schabo",
+  display: "swap",
+});
+
 // Body and UI text.
 const inter = Inter({
   variable: "--font-inter",
@@ -31,7 +40,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${reckless.variable} ${inter.variable}`}>
+    <html lang="en" className={`${reckless.variable} ${schabo.variable} ${inter.variable}`}>
       <body>
         {children}
         <div className="grain" aria-hidden="true" />

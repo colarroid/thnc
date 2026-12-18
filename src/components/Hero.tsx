@@ -56,7 +56,9 @@ export default function Hero() {
     };
   }, []);
 
-  // ---------- hide the bottom corners once past the hero ----------
+  // ---------- the hero holds still while scrolled: --p runs 0 to 1 ----------
+  // (It drives the title reveal in CSS. The bottom corners hide once the
+  // hero has gone by.)
   const [pastHero, setPastHero] = useState(false);
   useEffect(() => {
     const el = sectionRef.current;
@@ -65,6 +67,9 @@ export default function Hero() {
     const update = () => {
       raf = 0;
       const r = el.getBoundingClientRect();
+      const run = r.height - window.innerHeight;
+      const p = run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
+      el.style.setProperty("--p", p.toFixed(4));
       setPastHero(r.bottom < window.innerHeight * 0.6);
     };
     const onScroll = () => {
@@ -288,7 +293,24 @@ export default function Hero() {
             {site.name}
           </h1>
 
-          {/* Content for the hero goes here. */}
+          {/* Rises into view as the visitor scrolls, while the hero holds still. */}
+          <div className={s.titleBlock}>
+            <p className={s.title}>
+              <span className={s.titleLine}>
+                <span>Redefining the</span>
+              </span>
+              <span className={s.titleLine}>
+                <span>
+                  <em>Worship</em> Experience.
+                </span>
+              </span>
+            </p>
+            <p className={s.tagline}>
+              <span className={s.titleLine}>
+                <span>A church for all, where no one is left behind.</span>
+              </span>
+            </p>
+          </div>
 
           {/* ---------------- bottom centre ---------------- */}
           <div className={`${s.scrollWrap} ${loaded ? s.in : ""}`}>
