@@ -5,16 +5,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { startPad } from "@/lib/ambientPad";
+import { trackLoading } from "@/lib/siteProgress";
 import Menu from "./Menu";
 import s from "./Hero.module.css";
 
-const LOADER_MS = 1900;
+const LOADER_END = 99; // the count stops here and the site is revealed
+const RING_R = 49.5; // progress ring, drawn on the inner circle (viewBox 100)
+const RING_LEN = 2 * Math.PI * RING_R;
 const SOUND_KEY = "thnc-sound"; // "off" once a visitor turns the sound off
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
 
-  // ---------- loader: counts 00 to 100, once per visit ----------
+  // ---------- loader: the share of the site loaded, 00 to 99, then the site shows ----------
   const [count, setCount] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [loaderGone, setLoaderGone] = useState(false);
@@ -24,25 +27,33 @@ export default function Hero() {
   const [soundOn, setSoundOn] = useState(true);
 
   useEffect(() => {
-    const seen = sessionStorage.getItem("thnc-intro") === "1";
+    // The number and the circle both show how much of the site has really
+    // loaded. They run smoothly up to it (never past it) and stop at 99.
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const duration = seen || reduce ? 350 : LOADER_MS;
-    const start = performance.now();
+    let real = 0;
+    const stopTracking = trackLoading((f) => (real = f));
+    let shown = 0;
     let raf = 0;
-    const step = (now: number) => {
-      const t = Math.min((now - start) / duration, 1);
-      setCount(Math.round((1 - Math.pow(1 - t, 2.2)) * 100));
-      if (t < 1) raf = requestAnimationFrame(step);
-      else {
-        sessionStorage.setItem("thnc-intro", "1");
-        setYear(new Date().getFullYear());
-        setSoundOn(localStorage.getItem(SOUND_KEY) !== "off");
-        setLoaded(true);
-        window.setTimeout(() => setLoaderGone(true), 900);
+    const step = () => {
+      const target = real * LOADER_END;
+      if (reduce) shown = target;
+      else if (shown < target) shown = Math.min(target, shown + Math.max(0.3, (target - shown) * 0.08));
+      setCount(Math.floor(shown + 1e-6));
+      if (shown < LOADER_END) {
+        raf = requestAnimationFrame(step);
+        return;
       }
+      stopTracking();
+      setYear(new Date().getFullYear());
+      setSoundOn(localStorage.getItem(SOUND_KEY) !== "off");
+      setLoaded(true);
+      window.setTimeout(() => setLoaderGone(true), 900);
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      stopTracking();
+    };
   }, []);
 
   // ---------- hide the bottom corners once past the hero ----------
@@ -130,6 +141,14 @@ export default function Hero() {
             <span />
             <span />
           </div>
+          {/* Fills clockwise from the top: the same share of the circle as the count (50 = half). */}
+          <svg className={s.loaderProgress} viewBox="0 0 100 100">
+            <path
+              d={`M50 ${50 - RING_R} A${RING_R} ${RING_R} 0 1 1 49.99 ${50 - RING_R}`}
+              strokeDasharray={RING_LEN}
+              strokeDashoffset={RING_LEN * (1 - count / 100)}
+            />
+          </svg>
           <div className={s.loaderCount}>{String(count).padStart(2, "0")}</div>
         </div>
       )}

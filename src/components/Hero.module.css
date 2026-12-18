@@ -393,6 +393,22 @@
   }
 }
 
+/* Same size as the inner circle, so it traces its outline. */
+.loaderProgress {
+  position: absolute;
+  width: 9.6rem;
+  height: 9.6rem;
+  overflow: visible;
+}
+
+.loaderProgress path {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: butt;
+}
+
 .loaderCount {
   position: relative;
   font-family: var(--f-serif);
