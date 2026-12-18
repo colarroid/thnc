@@ -50,7 +50,7 @@ const D = MODEL_PAGE_D * S;
 const SEGS = 48; // pieces across a page, for the curl
 const ROWS = 6; // pieces head to tail
 const LEAD = 0.65; // how far the outer edge leads the turn (the curl)
-const FIRST_PAGE_NO = 613; // printed number of the first page of Psalms
+const FIRST_PAGE_NO = 1113; // printed number of the first page of Psalms
 
 /** Height of the right-hand page at u (0 at the spine, 1 at the fore-edge). */
 function pageHeight(u: number) {
@@ -155,12 +155,18 @@ export default function BibleScene({ turnRef, className }: Props) {
       loader.setMeshoptDecoder(MeshoptDecoder);
       const [gltf] = await Promise.all([loader.loadAsync(MODEL_URL), document.fonts.ready]);
       if (disposed) return;
-      const { pages, psalmsStart } = layoutBible();
+      const { pages, startPage } = layoutBible();
 
       // ---------- renderer ----------
       const lite = softwareGraphics();
       const renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: "high-performance" });
-      renderer.setPixelRatio(lite ? 0.7 : Math.min(window.devicePixelRatio, 2));
+      // Full sharpness, up to 2x. Without a graphics card, turning pages are
+      // drawn at 70% (fast), then redrawn sharp once the book is still.
+      // (Drawn a little larger than the screen when still: smooths the edges
+      // that the lighter mode cannot.)
+      const sharpRatio = lite ? Math.min(window.devicePixelRatio * 1.6, 2) : Math.min(window.devicePixelRatio, 2);
+      const movingRatio = lite ? 0.7 : sharpRatio;
+      renderer.setPixelRatio(movingRatio);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 0.9;
@@ -209,6 +215,25 @@ export default function BibleScene({ turnRef, className }: Props) {
         if (/text_pages/.test(o.name)) o.visible = false;
         o.castShadow = true;
         o.receiveShadow = true;
+        // Tune the model's materials to look as they do in its own preview:
+        // near-black leather with a soft sheen, and polished gilt edges.
+        const m = o.material as THREE.MeshStandardMaterial;
+        if (!(m instanceof THREE.MeshStandardMaterial)) return;
+        if (m.name === "gold_paint") {
+          m.color.set("#e0a64a");
+          m.metalness = 1;
+          m.roughness = 0.34;
+          m.metalnessMap = null;
+          m.roughnessMap = null;
+          m.envMapIntensity = 3.2;
+        } else if (m.name === "Black_Leather") {
+          m.color.set("#8a7466");
+          m.roughness = 0.62;
+          m.envMapIntensity = 1.6;
+        } else if (/^empastado/.test(m.name)) {
+          m.envMapIntensity = 1.2;
+        }
+        m.needsUpdate = true;
       });
       const level = new THREE.Group();
       level.rotation.x = MODEL_TILT;
@@ -221,9 +246,9 @@ export default function BibleScene({ turnRef, className }: Props) {
 
       // ---------- page textures, painted when first needed ----------
       // Spread s shows page L(s) on the left and R(s) on the right; spread 0
-      // opens on the first page of Psalms.
-      const L = (s: number) => psalmsStart + 2 * s - 1;
-      const R = (s: number) => psalmsStart + 2 * s;
+      // opens on the first page of St. John.
+      const L = (s: number) => startPage + 2 * s - 1;
+      const R = (s: number) => startPage + 2 * s;
       const cache = new Map<number, THREE.CanvasTexture>();
       const texFor = (k: number) => {
         let t = cache.get(k);
@@ -232,9 +257,9 @@ export default function BibleScene({ turnRef, className }: Props) {
           cache.set(k, t); // most recently used last
           return t;
         }
-        const isRight = (k - psalmsStart) % 2 === 0;
+        const isRight = (k - startPage) % 2 === 0;
         // A left-hand page is the back of a sheet, so it is painted mirrored.
-        t = new THREE.CanvasTexture(drawPage(pages, k, FIRST_PAGE_NO + (k - psalmsStart), isRight, !isRight));
+        t = new THREE.CanvasTexture(drawPage(pages, k, FIRST_PAGE_NO + (k - startPage), isRight, !isRight));
         t.colorSpace = THREE.SRGBColorSpace;
         t.anisotropy = maxAniso;
         cache.set(k, t);
@@ -304,10 +329,22 @@ export default function BibleScene({ turnRef, className }: Props) {
       let last = NaN;
       let prefetch: number[] = [];
       let raf = 0;
+      let sharp = !lite;
+      let movedAt = 0;
+      const setRatio = (r: number) => {
+        if (renderer.getPixelRatio() === r) return;
+        renderer.setPixelRatio(r);
+        renderer.setSize(host.clientWidth, host.clientHeight, false);
+      };
       const tick = () => {
         raf = requestAnimationFrame(tick);
         const p = turnRef.current ?? 0;
         if (p !== last || dirty) {
+          if (lite) {
+            setRatio(movingRatio);
+            sharp = false;
+            movedAt = performance.now();
+          }
           last = p;
           dirty = false;
           const s = Math.floor(p + 1e-4);
@@ -322,6 +359,11 @@ export default function BibleScene({ turnRef, className }: Props) {
           leaf.visible = f > 0;
           renderer.render(scene, camera);
           prefetch = [R(s + 1), L(s + 1), R(s - 1), L(s - 1), L(s + 2), R(s + 2)].filter((k) => !cache.has(k));
+        } else if (!sharp && performance.now() - movedAt > 220) {
+          // Still for a moment: one sharp frame.
+          sharp = true;
+          setRatio(sharpRatio);
+          renderer.render(scene, camera);
         } else if (prefetch.length) {
           // Paint one upcoming page per quiet frame, so turning never stalls.
           texFor(prefetch.shift()!);
