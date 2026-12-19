@@ -1,14 +1,34 @@
 /* ============================== HERO ============================== */
 
-/* One screen: the banner film under the site's dark, grainy background.
-   Content for the section goes inside .stage. */
-/* Twice the screen tall: the stage stays pinned for the first screen of
-   scrolling, while the title rises in, then the hero scrolls away. */
+/* The banner film sits still behind the whole section (.backdrop). Over
+   it, the opening holds for a screen of scrolling while it fades out and
+   the film goes dark (--h, 0 to 1, set from Hero.tsx); then the
+   introduction scrolls up over the dark film until the section ends. */
 .hero {
-  --p: 0;
+  --h: 0;
   position: relative;
-  height: 200vh;
-  height: 200svh;
+}
+
+.backdrop {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Everything in front starts back at the top, over the backdrop. */
+.front {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
+
+/* Short enough that the introduction starts rising while the opening is
+   still fading: one continuous move, no empty screen between. */
+.opening {
+  height: 125vh;
+  height: 125svh;
 }
 
 .stage {
@@ -17,16 +37,28 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  opacity: clamp(0, 1 - var(--h) * 1.6, 1);
+  transform: translateY(calc(var(--h) * -6rem));
+  will-change: opacity, transform;
 }
 
-/* ---------- title: two lines, each rising out of its own mask ---------- */
+/* The film fades to the site's near-black as the opening goes: fully dark
+   by the time the introduction arrives. */
+.dark {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: var(--h);
+}
+
+/* ---------- title: each line rises out of its own mask, in turn ---------- */
 .titleBlock {
   position: absolute;
   top: 50%;
   left: var(--edge);
   right: var(--edge);
   transform: translateY(-50%);
-  text-align: center;
+  text-align: left;
   pointer-events: none;
 }
 
@@ -37,9 +69,7 @@
   font-size: 14rem;
   line-height: 1;
   text-transform: uppercase;
-  text-align: center;
   color: var(--fg);
-  pointer-events: none;
 }
 
 .titleLine {
@@ -52,16 +82,25 @@
 
 .titleLine > span {
   display: block;
-  --l: clamp(0, (var(--p) - 0.04) / 0.4, 1);
-  transform: translateY(calc((1 - var(--l)) * 110%));
-  opacity: calc(0.2 + var(--l) * 0.8);
-  transition:
-    transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
-    opacity 0.35s ease;
+  transform: translateY(110%);
+  transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.titleLine + .titleLine > span {
-  --l: clamp(0, (var(--p) - 0.14) / 0.4, 1);
+.titleBlock.in .titleLine > span {
+  transform: none;
+}
+
+/* Staggered: first line, second line, then the tagline. */
+.titleBlock.in .title .titleLine:first-child > span {
+  transition-delay: 0.35s;
+}
+
+.titleBlock.in .title .titleLine + .titleLine > span {
+  transition-delay: 0.5s;
+}
+
+.titleBlock.in .tagline .titleLine > span {
+  transition-delay: 0.75s;
 }
 
 /* The line under the title, in the serif of the reference site's headline. */
@@ -75,20 +114,14 @@
   color: var(--fg);
 }
 
-.tagline .titleLine > span {
-  --l: clamp(0, (var(--p) - 0.24) / 0.4, 1);
-}
-
 .title em {
   font-style: normal;
   color: #d40027;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .titleLine > span,
-  .titleLine + .titleLine > span,
-  .tagline .titleLine > span {
-    --l: 1;
+  .titleLine > span {
+    transform: none;
     transition: none;
   }
 }
@@ -171,23 +204,51 @@
 }
 
 /* ---------- top edge ---------- */
+/* --top-y: where the logo and links sit from the top. The frame reaches
+   --fp beyond them on every side, so it can turn into a bar without
+   moving them. */
 .top {
+  --top-y: 3.2rem;
+  --fp: 1.2rem;
+  --fx: 3.6rem;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 60;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 3.2rem var(--edge) 0;
+  padding: calc(var(--top-y) - var(--fp)) calc(var(--edge) - var(--fp)) 0;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.8s ease 0.2s;
 }
 
-.top > * {
+.frame {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--fp);
+  border: 1px solid transparent;
+  background-color: rgba(23, 23, 23, 0);
+  transition:
+    padding 0.55s cubic-bezier(0.22, 0.8, 0.24, 1),
+    background-color 0.4s,
+    border-color 0.4s,
+    backdrop-filter 0.4s,
+    -webkit-backdrop-filter 0.4s;
+}
+
+.frame > * {
   pointer-events: auto;
+}
+
+/* Scrolled: translucent dark glass with a hairline edge. */
+.scrolled .frame {
+  /* More room inside, left and right: the logo and links ease inward. */
+  padding-inline: var(--fx);
+  background-color: rgba(23, 23, 23, 0.7);
+  border-color: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 
 .top.in {
@@ -384,11 +445,6 @@
   opacity: 1;
 }
 
-/* The prompt steps aside as the title arrives. */
-.scrollWrap .scroll {
-  opacity: clamp(0, 1 - var(--p) * 5, 1);
-}
-
 .scroll {
   font-family: var(--f-serif);
   font-size: var(--txt-edge);
@@ -455,11 +511,21 @@
   place-items: center;
 }
 
+/* As on the reference site: the rings grow out from the centre one after
+   another, overshoot and settle; the outer three then breathe in and out
+   (the outermost the most) while they slowly turn; when loading ends they
+   draw back in and fade. Spin uses transform, the pulse uses scale, so
+   the two run together. */
 .loaderRings span {
+  --pulse: 0.85;
+  --d: 0s;
   grid-area: 1 / 1;
   border-radius: 50%;
   border: 1px dashed rgba(224, 80, 74, 0.35);
-  animation: spin 14s linear infinite;
+  animation:
+    spin 40s linear infinite,
+    ringIn 1.3s cubic-bezier(0.22, 0.61, 0.36, 1) var(--d) backwards,
+    ringPulse 2.4s ease-in-out calc(var(--d) + 1.5s) infinite;
 }
 
 .loaderRings span:nth-child(1) {
@@ -467,24 +533,93 @@
   height: 9.6rem;
   border-style: solid;
   border-color: rgba(255, 255, 255, 0.18);
+  /* The progress arc traces this one, so it holds still once grown. */
+  animation: ringIn 1.3s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
 
 .loaderRings span:nth-child(2) {
+  --pulse: 0.87;
+  --d: 0.12s;
   width: 15rem;
   height: 15rem;
-  animation-direction: reverse;
+  animation-direction: reverse, normal, normal;
 }
 
 .loaderRings span:nth-child(3) {
+  --pulse: 0.81;
+  --d: 0.24s;
   width: 22rem;
   height: 22rem;
 }
 
 .loaderRings span:nth-child(4) {
+  --pulse: 0.76;
+  --d: 0.36s;
   width: 29rem;
   height: 29rem;
   border-color: rgba(224, 80, 74, 0.18);
-  animation-direction: reverse;
+  animation-direction: reverse, normal, normal;
+}
+
+.loaderDone .loaderRings span {
+  animation: ringOut 0.7s cubic-bezier(0.55, 0, 0.45, 1) forwards;
+}
+
+/* The glow breathes with the rings. */
+.loaderGlow {
+  animation: glowPulse 2.4s ease-in-out 1.5s infinite;
+}
+
+@keyframes ringIn {
+  from {
+    scale: 0.45;
+    opacity: 0;
+  }
+  70% {
+    scale: 1.08;
+    opacity: 1;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes ringPulse {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: var(--pulse);
+  }
+}
+
+@keyframes ringOut {
+  to {
+    scale: 0.45;
+    opacity: 0;
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  50% {
+    scale: 0.88;
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loaderRings span,
+  .loaderGlow,
+  .loaderDone .loaderRings span {
+    animation: none;
+  }
 }
 
 @keyframes spin {
@@ -509,12 +644,31 @@
   stroke-linecap: butt;
 }
 
-.loaderCount {
+/* The favicon, turned white, pulsing inside the inner ring. */
+.loaderMark {
   position: relative;
-  font-family: var(--f-serif);
-  font-size: 4.8rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--fg);
+  width: 5.4rem;
+  height: auto;
+  filter: brightness(0) invert(1);
+  animation: markPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes markPulse {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+  50% {
+    scale: 0.86;
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loaderMark {
+    animation: none;
+  }
 }
 
 /* ============================== SMALL SCREENS ============================== */
@@ -551,7 +705,9 @@
   }
 
   .top {
-    padding-top: 2.4rem;
+    --top-y: 2.4rem;
+    --fp: 1rem;
+    --fx: 2rem;
   }
 
   .join,
@@ -584,7 +740,9 @@
 
 @media (max-width: 479px) {
   .top {
-    padding-top: 1.2rem;
+    --top-y: 1.2rem;
+    --fp: 0.8rem;
+    --fx: 1.6rem;
   }
 
   .title {

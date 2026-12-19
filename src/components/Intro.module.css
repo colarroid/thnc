@@ -1,0 +1,197 @@
+/* ============================== INTRODUCTION ============================== */
+
+/* Scrolls up over the hero's darkened film (see Hero.module.css). */
+.intro {
+  position: relative;
+  padding: 4rem var(--edge) 20rem;
+}
+
+.inner {
+  max-width: 134rem;
+  margin: 0 auto;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 3.2rem;
+  line-height: 1.2;
+  color: #4f4f4f;
+}
+
+/* Each letter turns from near-black to white as the title scrolls by:
+   --lit counts how many are lit (set from Intro.tsx). */
+.title {
+  --lit: 0;
+  max-width: 76rem;
+  margin: 3.2rem 0 0;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 7.2rem;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.word {
+  white-space: nowrap;
+}
+
+.word > span {
+  color: color-mix(in srgb, var(--fg) calc(clamp(0, var(--lit) - var(--i), 1) * 100%), #212121);
+  transition: color 0.25s linear;
+}
+
+.line {
+  height: 1px;
+  margin-top: 12rem;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Description on the left; the picture at the bottom right, opening up
+   from the bottom (and settling from a slight zoom) as --r runs 0 to 1. */
+.lower {
+  --r: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 57rem) minmax(0, 62rem);
+  justify-content: space-between;
+  align-items: end;
+  column-gap: 8rem;
+  margin-top: 12rem;
+}
+
+.body {
+  max-width: 57rem;
+}
+
+.figure {
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(calc((1 - var(--r)) * 100%) 0 0 0);
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  scale: calc(1.18 - var(--r) * 0.18);
+  transform-origin: 50% 100%;
+  filter: brightness(calc(0.45 + var(--r) * 0.55));
+}
+
+.body p {
+  margin: 0 0 2.4rem;
+  font-size: 2rem;
+  line-height: 1.6;
+  color: #9d9d9d;
+}
+
+/* A serif text link, underlined from the left on hover, as in the hero. */
+.more {
+  position: relative;
+  display: inline-block;
+  margin-top: 2.4rem;
+  font-family: var(--f-serif);
+  font-size: 2.4rem;
+  line-height: 1.4;
+  color: var(--red-bright);
+  text-decoration: none;
+}
+
+.more::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.1em;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.more:hover::after,
+.more:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (max-width: 991px) {
+  .intro {
+    padding: 4rem var(--edge) 14rem;
+  }
+
+  .label {
+    font-size: 2rem;
+  }
+
+  .title {
+    max-width: 64rem;
+    font-size: 4.8rem;
+  }
+
+  .line,
+  .lower {
+    margin-top: 8rem;
+  }
+
+  .lower {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    column-gap: 4rem;
+  }
+
+  .body p {
+    font-size: 1.6rem;
+  }
+
+  .more {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .intro {
+    padding: 4rem var(--edge) 12rem;
+  }
+
+  .title {
+    font-size: 3.6rem;
+  }
+
+  .line,
+  .lower {
+    margin-top: 6rem;
+  }
+
+  /* Phones: the picture follows the text, full width. */
+  .lower {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6rem;
+  }
+
+  .body p {
+    font-size: 2rem;
+  }
+
+  .more {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .label {
+    font-size: 1.6rem;
+  }
+
+  .title {
+    font-size: 2.8rem;
+  }
+
+  .body p {
+    font-size: 1.6rem;
+  }
+
+  .more {
+    font-size: 1.8rem;
+  }
+}
