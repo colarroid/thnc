@@ -16,7 +16,6 @@ export const site = {
     { label: "Events", href: `${CHURCH}/events/` },
     { label: "Get Involved", href: `${CHURCH}/get-involved` },
     { label: "Live Stream", href: `${CHURCH}/stream/`, tag: "Watch" },
-    { label: "Pick a Promise", href: `${CHURCH}/pick-a-promise/` },
     { label: "Promise of the Year", href: "/promise-of-the-year" },
     { label: "Scholarship", href: "https://scholarship.thehopenation.church/", tag: "Apply" },
     { label: "Give", href: `${CHURCH}/give` },
