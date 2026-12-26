@@ -1,0 +1,214 @@
+/* ---------- hero: the year's artwork ---------- */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 60rem;
+  overflow: hidden;
+  background: #0b0d0c;
+}
+
+.wide {
+  position: absolute;
+  inset: 0;
+  animation: settle 2.4s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
+}
+
+.wide img {
+  object-fit: cover;
+}
+
+.tall {
+  display: none;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    scale: 1.06;
+  }
+}
+
+/* Quiets the far sides and the edges the header and text sit on. */
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, #090909, rgba(9, 9, 9, 0) 5%),
+    linear-gradient(to bottom, rgba(9, 9, 9, 0.5), rgba(9, 9, 9, 0) 18%),
+    radial-gradient(
+      ellipse 62% 90% at 50% 45%,
+      rgba(9, 12, 14, 0) 45%,
+      rgba(9, 12, 14, 0.4) 100%
+    );
+}
+
+.heroText {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: 5.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.heroLine {
+  margin: 0;
+  max-width: 24rem;
+  font-family: var(--f-serif);
+  font-size: 3.2rem;
+  line-height: 1.15;
+}
+
+.button {
+  display: inline-block;
+  padding: 1.8rem 3rem;
+  background: #f6c66b;
+  color: #1a1204;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  transition: background-color 0.3s;
+}
+
+.button:hover {
+  background: #ffdc97;
+}
+
+/* ---------- the two scriptures ---------- */
+.word {
+  max-width: 146rem;
+  margin: 0 auto;
+  padding: 14rem var(--edge) 16rem;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 3.2rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #8a8a8a;
+}
+
+.verses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 10rem;
+  margin-top: 6rem;
+}
+
+.verse {
+  margin: 0;
+  padding-top: 3.2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.verse blockquote {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 4rem;
+  line-height: 1.25;
+}
+
+.verse figcaption {
+  margin-top: 3.2rem;
+  font-size: 1.8rem;
+  color: #f6c66b;
+}
+
+/* ---------- tablets and phones: the flyer as drawn, text beneath ---------- */
+@media (max-width: 991px) {
+  .hero {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 6rem;
+    background: var(--bg);
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .tall {
+    display: block;
+    animation: settle 2s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
+  }
+
+  .tall img {
+    display: block;
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 7%);
+    mask-image: linear-gradient(to top, transparent, #000 7%);
+  }
+
+  .shade {
+    background: linear-gradient(
+      to bottom,
+      rgba(9, 9, 9, 0.5),
+      rgba(9, 9, 9, 0) 14%
+    );
+  }
+
+  .heroText {
+    position: relative;
+    inset: auto;
+    margin: 3rem var(--edge) 0;
+    align-items: center;
+    column-gap: 2rem;
+  }
+
+  .word {
+    padding-block: 8rem 10rem;
+  }
+
+  .verses {
+    column-gap: 5rem;
+  }
+
+  .verse blockquote {
+    font-size: 2.8rem;
+  }
+
+  .verse figcaption {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .heroText {
+    flex-direction: column;
+    align-items: stretch;
+    row-gap: 2.4rem;
+  }
+
+  .heroLine {
+    max-width: none;
+    font-size: 2.6rem;
+  }
+
+  .button {
+    text-align: center;
+  }
+
+  .label {
+    font-size: 2.2rem;
+  }
+
+  .verses {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 5rem;
+    margin-top: 4rem;
+  }
+
+  .verse blockquote {
+    font-size: 2.6rem;
+  }
+
+  .verse figcaption {
+    margin-top: 2rem;
+    font-size: 1.7rem;
+  }
+}

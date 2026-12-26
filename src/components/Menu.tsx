@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import s from "./Menu.module.css";
 
@@ -30,6 +31,7 @@ function loopDelta(a: number, n: number) {
 }
 
 export default function Menu({ open, onClose, toggleRef, year, ready, eager }: Props) {
+  const pathname = usePathname();
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -248,10 +250,10 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
                   }}
                   href={item.href}
                   className={`${s.link} ${i === (compact ? 0 : active) ? s.active : ""}`}
-                  aria-current={item.href === "/" ? "page" : undefined}
+                  aria-current={item.href === pathname ? "page" : undefined}
                   onFocus={() => onItemFocus(i)}
                   onClick={() => {
-                    if (item.href === "/") onClose();
+                    if (item.href === pathname) onClose();
                   }}
                   draggable={false}
                 >

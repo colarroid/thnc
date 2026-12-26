@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import Ministers from "@/components/Ministers";
 import s from "./page.module.css";
 
 export default function Home() {
@@ -7,7 +8,9 @@ export default function Home() {
       {/* The hero holds the opening and the introduction. */}
       <Hero />
 
-      {/* The light section after the hero. The rest of the page comes next. */}
+      <Ministers />
+
+      {/* The light section. The rest of the page comes next. */}
       <section className={s.next} aria-labelledby="next-title">
         <p className={s.kicker}>Welcome home</p>
         <h2 id="next-title" className={s.title}>
