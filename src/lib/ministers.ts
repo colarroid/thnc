@@ -47,3 +47,21 @@ export const ministers: Minister[] = [
     tone: "#3a332c",
   },
 ];
+
+export type Team = { id: string; name: string; members: Minister[] };
+
+const withRole = (role: string) => ministers.filter((m) => m.role === role);
+
+/** The Leadership page's sections. */
+export const teams: Team[] = [
+  {
+    id: "senior-pastors",
+    name: "Senior Pastors",
+    members: withRole("Senior Pastor"),
+  },
+  {
+    id: "associate-pastors",
+    name: "Associate Pastors",
+    members: withRole("Associate Pastor"),
+  },
+];

@@ -12,7 +12,7 @@ export const site = {
   menu: [
     { label: "Home", href: "/" },
     { label: "About Hope Nation", href: `${CHURCH}/about-us` },
-    { label: "Leadership", href: `${CHURCH}/our-leaders` },
+    { label: "Leadership", href: "/leadership" },
     { label: "Events", href: `${CHURCH}/events/` },
     { label: "Get Involved", href: `${CHURCH}/get-involved` },
     { label: "Live Stream", href: `${CHURCH}/stream/`, tag: "Watch" },

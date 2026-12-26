@@ -1,0 +1,294 @@
+/* ---------- the bar of teams ---------- */
+/* --under: where the scrolled header ends, so the bar sticks beneath it. */
+.bar {
+  --under: 11.6rem;
+  position: sticky;
+  top: var(--under);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 8rem;
+  padding: 0 var(--edge);
+  border-bottom: 1px solid #d3c9c0;
+  background: #f6f2ee;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+/* The title band's black, kept behind the header while the bar is stuck. */
+.bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--under);
+  background: var(--bg);
+}
+
+.barLabel {
+  flex: 0 0 auto;
+  margin-right: 2.8rem;
+  padding: 1rem 2.8rem 1rem 0;
+  border-right: 1px solid #d3c9c0;
+  font-weight: 600;
+}
+
+.barList {
+  position: relative;
+  display: flex;
+  column-gap: 3.2rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.barList::-webkit-scrollbar,
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+.barLink {
+  display: block;
+  padding: 1.4rem 0 1.2rem;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  color: #655a52;
+  transition: color 0.3s;
+}
+
+.barLink:hover {
+  color: #1a1410;
+}
+
+.barLink[aria-current] {
+  border-color: #1a1410;
+  color: #1a1410;
+}
+
+.barLink:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- a team ---------- */
+.team {
+  padding: 13rem var(--edge) 12rem;
+  scroll-margin-top: 13rem;
+}
+
+.team:nth-of-type(even) {
+  background: #ebe4dc;
+}
+
+/* The title stands in from the edge, with a small turning arrow in the
+   space beside it. */
+.head {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 7rem;
+}
+
+.turn {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 1.2rem 11.8rem 0 0;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-schabo), "Arial Narrow", sans-serif;
+  font-size: 11.6rem;
+  font-weight: 400;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.arrows {
+  display: flex;
+  flex: 0 0 auto;
+  column-gap: 0.8rem;
+  margin-left: auto;
+  padding-left: 2rem;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  border: 1px solid #1a1410;
+  background: #1a1410;
+  color: #fff;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.arrow svg {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.arrow:hover {
+  background: #45372c;
+}
+
+.arrow[aria-disabled="true"] {
+  border-color: #c9beb4;
+  background: transparent;
+  color: #a5988d;
+  cursor: default;
+}
+
+.team :focus-visible,
+.bar :focus-visible {
+  outline-color: #a14a12;
+}
+
+/* Four people fill the row; any more slide in from the right. */
+.row {
+  --gap: 1rem;
+  display: flex;
+  column-gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.person {
+  flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
+  scroll-snap-align: start;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 5 / 6;
+  border-radius: 2.4rem;
+  overflow: hidden;
+  background: #d8cec4;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.personName {
+  margin: 2.4rem 0 0;
+  font-family: var(--f-serif);
+  font-size: 3.8rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.role {
+  margin: 1rem 0 0;
+  font-size: 1.7rem;
+  line-height: 1.4;
+  color: #655a52;
+}
+
+@media (max-width: 991px) {
+  .bar {
+    --under: 10rem;
+  }
+
+  .team {
+    padding-block: 9rem 8rem;
+    scroll-margin-top: 12rem;
+  }
+
+  .head {
+    margin-bottom: 4.4rem;
+  }
+
+  .turn {
+    margin: 0.8rem 5rem 0 0;
+  }
+
+  .name {
+    font-size: 7.6rem;
+  }
+
+  .personName {
+    font-size: 3.2rem;
+  }
+
+  .person {
+    flex-basis: calc((100% - 2 * var(--gap)) / 2.4);
+  }
+}
+
+@media (max-width: 767px) {
+  .bar {
+    --under: 9.2rem;
+    height: 6.4rem;
+    font-size: 1.5rem;
+  }
+
+  .barLabel {
+    margin-right: 1.6rem;
+    padding-right: 1.6rem;
+  }
+
+  .barList {
+    column-gap: 2.2rem;
+  }
+
+  .team {
+    padding-block: 7rem 6rem;
+    scroll-margin-top: 9rem;
+  }
+
+  .head {
+    margin-bottom: 2.8rem;
+  }
+
+  .turn {
+    display: none;
+  }
+
+  .name {
+    font-size: 5.2rem;
+  }
+
+  .arrow {
+    width: 4.6rem;
+    height: 4.6rem;
+  }
+
+  .row {
+    --gap: 0.8rem;
+  }
+
+  .person {
+    flex-basis: 76%;
+  }
+
+  .personName {
+    margin-top: 1.6rem;
+    font-size: 2.6rem;
+  }
+
+  .role {
+    margin-top: 0.4rem;
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    scroll-behavior: auto;
+  }
+}
