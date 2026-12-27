@@ -91,7 +91,7 @@ function Request({ year }: { year: number }) {
     <div className={s.inner}>
       <div>
         <h2 id="request-title" className={s.title}>
-          Request your promise
+          {mine.promise ? `Your promise for ${year}` : "Request your promise"}
         </h2>
         <p className={s.note}>
           Receive a promise from God&rsquo;s word to hold on to through {year}.
@@ -103,10 +103,11 @@ function Request({ year }: { year: number }) {
           <>
             <Card
               state={mine}
+              label={`Your promise for ${year}`}
               heading={
                 mine.returning
                   ? `This is still your promise for ${year}`
-                  : `Your promise for ${year}`
+                  : undefined
               }
             />
             {someone === 0 ? (
@@ -150,15 +151,16 @@ function ForSomeone({
   onAnother: () => void;
 }) {
   const [state, ask, pending] = useActionState(requestForSomeone, EMPTY);
-  if (state.promise)
+  if (state.promise) {
+    const who = state.email || "them";
     return (
       <div className={s.someone}>
         <Card
           state={state}
           heading={
             state.returning
-              ? `Their promise for ${year}, already given`
-              : `A promise for them in ${year}`
+              ? `The promise for ${who} in ${year}, already given`
+              : `A promise for ${who} in ${year}`
           }
         />
         <button type="button" className={s.button} onClick={onAnother}>
@@ -166,6 +168,7 @@ function ForSomeone({
         </button>
       </div>
     );
+  }
   return (
     <div className={s.someone}>
       <h3 className={s.subtitle}>Request for someone</h3>
@@ -246,7 +249,16 @@ function EmailForm({
   );
 }
 
-function Card({ state, heading }: { state: PromiseState; heading: string }) {
+function Card({
+  state,
+  heading,
+  label = heading,
+}: {
+  state: PromiseState;
+  /** Shown on the card, when the page title doesn't already say it. */
+  heading?: string;
+  label?: string;
+}) {
   const ref = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState<"" | "yes" | "no">("");
   const { reference, text } = state.promise!;
@@ -267,8 +279,8 @@ function Card({ state, heading }: { state: PromiseState; heading: string }) {
   };
 
   return (
-    <article ref={ref} tabIndex={-1} className={s.card} aria-label={heading}>
-      <p className={s.cardHead}>{heading}</p>
+    <article ref={ref} tabIndex={-1} className={s.card} aria-label={label}>
+      {heading && <p className={s.cardHead}>{heading}</p>}
       <blockquote className={text.length > 260 ? s.long : ""}>
         {text}
       </blockquote>

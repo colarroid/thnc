@@ -158,6 +158,7 @@
   margin: 0;
   font-size: 1.8rem;
   line-height: 1.4;
+  overflow-wrap: anywhere; /* long email addresses */
 }
 
 .card blockquote {
@@ -165,6 +166,10 @@
   font-family: var(--f-serif);
   font-size: 4rem;
   line-height: 1.25;
+}
+
+.card blockquote:first-child {
+  margin-top: 0;
 }
 
 .card blockquote.long {
@@ -226,7 +231,7 @@
 
 @media (max-width: 767px) {
   .title {
-    font-size: 5.4rem;
+    font-size: 5.2rem;
   }
 
   .note,

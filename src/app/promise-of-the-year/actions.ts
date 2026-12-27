@@ -12,7 +12,8 @@ export type PromiseState = {
   /** This email had already been given its promise. */
   returning?: boolean;
   error?: string;
-  /** What was typed, put back in the box after an error. */
+  /** What was typed: whose promise it is, or put back in the box after an
+      error. */
   email?: string;
   /** Changes with every answer, so a repeat result still announces itself. */
   at?: number;
@@ -40,6 +41,7 @@ async function request(
     if (!typed) return { at, promise: anyPromise() };
     return {
       at,
+      email: typed,
       ...(await promiseForEmail(typed.toLowerCase(), yearTheme.year)),
     };
   } catch (e) {
