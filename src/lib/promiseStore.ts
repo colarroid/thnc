@@ -18,14 +18,18 @@ const publicPart = ({ reference, text }: Scripture): Scripture => ({
 });
 
 async function give(year: number, person: string) {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SECRET_KEY;
+  // Either name will do for each.
+  const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key =
+    process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) {
     if (process.env.NODE_ENV === "development") {
       const { giveLocally } = await import("./promiseStore.local");
       return giveLocally(year, person, ids);
     }
-    throw new Error("SUPABASE_URL and SUPABASE_SECRET_KEY are not set");
+    throw new Error(
+      `Not set: ${[!url && "SUPABASE_URL", !key && "SUPABASE_SERVICE_ROLE_KEY"].filter(Boolean).join(" and ")}`,
+    );
   }
 
   const supabase = createClient(url, key, {
