@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Footer from "@/components/Footer";
 import SiteHeader from "@/components/SiteHeader";
 import TeamNav from "@/components/TeamNav";
 import TeamRow from "@/components/TeamRow";
@@ -27,6 +28,7 @@ export default function Leadership() {
           <TeamRow key={team.id} team={team} />
         ))}
       </main>
+      <Footer />
     </>
   );
 }

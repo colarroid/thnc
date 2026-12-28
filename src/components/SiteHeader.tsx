@@ -9,7 +9,7 @@ import Menu from "./Menu";
 import s from "./Hero.module.css";
 
 /** The top bar and menu for inner pages (the home page has its own, which
-    also runs the loader and the sound). A page can put its own action beside
+    also runs the loader). A page can put its own action beside
     Menu in place of Join Online. */
 export default function SiteHeader({ action }: { action?: ReactNode }) {
   const [open, setOpen] = useState(false);

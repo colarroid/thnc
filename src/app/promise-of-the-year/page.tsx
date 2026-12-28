@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Footer from "@/components/Footer";
 import { PromiseRequest, RequestButton } from "@/components/PromiseRequest";
 import SiteHeader from "@/components/SiteHeader";
 import header from "@/components/Hero.module.css";
@@ -66,6 +67,7 @@ export default function PromiseOfTheYear() {
           </div>
         </section>
       </main>
+      <Footer ground="dark" />
     </PromiseRequest>
   );
 }

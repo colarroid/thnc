@@ -1,34 +1,14 @@
 /* ============================== HERO ============================== */
 
-/* The banner film sits still behind the whole section (.backdrop). Over
-   it, the opening holds for a screen of scrolling while it fades out and
-   the film goes dark (--h, 0 to 1, set from Hero.tsx); then the
-   introduction scrolls up over the dark film until the section ends. */
+/* As on the reference site: the section is two and a half screens tall, its
+   opening pinned, and the introduction overlaps the last screen of it.
+   The title lifts and fades as --h runs 0 to 1 (set from Hero.tsx). */
 .hero {
   --h: 0;
   position: relative;
-}
-
-.backdrop {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  overflow: hidden;
-}
-
-/* Everything in front starts back at the top, over the backdrop. */
-.front {
-  position: relative;
-  margin-top: -100vh;
-  margin-top: -100svh;
-}
-
-/* Short enough that the introduction starts rising while the opening is
-   still fading: one continuous move, no empty screen between. */
-.opening {
-  height: 125vh;
-  height: 125svh;
+  height: 250vh;
+  height: 250svh;
+  background: var(--bg);
 }
 
 .stage {
@@ -37,37 +17,52 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  opacity: clamp(0, 1 - var(--h) * 1.6, 1);
-  transform: translateY(calc(var(--h) * -6rem));
-  will-change: opacity, transform;
 }
 
-/* The film fades to the site's near-black as the opening goes: fully dark
-   by the time the introduction arrives. */
-.dark {
+/* The moving background (HeroGlow.tsx), dimmed for the text and melting into
+   the page below; it goes dark as the hero is scrolled away. */
+.glow {
   position: absolute;
   inset: 0;
-  background: var(--bg);
-  opacity: var(--h);
+  background: #1a0f20;
+  opacity: calc(1 - var(--h));
+}
+
+.glow canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--bg), transparent 26%),
+    linear-gradient(to bottom, rgba(9, 9, 9, 0.45), transparent 26%),
+    linear-gradient(to right, rgba(9, 9, 9, 0.4), transparent 70%);
 }
 
 /* ---------- title: each line rises out of its own mask, in turn ---------- */
+/* In line with the introduction's text column (Intro.module.css). */
 .titleBlock {
+  --w: min(100%, 192rem);
   position: absolute;
   top: 50%;
-  left: var(--edge);
+  left: calc((100% - var(--w)) / 2 + 10rem + (var(--w) - 56rem) / 12);
   right: var(--edge);
-  transform: translateY(-50%);
+  transform: translateY(calc(-50% - var(--h) * 150%));
+  opacity: calc(1 - var(--h));
+  will-change: opacity, transform;
   text-align: left;
   pointer-events: none;
 }
 
 .title {
   margin: 0;
-  font-family: var(--font-schabo), "Arial Narrow", sans-serif;
-  font-weight: 400;
-  font-size: 14rem;
-  line-height: 1;
+  font-size: 9.8rem;
+  line-height: 1.02;
   text-transform: uppercase;
   color: var(--fg);
 }
@@ -76,8 +71,8 @@
   display: block;
   overflow: hidden;
   /* Room for the glyphs that sit a touch outside the line box. */
-  padding: 0.04em 0;
-  margin: -0.04em 0;
+  padding: 0.06em 0 0.16em;
+  margin: -0.06em 0 -0.16em;
 }
 
 .titleLine > span {
@@ -90,83 +85,104 @@
   transform: none;
 }
 
-/* Staggered: first line, second line, then the tagline. */
+/* Staggered: the tagline, then the title's two lines. */
 .titleBlock.in .title .titleLine:first-child > span {
-  transition-delay: 0.35s;
-}
-
-.titleBlock.in .title .titleLine + .titleLine > span {
   transition-delay: 0.5s;
 }
 
-.titleBlock.in .tagline .titleLine > span {
-  transition-delay: 0.75s;
+.titleBlock.in .title .titleLine + .titleLine > span {
+  transition-delay: 0.65s;
 }
 
-/* The line under the title, in the serif of the reference site's headline. */
+.titleBlock.in .tagline .titleLine > span {
+  transition-delay: 0.3s;
+}
+
+.titleBlock.in .tagline .titleLine + .titleLine > span {
+  transition-delay: 0.4s;
+}
+
+/* The line above the title, in plain text. */
 .tagline {
-  margin: 2.4rem 0 0;
-  font-family: var(--f-serif);
+  margin: 0 0 2.4rem;
+  font-family: var(--f-body);
   font-weight: 400;
   font-size: 3.2rem;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1.35;
   color: var(--fg);
 }
 
-.title em {
-  font-style: normal;
-  color: #d40027;
+/* ---------- buttons: one solid, one outlined ---------- */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-top: 4rem;
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 0.9s ease 0.9s,
+    transform 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.9s;
+}
+
+.titleBlock.in .buttons {
+  opacity: 1;
+  transform: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.7em;
+  padding: 0.95em 1.6em;
+  border: 1px solid #fff;
+  font-family: var(--f-body);
+  font-size: max(1.8rem, 13px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #fff;
+  pointer-events: auto;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.button > span {
+  transition: transform 0.3s;
+}
+
+.button:hover > span {
+  transform: translateX(0.25em);
+}
+
+.button:hover,
+.solid {
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.solid:hover {
+  background: transparent;
+  color: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .buttons {
+    transform: none;
+    transition: none;
+  }
+
   .titleLine > span {
     transform: none;
     transition: none;
   }
 }
 
-.bg {
-  position: absolute;
-  inset: 0;
-  background-color: var(--bg);
-}
-
-.video {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* The site's own background laid over the film: the same near-black, but
-   see-through, with a heavier coat of grain so the film reads as textured. */
-.veil {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-color: rgba(9, 9, 9, 0.58);
-  background-image: url("/noise.png"), url("/noise.png");
-  background-position:
-    0 0,
-    50px 50px;
-}
-
-/* Darkens the top and bottom so the edge text always reads. */
-.shade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(to bottom, rgba(9, 9, 9, 0.75), transparent 22%),
-    linear-gradient(to top, rgba(9, 9, 9, 0.85), transparent 30%);
-}
-
 /* ============================== EDGES ============================== */
 
 /* Plain Inter text, underlined from the left on hover. */
-.edgeLink,
-.edgeText {
+.edgeLink {
   font-family: var(--f-body);
   font-size: var(--txt-edge);
   line-height: 1.2;
@@ -283,7 +299,9 @@
   width: 100%;
   height: 1px;
   background: currentColor;
-  transition: top 0.4s cubic-bezier(0.59, 0.23, 0.22, 0.96), transform 0.4s cubic-bezier(0.59, 0.23, 0.22, 0.96);
+  transition:
+    top 0.4s cubic-bezier(0.59, 0.23, 0.22, 0.96),
+    transform 0.4s cubic-bezier(0.59, 0.23, 0.22, 0.96);
 }
 
 .burger i:first-child {
@@ -307,10 +325,6 @@
   transform: rotate(-45deg) scaleX(0.85);
 }
 
-.sound.soundTop {
-  display: none;
-}
-
 .logo {
   display: block;
   width: 13rem;
@@ -320,113 +334,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-
-/* ---------- bottom corners: © and Sound ---------- */
-.corners {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 60;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding: 0 var(--edge) 3.6rem;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-
-.corners > * {
-  pointer-events: auto;
-}
-
-.corners.in {
-  opacity: 1;
-}
-
-/* Hidden once the hero has scrolled away (kept while the menu is open). */
-.corners.in.away {
-  opacity: 0;
-}
-
-.corners.away > * {
-  pointer-events: none;
-}
-
-.copyright {
-  margin: 0;
-  font-family: var(--f-body);
-  font-size: var(--txt-edge);
-  line-height: 1.2;
-  color: var(--fg);
-}
-
-.sound {
-  display: flex;
-  align-items: flex-end;
-  column-gap: 0.8rem;
-  padding: 1rem;
-  margin: 0 -1rem -1rem 0;
-  transform-origin: 50% 1rem;
-  transition: opacity 0.3s, transform 0.3s;
-}
-
-.sound:hover {
-  opacity: 1;
-}
-
-.soundOff {
-  opacity: 0.75;
-}
-
-/* Four 1px bars: tall, short, tall, middle. They pulse while sound is on. */
-.bars {
-  display: flex;
-  align-items: flex-end;
-  column-gap: 0.6rem;
-  height: 1.6rem;
-  margin-bottom: 0.2rem;
-}
-
-.bars i {
-  display: block;
-  width: 1px;
-  height: 100%;
-  background: var(--fg);
-  transform-origin: 50% 100%;
-  animation: pulse 1s linear infinite;
-}
-
-.bars i:nth-child(2) {
-  height: 43%;
-  animation-delay: 0.15s;
-}
-
-.bars i:nth-child(3) {
-  animation-delay: 0.3s;
-}
-
-.bars i:nth-child(4) {
-  height: 68%;
-  animation-delay: 0.45s;
-}
-
-.soundOff .bars i {
-  animation-play-state: paused;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(0.7);
-  }
-  100% {
-    transform: scaleY(1);
-  }
 }
 
 /* ---------- bottom centre: scroll prompt with a moving shine ---------- */
@@ -443,6 +350,10 @@
 
 .scrollWrap.in {
   opacity: 1;
+}
+
+.scrollWrap .scroll {
+  opacity: clamp(0, 1 - var(--h) * 4, 1);
 }
 
 .scroll {
@@ -488,7 +399,9 @@
   display: grid;
   place-items: center;
   background: var(--bg);
-  transition: opacity 0.9s ease, visibility 0.9s;
+  transition:
+    opacity 0.9s ease,
+    visibility 0.9s;
 }
 
 .loaderDone {
@@ -673,16 +586,28 @@
 
 /* ============================== SMALL SCREENS ============================== */
 
-/* Tablets: the rem grows faster here than the screen, so the logo and the
-   sound bars are brought back down to size. */
+/* Tablets: the rem grows faster here than the screen, so the logo is
+   brought back down to size. */
 @media (max-width: 991px) {
+  .titleBlock {
+    left: var(--edge);
+  }
+
+  .buttons {
+    margin-top: 3rem;
+  }
+
+  .button {
+    font-size: 1.6rem;
+  }
+
   .title {
-    font-size: 8rem;
+    font-size: 5.4rem;
   }
 
   .tagline {
-    margin-top: 1.6rem;
-    font-size: 2.2rem;
+    margin-bottom: 1.6rem;
+    font-size: 2.4rem;
   }
 }
 
@@ -690,15 +615,10 @@
   .logo {
     width: 9.5rem;
   }
-
-  .bars {
-    column-gap: 0.4rem;
-    height: 1.1rem;
-  }
 }
 
-/* Phones: Join Online and the bottom edge give way, as on the reference
-   site; the sound bars sit beside Menu and the © moves into the menu. */
+/* Phones: Join Online and the scroll prompt give way, as on the
+   reference site; the © sits in the menu. */
 @media (max-width: 767px) {
   .logo {
     width: 10rem;
@@ -711,7 +631,6 @@
   }
 
   .join,
-  .corners,
   .scrollWrap {
     display: none;
   }
@@ -721,20 +640,12 @@
   }
 
   .title {
-    font-size: 5.4rem;
+    font-size: 3.8rem;
   }
 
   .tagline {
-    margin-top: 1.2rem;
-    font-size: 1.6rem;
-  }
-
-  .sound.soundTop {
-    display: flex;
-    align-items: center;
-    height: 1.6rem;
-    margin: 0;
-    padding: 0 0.4rem;
+    margin-bottom: 1.4rem;
+    font-size: 2rem;
   }
 }
 
@@ -745,7 +656,16 @@
     --fx: 1.6rem;
   }
 
+  .buttons {
+    gap: 1.2rem;
+  }
+
+  .button {
+    padding-inline: 1.45em;
+    font-size: 1.5rem;
+  }
+
   .title {
-    font-size: 5.2rem;
+    font-size: 4rem;
   }
 }

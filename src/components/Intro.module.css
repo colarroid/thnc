@@ -1,98 +1,117 @@
 /* ============================== INTRODUCTION ============================== */
 
-/* Scrolls up over the hero's darkened film (see Hero.module.css). */
+/* Comes up over the last screen of the hero (see Hero.module.css). Sizes and
+   spacing are the reference site's. Set from Intro.tsx:
+   --lit    how many letters of the title are lit
+   --drift  how far the title has moved down its block, in px
+   --open   0 to 1, the picture opening up
+   --film   0 to 1, the film opening */
 .intro {
+  --lit: 0;
+  --drift: 0;
+  --open: 0;
+  --film: 0;
   position: relative;
-  padding: 4rem var(--edge) 20rem;
+  z-index: 3;
+  margin-top: -100vh;
+  margin-top: -100svh;
 }
 
-.inner {
-  max-width: 134rem;
+/* Twelve columns; the text and the film take the middle ten. */
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(1px, 1fr));
+  column-gap: 4rem;
+  max-width: 192rem;
   margin: 0 auto;
+  padding: 0 6rem;
+}
+
+.main {
+  position: relative;
+  z-index: 2;
+  grid-column: 2 / -2;
+  grid-row: 1;
+  padding: 16.9vh 0 14vh;
+}
+
+/* ---------- title ---------- */
+.hold {
+  max-width: 75.6rem;
+  height: 100vh;
+}
+
+.head {
+  transform: translateY(calc(var(--drift) * 1px));
+  will-change: transform;
 }
 
 .label {
-  margin: 0;
+  margin: 0 0 3.2rem;
   font-family: var(--f-serif);
   font-size: 3.2rem;
   line-height: 1.2;
   color: #4f4f4f;
 }
 
-/* Each letter turns from near-black to white as the title scrolls by:
-   --lit counts how many are lit (set from Intro.tsx). */
 .title {
-  --lit: 0;
-  max-width: 76rem;
-  margin: 3.2rem 0 0;
+  margin: 0;
   font-family: var(--f-serif);
   font-weight: 400;
   font-size: 7.2rem;
   line-height: 1.05;
-  letter-spacing: -0.01em;
 }
 
 .word {
   white-space: nowrap;
 }
 
+/* Each letter turns from near-black to white over five letters' scrolling,
+   quickly at first and then settling (--u is what is left to go). */
 .word > span {
-  color: color-mix(in srgb, var(--fg) calc(clamp(0, var(--lit) - var(--i), 1) * 100%), #212121);
-  transition: color 0.25s linear;
+  --u: calc(1 - clamp(0, (var(--lit) - var(--i)) / 5, 1));
+  color: color-mix(
+    in srgb,
+    var(--fg) calc((1 - var(--u) * var(--u)) * 100%),
+    #212121
+  );
 }
 
+/* ---------- description ---------- */
 .line {
   height: 1px;
-  margin-top: 12rem;
+  margin: 10.9vh 0;
   background: rgba(255, 255, 255, 0.1);
 }
 
-/* Description on the left; the picture at the bottom right, opening up
-   from the bottom (and settling from a slight zoom) as --r runs 0 to 1. */
 .lower {
-  --r: 0;
   display: grid;
-  grid-template-columns: minmax(0, 57rem) minmax(0, 62rem);
+  grid-template-columns: minmax(0, 57.4rem) minmax(0, 62rem);
   justify-content: space-between;
   align-items: end;
   column-gap: 8rem;
-  margin-top: 12rem;
 }
 
 .body {
-  max-width: 57rem;
-}
-
-.figure {
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(calc((1 - var(--r)) * 100%) 0 0 0);
-}
-
-.figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  scale: calc(1.18 - var(--r) * 0.18);
-  transform-origin: 50% 100%;
-  filter: brightness(calc(0.45 + var(--r) * 0.55));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 4.4rem;
+  max-width: 57.4rem;
+  font-size: 1.8rem;
+  line-height: 1.6;
 }
 
 .body p {
-  margin: 0 0 2.4rem;
-  font-size: 2rem;
-  line-height: 1.6;
-  color: #9d9d9d;
+  margin: 0;
+  color: var(--txt-body);
 }
 
 /* A serif text link, underlined from the left on hover, as in the hero. */
 .more {
   position: relative;
-  display: inline-block;
-  margin-top: 2.4rem;
   font-family: var(--f-serif);
-  font-size: 2.4rem;
-  line-height: 1.4;
   color: var(--red-bright);
   text-decoration: none;
 }
@@ -116,82 +135,167 @@
   transform-origin: left;
 }
 
+/* ---------- picture: opens from the bottom, settling out of a slight zoom ---------- */
+.figure {
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(calc((1 - var(--open)) * 100%) 0 0 0);
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(calc(1.18 - var(--open) * 0.18));
+  transform-origin: 50% 100%;
+  filter: brightness(calc(0.45 + var(--open) * 0.55));
+}
+
+/* ---------- film: pinned, opening from its top left corner ---------- */
+.reel {
+  position: relative;
+  z-index: 2;
+  grid-column: 2 / -2;
+  grid-row: 2;
+  /* 150vh as on the reference site, plus the hold (FILM_HOLD in Intro.tsx). */
+  height: 185vh;
+  margin-bottom: 12vh;
+}
+
+.frame {
+  position: sticky;
+  top: 12vh;
+  height: 76vh;
+}
+
+.film {
+  position: relative;
+  height: 100%;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  transform: scale(calc(0.12 + var(--film) * 0.88));
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The reference site sets this text a step larger on laptop screens. */
+@media (max-width: 1440px) and (min-width: 992px) {
+  .body {
+    font-size: 2rem;
+  }
+}
+
+/* Tablets and phones: one after another, nothing pinned. */
 @media (max-width: 991px) {
-  .intro {
-    padding: 4rem var(--edge) 14rem;
+  .grid {
+    display: block;
+    padding: 0 4rem;
+  }
+
+  .main {
+    padding: 0;
+  }
+
+  .hold {
+    max-width: none;
+    height: auto;
+  }
+
+  .head {
+    transform: none;
   }
 
   .label {
-    font-size: 2rem;
+    font-size: 2.4rem;
   }
 
   .title {
-    max-width: 64rem;
     font-size: 4.8rem;
   }
 
-  .line,
-  .lower {
-    margin-top: 8rem;
+  .line {
+    margin: 6rem 0;
   }
 
   .lower {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
     column-gap: 4rem;
+    margin-bottom: 8rem;
   }
 
-  .body p {
-    font-size: 1.6rem;
+  .reel {
+    height: auto;
+    margin-bottom: 0;
+    padding-bottom: 12rem;
   }
 
-  .more {
-    font-size: 2rem;
+  .frame {
+    position: static;
+    height: auto;
+    aspect-ratio: 679 / 387;
+  }
+
+  .film {
+    transform: none;
   }
 }
 
 @media (max-width: 767px) {
-  .intro {
-    padding: 4rem var(--edge) 12rem;
+  .grid {
+    padding: 0 2rem;
+  }
+
+  .label {
+    margin-bottom: 1.2rem;
+    font-size: 2rem;
+    line-height: 1.4;
   }
 
   .title {
-    font-size: 3.6rem;
+    font-size: 3.2rem;
+    line-height: 1.25;
   }
 
-  .line,
-  .lower {
-    margin-top: 6rem;
+  .line {
+    margin: 4rem 0;
+  }
+
+  .body {
+    row-gap: 2.2rem;
+    font-size: 1.6rem;
+    line-height: 1.375;
   }
 
   /* Phones: the picture follows the text, full width. */
   .lower {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 6rem;
+    row-gap: 4.8rem;
+    margin-bottom: 4.8rem;
   }
 
-  .body p {
-    font-size: 2rem;
-  }
-
-  .more {
-    font-size: 2.4rem;
+  .reel {
+    padding-bottom: 10rem;
   }
 }
 
-@media (max-width: 479px) {
-  .label {
-    font-size: 1.6rem;
-  }
-
-  .title {
-    font-size: 2.8rem;
-  }
-
-  .body p {
-    font-size: 1.6rem;
-  }
-
-  .more {
-    font-size: 1.8rem;
+/* Less motion: everything already in place. */
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    --open: 1;
+    --film: 1;
   }
 }

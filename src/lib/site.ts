@@ -1,4 +1,4 @@
-// Links used by the hero's edges and menu. They point at the current
+// Links used by the hero's edges, the menu and the footer. They point at the current
 // thehopenation.church pages until this site has its own.
 const CHURCH = "https://thehopenation.church";
 
@@ -8,7 +8,15 @@ export const site = {
   socials: [
     { label: "YouTube", href: "https://www.youtube.com/@thehopenationchurch" },
     { label: "Instagram", href: "https://www.instagram.com/thehopenationchurch" },
+    { label: "Spotify", href: "https://open.spotify.com/show/0cdAHhKAR3u2YiMeQsXIeG" },
+    { label: "Telegram", href: "https://t.me/+6jvG-kZdvYVjNzg8" },
   ],
+  contact: {
+    email: "info@thehopenation.church",
+    phones: ["(+234) 707 610 3456", "(+234) 707 684 5799"],
+    address: "Tripple C. Event Center, 8/9 Commercial Avenue, Sabo, Yaba",
+    map: "https://maps.app.goo.gl/wmt1V8WaLYyrikov5",
+  },
   menu: [
     { label: "Home", href: "/" },
     { label: "About Hope Nation", href: `${CHURCH}/about-us` },

@@ -275,7 +275,7 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
           <div className={s.contactItem}>
             <span className={s.contactLabel}>Follow us</span>
             <span className={s.contactRow}>
-              {site.socials.map((so) => (
+              {site.socials.slice(0, 2).map((so) => (
                 <a key={so.label} href={so.href} target="_blank" rel="noopener" className={s.contactLink}>
                   {so.label}
                 </a>

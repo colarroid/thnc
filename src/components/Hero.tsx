@@ -1,20 +1,22 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Playfair_Display } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { startPad } from "@/lib/ambientPad";
+import { startGlide, type Glide } from "@/lib/glide";
 import { trackLoading } from "@/lib/siteProgress";
+import HeroGlow from "./HeroGlow";
 import Menu from "./Menu";
-import Intro from "./Intro";
 import s from "./Hero.module.css";
 
-const FADE = 0.75; // screens of scrolling over which the opening fades
+// The title's face, loaded only where the hero is.
+const playfair = Playfair_Display({ subsets: ["latin"], weight: "400" });
+
 const LOADER_END = 99; // the count stops here and the site is revealed
 const RING_R = 49.5; // progress ring, drawn on the inner circle (viewBox 100)
 const RING_LEN = 2 * Math.PI * RING_R;
-const SOUND_KEY = "thnc-sound"; // "off" once a visitor turns the sound off
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -25,8 +27,6 @@ export default function Hero() {
   const [loaderGone, setLoaderGone] = useState(false);
   // Read in the browser when the loader ends, so it is always this year.
   const [year, setYear] = useState<number | null>(null);
-  // Sound is on unless the visitor turned it off on an earlier visit.
-  const [soundOn, setSoundOn] = useState(true);
 
   useEffect(() => {
     // The number and the circle both show how much of the site has really
@@ -53,7 +53,6 @@ export default function Hero() {
       }
       stopTracking();
       setYear(new Date().getFullYear());
-      setSoundOn(localStorage.getItem(SOUND_KEY) !== "off");
       setLoaded(true);
       window.setTimeout(() => setLoaderGone(true), 900);
     };
@@ -64,12 +63,10 @@ export default function Hero() {
     };
   }, []);
 
-  // ---------- scrolling on: the opening fades, the film goes dark ----------
-  // --h runs 0 to 1 over the first three quarters of a screen scrolled; CSS fades the
-  // opening and darkens the film with it. The bottom corners step aside
-  // halfway through.
-  const [pastHero, setPastHero] = useState(false);
-  const [filmHidden, setFilmHidden] = useState(false);
+  // ---------- scrolling on: the opening fades ----------
+  // --h runs 0 to 1 over the first screen scrolled, holding for a sixth of it
+  // and then gathering pace; CSS lifts and fades the title with it.
+  const [heroGone, setHeroGone] = useState(false);
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -77,10 +74,10 @@ export default function Hero() {
     const update = () => {
       raf = 0;
       const top = -el.getBoundingClientRect().top;
-      const h = Math.min(1, Math.max(0, top / (window.innerHeight * FADE)));
+      const p = (top / window.innerHeight) * 1.2 - 0.2;
+      const h = Math.min(1, Math.max(0, p)) ** 2;
       el.style.setProperty("--h", h.toFixed(4));
-      setPastHero(h > 0.4);
-      setFilmHidden(h >= 1);
+      setHeroGone(h >= 1);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -113,78 +110,23 @@ export default function Hero() {
     menuButtonRef.current?.focus();
   }, []);
 
-  // ---------- banner film: plays while the hero is on screen ----------
-  // (Paused when scrolled away or fully darkened, in a background tab, or
-  // for visitors who ask for less motion; they see its first frame instead.)
-  const videoRef = useRef<HTMLVideoElement>(null);
+  // ---------- the page glides after the wheel, except under the menu ----------
+  const glideRef = useRef<Glide>(null);
   useEffect(() => {
-    const v = videoRef.current;
-    const el = sectionRef.current;
-    if (!v || !el || !loaded) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let onScreen = true;
-    const sync = () => {
-      if (onScreen && !filmHidden && !document.hidden && !menuOpen)
-        void v.play().catch(() => {});
-      else v.pause();
-    };
-    const io = new IntersectionObserver(([e]) => {
-      onScreen = e.isIntersecting;
-      sync();
-    });
-    io.observe(el);
-    document.addEventListener("visibilitychange", sync);
-    sync();
+    if (!loaded || menuOpen) return;
+    const glide = startGlide(() => !!document.querySelector("dialog[open]"));
+    glideRef.current = glide;
     return () => {
-      io.disconnect();
-      document.removeEventListener("visibilitychange", sync);
+      glide.stop();
+      glideRef.current = null;
     };
-  }, [loaded, menuOpen, filmHidden]);
-
-  // ---------- bottom right: sound, on unless the visitor turned it off ----------
-  const padRef = useRef<ReturnType<typeof startPad>>(null);
-  const toggleSound = () => {
-    const next = !soundOn;
-    localStorage.setItem(SOUND_KEY, next ? "on" : "off");
-    setSoundOn(next);
-  };
-
-  // Browsers hold sound back until the visitor first clicks, taps or types,
-  // so the music starts then. (Scrolling does not count.)
-  const soundBtns = useRef<HTMLButtonElement[]>([]);
-  useEffect(() => {
-    if (!loaded) return;
-    if (!soundOn) {
-      padRef.current?.stop();
-      padRef.current = null;
-      return;
-    }
-    if (!padRef.current) padRef.current = startPad();
-    const pad = padRef.current;
-    if (!pad || pad.running) return;
-    const wake = (e: Event) => {
-      // A first click on the Sound button itself means "off", not "start".
-      if (soundBtns.current.some((b) => b?.contains(e.target as Node))) return;
-      void pad.resume();
-      unbind();
-    };
-    const events = ["pointerdown", "keydown", "touchend"] as const;
-    const unbind = () =>
-      events.forEach((t) => window.removeEventListener(t, wake, true));
-    events.forEach((t) => window.addEventListener(t, wake, true));
-    return unbind;
-  }, [loaded, soundOn]);
-  useEffect(() => () => padRef.current?.stop(), []);
+  }, [loaded, menuOpen]);
 
   // ---------- bottom centre: scroll on, to the introduction ----------
   const scrollOn = () => {
     const intro = document.getElementById("discover");
     if (!intro) return;
-    const y =
-      intro.getBoundingClientRect().top +
-      window.scrollY -
-      window.innerHeight * 0.15;
-    window.scrollTo({ top: y, behavior: "smooth" });
+    glideRef.current?.to(intro.getBoundingClientRect().top + window.scrollY);
   };
 
   return (
@@ -243,7 +185,7 @@ export default function Hero() {
             />
           </Link>
 
-          {/* Right: Join Online (the sound bars on phones), then Menu. */}
+          {/* Right: Join Online (not on phones), then Menu. */}
           <div className={s.actions}>
             <a
               className={`${s.edgeLink} ${s.join}`}
@@ -253,25 +195,6 @@ export default function Hero() {
             >
               Join Online
             </a>
-
-            {/* Phones: the sound bars move up here, in place of Join Online. */}
-            <button
-              type="button"
-              className={`${s.sound} ${s.soundTop} ${soundOn ? "" : s.soundOff}`}
-              aria-pressed={soundOn}
-              aria-label="Sound"
-              onClick={toggleSound}
-              ref={(el) => {
-                if (el) soundBtns.current[0] = el;
-              }}
-            >
-              <span className={s.bars} aria-hidden="true">
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
-            </button>
 
             <button
               ref={menuButtonRef}
@@ -305,93 +228,63 @@ export default function Hero() {
         eager={menuIntent}
       />
 
-      {/* ---------------- bottom corners (over the hero and the menu) ---------------- */}
-      <div
-        className={`${s.corners} ${loaded ? s.in : ""} ${pastHero && !menuOpen ? s.away : ""}`}
-      >
-        <p className={s.copyright}>
-          © {year ?? ""} {site.name}.
-        </p>
-        <button
-          type="button"
-          className={`${s.sound} ${soundOn ? "" : s.soundOff}`}
-          aria-pressed={soundOn}
-          aria-label="Sound"
-          onClick={toggleSound}
-          ref={(el) => {
-            if (el) soundBtns.current[1] = el;
-          }}
-        >
-          <span className={s.edgeText}>Sound</span>
-          <span className={s.bars} aria-hidden="true">
-            <i />
-            <i />
-            <i />
-            <i />
-          </span>
-        </button>
-      </div>
-
       {/* ---------------- hero ---------------- */}
-      {/* The film stays put behind the whole section: first the opening
-          (title), which fades as the visitor scrolls while the film goes
-          dark, then the introduction, which scrolls up over it. */}
+      {/* The opening holds still and fades as the visitor scrolls, while the
+          introduction (Intro.tsx) comes up over it. */}
       <section ref={sectionRef} className={s.hero} aria-labelledby="hero-title">
-        <div className={s.backdrop} aria-hidden="true">
-          {/* The banner film, under the site's dark, grainy background. */}
-          <div className={s.bg}>
-            <video
-              ref={videoRef}
-              className={s.video}
-              src="/video/hero.mp4"
-              poster="/video/hero-poster.jpg"
-              muted
-              loop
-              playsInline
-              preload="auto"
-            />
+        <div className={s.stage} inert={heroGone}>
+          <div className={s.glow} aria-hidden="true">
+            <HeroGlow active={loaded && !heroGone && !menuOpen} />
           </div>
-          <div className={s.veil} />
-          <div className={s.dark} />
-          <div className={s.shade} />
-        </div>
 
-        <div className={s.front}>
-          <div className={s.opening}>
-            <div className={s.stage}>
-              <h1 id="hero-title" className="sr-only">
-                {site.name}
-              </h1>
+          <h1 id="hero-title" className="sr-only">
+            {site.name}
+          </h1>
 
-              {/* Rises into view as the loader clears. */}
-              <div className={`${s.titleBlock} ${loaded ? s.in : ""}`}>
-                <p className={s.title}>
-                  <span className={s.titleLine}>
-                    <span>Redefining the</span>
-                  </span>
-                  <span className={s.titleLine}>
-                    <span>
-                      <em>Worship</em> Experience.
-                    </span>
-                  </span>
-                </p>
-                <p className={s.tagline}>
-                  <span className={s.titleLine}>
-                    <span>A church for all, where no one is left behind.</span>
-                  </span>
-                </p>
-              </div>
-
-              {/* ---------------- bottom centre ---------------- */}
-              <div className={`${s.scrollWrap} ${loaded ? s.in : ""}`}>
-                <button type="button" className={s.scroll} onClick={scrollOn}>
-                  Scroll down to discover
-                </button>
-              </div>
+          {/* Rises into view as the loader clears. */}
+          <div className={`${s.titleBlock} ${loaded ? s.in : ""}`}>
+            <p className={s.tagline}>
+              <span className={s.titleLine}>
+                <span>A church for all,</span>
+              </span>
+              <span className={s.titleLine}>
+                <span>where no one is left behind.</span>
+              </span>
+            </p>
+            <p className={`${s.title} ${playfair.className}`}>
+              <span className={s.titleLine}>
+                <span>Redefining the</span>
+              </span>
+              <span className={s.titleLine}>
+                <span>Worship Experience.</span>
+              </span>
+            </p>
+            <div className={s.buttons}>
+              <a
+                className={`${s.button} ${s.solid}`}
+                href={site.contact.map}
+                target="_blank"
+                rel="noopener"
+              >
+                Join in Person <span aria-hidden="true">→</span>
+              </a>
+              <a
+                className={s.button}
+                href={site.joinOnline}
+                target="_blank"
+                rel="noopener"
+              >
+                Watch Now <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
 
-          <Intro />
+          {/* ---------------- bottom centre ---------------- */}
+          <div className={`${s.scrollWrap} ${loaded ? s.in : ""}`}>
+            <button type="button" className={s.scroll} onClick={scrollOn}>
+              Scroll down to discover
+            </button>
+          </div>
         </div>
       </section>
     </>

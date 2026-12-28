@@ -40,7 +40,10 @@ export function trackLoading(onProgress: (fraction: number) => void): () => void
 
   // ---------- the 3D Bible, byte by byte (desktop only: smaller screens
   // never show it, so they neither wait for it nor download it) ----------
-  const controller = new AbortController();
+  // Stopped by cancelling the reader: aborting the fetch would surface as an
+  // unhandled error wherever something else is also watching the request.
+  let reader: ReadableStreamDefaultReader<Uint8Array> | undefined;
+  const cancel = () => void reader?.cancel().catch(() => {});
   const wantsModel = !window.matchMedia("(max-width: 991px)").matches;
   (async () => {
     if (!wantsModel) {
@@ -49,9 +52,10 @@ export function trackLoading(onProgress: (fraction: number) => void): () => void
       return;
     }
     try {
-      const res = await fetch(BIBLE_MODEL_URL, { signal: controller.signal });
+      const res = await fetch(BIBLE_MODEL_URL);
       const total = Number(res.headers.get("content-length")) || 1_400_000;
-      const reader = res.body?.getReader();
+      reader = res.body?.getReader();
+      if (stopped) return cancel();
       if (!reader) {
         await res.arrayBuffer();
       } else {
@@ -78,7 +82,7 @@ export function trackLoading(onProgress: (fraction: number) => void): () => void
 
   return () => {
     stopped = true;
-    controller.abort();
+    cancel();
     window.clearInterval(pageTimer);
     window.clearTimeout(giveUp);
     window.removeEventListener("load", onLoad);
