@@ -3,7 +3,7 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import s from "./Gather.module.css";
 
-/** A grey heading whose letters turn white one after another as it is
+/** A faint heading whose letters light up one after another as it is
     scrolled up the screen. */
 export default function LitTitle({ id, text }: { id: string; text: string }) {
   const ref = useRef<HTMLHeadingElement>(null);

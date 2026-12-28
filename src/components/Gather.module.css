@@ -5,7 +5,7 @@
   padding: 10vh var(--edge) 0;
 }
 
-/* ---------- heading: each letter goes from grey to white ---------- */
+/* ---------- heading: each letter lights up ---------- */
 .title {
   --lit: 1;
   max-width: 85.6rem;
@@ -23,7 +23,7 @@
   color: color-mix(
     in srgb,
     var(--fg) clamp(0%, (var(--lit) * var(--count) - var(--i)) * 100%, 100%),
-    var(--txt-body)
+    var(--unlit-soft)
   );
 }
 
@@ -60,7 +60,7 @@
   width: 1px;
   background: linear-gradient(
     transparent,
-    rgba(255, 255, 255, 0.25),
+    color-mix(in srgb, var(--fg) 25%, transparent),
     transparent
   );
 }
@@ -174,7 +174,7 @@
     background: linear-gradient(
       to right,
       transparent,
-      rgba(255, 255, 255, 0.25),
+      color-mix(in srgb, var(--fg) 25%, transparent),
       transparent
     );
   }

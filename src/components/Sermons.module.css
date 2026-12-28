@@ -1,0 +1,410 @@
+/* Light: the Leadership page's warm paper. */
+.sermons {
+  position: relative;
+  z-index: 3;
+  padding: 14rem var(--edge) 16rem;
+  background: #f6f2ee;
+  color: #1a1410;
+}
+
+.sermons :focus-visible {
+  outline-color: #a14a12;
+}
+
+/* ---------- the title, drifting from edge to edge ---------- */
+.title {
+  container-type: inline-size;
+  margin-inline: calc(var(--edge) * -1);
+  overflow: hidden;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.title > div {
+  width: max-content;
+  font-size: max(11.4cqw, 6rem);
+  animation: drift 50s linear infinite paused;
+}
+
+.title[data-on] > div {
+  animation-play-state: running;
+}
+
+.title[data-on]:hover > div {
+  animation-play-state: paused;
+}
+
+.title span {
+  display: inline-block;
+}
+
+/* The bullet, with the same space on both sides. */
+.title i {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin: 0 0.24em 0 0.02em;
+  border-radius: 50%;
+  vertical-align: 0.27em;
+  background: #d40027;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- the sermons ---------- */
+/* On wide screens the left quarter stays empty. */
+@media (min-width: 992px) {
+  .sermons .list,
+  .more {
+    margin-left: 25%;
+  }
+}
+
+.list {
+  display: grid;
+  row-gap: 10rem;
+  margin: 11rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sermon {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 515fr) minmax(0, 428fr);
+  column-gap: 5rem;
+  align-items: start;
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 2.4rem;
+  overflow: hidden;
+  background: #d8cec4;
+}
+
+.picture img {
+  object-fit: cover;
+}
+
+.about {
+  display: grid;
+  row-gap: 4.4rem;
+}
+
+.count {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 300;
+  line-height: 1.2;
+  color: #4f453d;
+}
+
+.sermon h3 {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 3.4rem;
+  font-weight: 400;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+/* The whole sermon is the link. */
+.sermon h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 2.4rem;
+}
+
+.sermon h3 a:focus-visible {
+  outline: none;
+}
+
+.sermon h3 a:focus-visible::after {
+  outline: 2px solid #a14a12;
+  outline-offset: 0.6rem;
+}
+
+.preacher {
+  margin: 1.4rem 0 0;
+  font-size: max(1.9rem, 13px);
+  line-height: 1.4;
+  color: #2b231d;
+}
+
+.date {
+  width: max-content;
+  margin: 2.8rem 0 0;
+  padding: 0.5rem 1.3rem;
+  border: 1px solid #b9ada2;
+  border-radius: 10rem;
+  font-size: max(1.5rem, 12px);
+  line-height: 1.3;
+  color: #2b231d;
+}
+
+.more {
+  --fill: #d40027;
+  --on-fill: #fff;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.8em;
+  margin-top: 8rem;
+  padding: 1.05em 1.7em;
+  background: #1a1410;
+  color: #fff;
+  font-size: max(1.8rem, 13px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.more svg {
+  height: 0.72em;
+}
+
+/* ---------- hovering, where there is a mouse ---------- */
+.veil,
+.preview,
+.pointer {
+  display: none;
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  /* The picture dims... */
+  .veil {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 9, 9, 0.55);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  /* ...and a smaller one tilts up over it from below. */
+  .preview {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 72%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #1a1410;
+    box-shadow: 0 2.8rem 7rem -2.4rem rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transform: translate(-50%, -50%) perspective(60rem) translateY(75%)
+      rotateX(18deg) scale(0.95);
+    transition:
+      opacity 0.15s ease,
+      transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .preview span {
+    position: absolute;
+    inset: 0;
+    background: center / cover no-repeat;
+  }
+
+  .sermon:hover .veil,
+  .sermon:has(a:focus-visible) .veil {
+    opacity: 1;
+  }
+
+  .sermon:hover .preview,
+  .sermon:has(a:focus-visible) .preview {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Its three stills take turns. Naming them only here is what keeps them
+     from loading before they are wanted. */
+  .sermon:hover .preview span,
+  .sermon:has(a:focus-visible) .preview span {
+    background-image: var(--still);
+  }
+
+  .sermon:hover .preview span:nth-child(n + 2) {
+    animation: turn 2.7s step-end infinite;
+  }
+
+  .sermon:hover .preview span:nth-child(3) {
+    animation-name: turn-last;
+  }
+
+  /* The pointer, over a sermon. */
+  .sermon h3 a::after {
+    cursor: none;
+  }
+
+  .pointer {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    pointer-events: none;
+  }
+
+  .pointer span {
+    display: grid;
+    place-items: center;
+    width: 10rem;
+    height: 10rem;
+    margin: -5rem 0 0 -5rem;
+    border-radius: 50%;
+    background: #d40027;
+    color: #fff;
+    font-size: max(1.8rem, 13px);
+    font-weight: 500;
+    line-height: 1;
+    scale: 0;
+    transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pointer[data-on] span {
+    scale: 1;
+  }
+}
+
+@keyframes turn {
+  0% {
+    opacity: 0;
+  }
+  33.3% {
+    opacity: 1;
+  }
+}
+
+@keyframes turn-last {
+  0% {
+    opacity: 0;
+  }
+  66.6% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title > div {
+    animation: none;
+  }
+
+  .preview {
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s;
+  }
+
+  .sermon:hover .preview span:nth-child(n + 2) {
+    animation: none;
+  }
+}
+
+/* ---------- tablets ---------- */
+@media (max-width: 991px) {
+  .sermons {
+    padding-block: 10rem;
+  }
+
+  .list {
+    row-gap: 6rem;
+    margin-top: 6rem;
+  }
+
+  .sermon {
+    column-gap: 3.2rem;
+  }
+
+  .about {
+    row-gap: 2.4rem;
+  }
+
+  .count {
+    font-size: 2rem;
+  }
+
+  .sermon h3 {
+    font-size: 2.8rem;
+  }
+
+  .preacher {
+    margin-top: 1rem;
+    font-size: 1.7rem;
+  }
+
+  .date {
+    margin-top: 1.8rem;
+  }
+
+  .more {
+    margin-top: 6rem;
+  }
+}
+
+/* ---------- phones: the sermons in a row to swipe through ---------- */
+@media (max-width: 767px) {
+  .sermons {
+    padding-block: 8rem;
+  }
+
+  .list {
+    display: flex;
+    column-gap: 1.6rem;
+    margin: 4rem calc(var(--edge) * -1) 0;
+    padding-inline: var(--edge);
+    scroll-padding-inline: var(--edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sermon {
+    flex: 0 0 85%;
+    display: block;
+    scroll-snap-align: start;
+  }
+
+  .picture {
+    border-radius: 1.2rem;
+  }
+
+  .about {
+    row-gap: 1rem;
+    margin-top: 1.8rem;
+  }
+
+  .count {
+    font-size: 1.5rem;
+  }
+
+  .sermon h3 {
+    font-size: 2.4rem;
+  }
+
+  .preacher {
+    font-size: 1.6rem;
+  }
+
+  .date {
+    margin-top: 1.4rem;
+  }
+
+  .more {
+    display: flex;
+    justify-content: center;
+    margin-top: 4.8rem;
+    font-size: 1.7rem;
+  }
+}

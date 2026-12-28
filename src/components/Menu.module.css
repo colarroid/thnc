@@ -33,6 +33,7 @@
   top: -10vh;
   bottom: -10vh;
   right: 0;
+  opacity: var(--shape, 1);
   pointer-events: none;
 }
 
@@ -58,7 +59,7 @@
   left: 0;
   width: 15vw;
   pointer-events: none;
-  background: linear-gradient(to right, rgba(9, 9, 9, 0.6), rgba(9, 9, 9, 0));
+  background: linear-gradient(to right, color-mix(in srgb, var(--bg) 60%, transparent), transparent);
 }
 
 /* ---------- list + contact ---------- */
@@ -83,8 +84,8 @@
   overflow: clip;
   /* The top and bottom of the list fade out (a mask, so the shape behind
      still shows through). */
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 33.85%, #000 66.15%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 33.85%, #000 66.15%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--mask, 33.85%), #000 calc(100% - var(--mask, 33.85%)), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--mask, 33.85%), #000 calc(100% - var(--mask, 33.85%)), transparent);
 }
 
 .list {
@@ -341,7 +342,7 @@
     font-family: var(--f-serif);
     font-size: 1.6rem;
     line-height: 1.2;
-    color: var(--fg);
+    color: #fff;
   }
 
   .footCopy {

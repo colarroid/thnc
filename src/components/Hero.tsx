@@ -9,7 +9,6 @@ import { startGlide, type Glide } from "@/lib/glide";
 import { trackLoading } from "@/lib/siteProgress";
 import { useNavBar } from "@/lib/useNavBar";
 import { Chevron } from "./heroButton";
-import HeroGlow from "./HeroGlow";
 import Menu from "./Menu";
 import s from "./Hero.module.css";
 
@@ -69,6 +68,7 @@ export default function Hero() {
   // --h runs 0 to 1 over the first screen scrolled, holding for a sixth of it
   // and then gathering pace; CSS lifts and fades the title with it.
   const [heroGone, setHeroGone] = useState(false);
+  const [onFilm, setOnFilm] = useState(true); // the top bar is over the film
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -80,6 +80,7 @@ export default function Hero() {
       const h = Math.min(1, Math.max(0, p)) ** 2;
       el.style.setProperty("--h", h.toFixed(4));
       setHeroGone(h >= 1);
+      setOnFilm(h < 0.5);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -118,6 +119,26 @@ export default function Hero() {
     };
   }, [loaded, menuOpen]);
 
+  // ---------- behind the title: worship film, played while it shows ----------
+  // (Visitors who ask for less motion see its first picture instead.)
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const playing = loaded && !heroGone && !menuOpen;
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || !playing) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const sync = () => {
+      if (document.hidden) v.pause();
+      else void v.play().catch(() => {});
+    };
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      document.removeEventListener("visibilitychange", sync);
+      v.pause();
+    };
+  }, [playing]);
+
   // ---------- bottom centre: scroll on, to the introduction ----------
   const scrollOn = () => {
     const intro = document.getElementById("discover");
@@ -148,7 +169,7 @@ export default function Hero() {
               strokeDashoffset={RING_LEN * (1 - count / 100)}
             />
           </svg>
-          {/* The church mark, in white, breathing while the site loads. */}
+          {/* The church mark, breathing while the site loads. */}
           <Image
             className={s.loaderMark}
             src="/brand/favicon.png"
@@ -162,9 +183,10 @@ export default function Hero() {
 
       {/* ---------------- top edge (always on screen) ---------------- */}
       <header
-        className={`${s.top} ${loaded ? s.in : ""} ${scrolled && !menuOpen ? s.scrolled : ""}`}
+        className={`${s.top} ${loaded ? s.in : ""} ${scrolled && !menuOpen ? s.scrolled : ""} ${onFilm && !menuOpen ? s.onFilm : ""}`}
       >
-        {/* Clear at the top of the page; a frosted bar once scrolled. */}
+        {/* Clear at the top of the page; a frosted bar once scrolled. White
+            over the film, dark over the light page. */}
         <div className={s.frame}>
           <Link
             href="/"
@@ -173,6 +195,14 @@ export default function Hero() {
             onClick={() => setMenuOpen(false)}
           >
             <Image
+              src="/brand/hn-logo-dark.png"
+              alt=""
+              width={440}
+              height={220}
+              priority
+            />
+            <Image
+              className={s.logoWhite}
               src="/brand/hn-logo.png"
               alt=""
               width={440}
@@ -229,8 +259,16 @@ export default function Hero() {
           introduction (Intro.tsx) comes up over it. */}
       <section ref={sectionRef} className={s.hero} aria-labelledby="hero-title">
         <div className={s.stage} inert={heroGone}>
-          <div className={s.glow} aria-hidden="true">
-            <HeroGlow active={loaded && !heroGone && !menuOpen} />
+          <div className={s.backdrop} aria-hidden="true">
+            <video
+              ref={videoRef}
+              src="/video/hero.mp4"
+              poster="/video/hero-poster.jpg"
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
           </div>
 
           <h1 id="hero-title" className="sr-only">

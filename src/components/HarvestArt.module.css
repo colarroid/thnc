@@ -58,10 +58,6 @@
 
   .tall .art {
     position: relative;
-  }
-
-  .tall img {
-    -webkit-mask-image: linear-gradient(to top, transparent, #000 7%);
-    mask-image: linear-gradient(to top, transparent, #000 7%);
+    background: #4d6b82; /* its sky, until it shows */
   }
 }

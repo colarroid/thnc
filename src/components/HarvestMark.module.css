@@ -3,7 +3,7 @@
   width: 100%;
   height: auto;
   overflow: visible;
-  fill: #fff;
+  fill: var(--mark, #fff);
   fill-rule: evenodd;
 }
 

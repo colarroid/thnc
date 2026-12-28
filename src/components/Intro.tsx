@@ -44,7 +44,8 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 /**
  * "/ We are a movement": a large serif statement whose letters light up, one
  * after another, as it scrolls through the screen; the church's mission and a
- * link; then the theme of the year, which the film covers as it opens from a small frame to the full width.
+ * link; then the theme of the year, which the film
+ * covers as it opens from a small frame to the full width.
  * Sizes, spacing and scroll timing follow the reference site.
  */
 export default function Intro() {
@@ -54,7 +55,6 @@ export default function Intro() {
   const figureRef = useRef<HTMLElement>(null);
   const reelRef = useRef<HTMLDivElement>(null);
   const themeRef = useRef<HTMLParagraphElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   // ---------- scrolling ----------
   useEffect(() => {
@@ -145,39 +145,6 @@ export default function Intro() {
     };
   }, []);
 
-  // ---------- the film: fetched as it gets near, played while on screen ----------
-  useEffect(() => {
-    const v = videoRef.current;
-    const reel = reelRef.current;
-    if (!v || !reel) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const near = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        v.preload = "auto";
-        near.disconnect();
-      },
-      { rootMargin: "100% 0px" },
-    );
-    near.observe(reel);
-    let onScreen = false;
-    const sync = () => {
-      if (onScreen && !document.hidden) void v.play().catch(() => {});
-      else v.pause();
-    };
-    const seen = new IntersectionObserver(([e]) => {
-      onScreen = e.isIntersecting;
-      sync();
-    });
-    seen.observe(reel);
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      near.disconnect();
-      seen.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, []);
-
   return (
     <section
       ref={sectionRef}
@@ -245,20 +212,10 @@ export default function Intro() {
           <div className={s.frame}>
             <div ref={themeRef} className={s.theme}>
               <p className={montserrat.className}>2027 our year of</p>
-              <HarvestMark />
+              <HarvestMark plain />
             </div>
-            <div className={s.film}>
-              <video
-                ref={videoRef}
-                src="/video/hero.mp4"
-                poster="/video/hero-poster.jpg"
-                muted
-                loop
-                playsInline
-                preload="none"
-                aria-label="Scenes from worship at The Hope Nation Church"
-              />
-            </div>
+            {/* A black box for now: this section's own film goes in here. */}
+            <div className={s.film} aria-hidden="true" />
           </div>
         </div>
       </div>

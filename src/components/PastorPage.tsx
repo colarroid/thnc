@@ -48,7 +48,7 @@ export default function PastorPage({ slug }: { slug: string }) {
                 src={photo}
                 alt={`Portrait of ${name}`}
                 fill
-                sizes="(max-width: 767px) 92vw, (max-width: 991px) 30vw, 32vw"
+                sizes="(max-width: 767px) 92vw, (max-width: 991px) 30vw, 27vw"
                 loading="eager"
               />
             </div>

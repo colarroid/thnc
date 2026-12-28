@@ -19,7 +19,7 @@ export default function PromiseOfTheYear() {
   return (
     <PromiseRequest year={year}>
       <SiteHeader action={<RequestButton className={header.edgeLink} />} />
-      <main>
+      <main className={s.page}>
         {/* The year's artwork, its lettering growing in. Wide screens get it with
             the scenery carried out to both sides; upright ones, as drawn. */}
         <section className={s.hero} aria-labelledby="year-title">
@@ -31,7 +31,7 @@ export default function PromiseOfTheYear() {
           <div className={s.shade} />
 
           <div className={s.heroText} data-reveal-each="">
-            <p className={s.heroLine}>Our promise for the year</p>
+            <p className={s.heroLine}>Promise for the year</p>
             <RequestButton className={`ink ${s.button}`} />
           </div>
         </section>

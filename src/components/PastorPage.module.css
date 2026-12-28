@@ -7,10 +7,11 @@
   outline-color: #a14a12;
 }
 
+/* A box in the middle of the screen, 124rem wide. */
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 56rem) minmax(0, 82rem);
-  justify-content: space-between;
+  grid-template-columns: minmax(0, 46rem) minmax(0, 70rem);
+  justify-content: center;
   align-items: start;
   column-gap: 8rem;
   padding: 7rem var(--edge) 13rem;

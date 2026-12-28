@@ -79,6 +79,8 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
       linkRefs.current.forEach((a) => a?.parentElement?.removeAttribute("style"));
       return;
     }
+    // How much each step from the middle fades: less on the light menu.
+    const fade = parseFloat(getComputedStyle(listRef.current!).getPropertyValue("--fade")) || 0.32;
     let raf = 0;
     const draw = () => {
       raf = requestAnimationFrame(draw);
@@ -91,7 +93,7 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
         const d = i - pos.current;
         const far = Math.abs(d);
         li.style.transform = `translate3d(0, ${(d * itemH).toFixed(2)}px, 0)`;
-        li.style.opacity = far > VISIBLE ? "0" : String(Math.max(0, 1 - Math.max(0, far - 1) * 0.32));
+        li.style.opacity = far > VISIBLE ? "0" : String(Math.max(0, 1 - Math.max(0, far - 1) * fade));
         li.style.visibility = far > VISIBLE + 0.5 ? "hidden" : "visible";
       });
       const mid = within(Math.round(pos.current));
@@ -234,7 +236,7 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
         <svg viewBox="0 0 691 1100" height="100%" fill="none">
           <path
             d="M470 -108H640V300H1382V470H640V1208H470V470H150V300H470Z"
-            fill="white"
+            fill="currentColor"
             fillOpacity="0.05"
           />
         </svg>

@@ -1,0 +1,466 @@
+.section {
+  --soft: #f2918c;
+  --hint: rgba(242, 145, 140, 0.6); /* the gaps' prompts */
+  position: relative;
+  isolation: isolate;
+  padding: 24rem var(--edge) 16rem;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* The hero's moving colour, a screenful that stays put behind the form,
+   coming up out of the dark under the title. */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.glow > div {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  max-height: 100%;
+}
+
+.glow canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--bg) 18%,
+    rgba(9, 9, 9, 0.66) 55%,
+    rgba(9, 9, 9, 0.5)
+  );
+}
+
+/* Two lines; each rises out of its own mask. */
+.title {
+  margin: 0;
+  font-size: 13.4rem;
+  font-weight: 400;
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.title > span {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0 0.16em;
+  margin: -0.06em 0 -0.16em;
+}
+
+.title i {
+  display: block;
+  font-style: normal;
+  animation: rise 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.title > span + span i {
+  animation-delay: 0.12s;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: 8rem;
+  margin-top: 13rem;
+}
+
+.side {
+  position: sticky;
+  top: 15rem;
+  align-self: start;
+  margin: 0;
+  font-size: 2.4rem;
+  line-height: 1.4;
+}
+
+.side a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.side a:hover {
+  color: var(--soft);
+}
+
+/* ---------- the form ---------- */
+.form {
+  --rest: #aaa2a2; /* labels at rest */
+  --rule: rgba(255, 255, 255, 0.2);
+}
+
+.form h2 {
+  margin: 0 0 1rem;
+  font-size: max(1.5rem, 12px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--rest);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem 4rem;
+  align-items: start;
+}
+
+.field {
+  position: relative;
+  font-size: max(2rem, 16px);
+  line-height: 1.4;
+}
+
+/* So the open list lies over the boxes below. */
+.field:focus-within {
+  z-index: 1;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  position: absolute;
+  top: 1.55em;
+  left: 0;
+  transform-origin: 0 0;
+  color: var(--rest);
+  pointer-events: none;
+  transition:
+    top 0.3s,
+    transform 0.3s;
+}
+
+.field:focus-within label,
+.field[data-filled] label,
+.field:has(> :not(:placeholder-shown):is(input, textarea)):not(:has(> button))
+  label {
+  top: 0.45em;
+  transform: scale(0.8);
+}
+
+.field > :is(input:not([type="hidden"]), textarea, button) {
+  display: block;
+  width: 100%;
+  height: 4.4em;
+  margin: 0;
+  padding: 1.95em 0 0.85em;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+}
+
+.field.wide > textarea {
+  height: 11em;
+  resize: none;
+}
+
+/* Browsers paint their own ground behind filled-in details. */
+.field > input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  transition: background-color 99999s;
+}
+
+/* The line draws in from the left, and leaves to the right. */
+.line {
+  display: block;
+  height: 1px;
+  background: var(--rule);
+  pointer-events: none;
+}
+
+.line::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #fff;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition:
+    opacity 0.3s,
+    transform 0.3s cubic-bezier(0.59, 0.23, 0.22, 0.96),
+    background-color 0.3s;
+}
+
+.field:hover .line::after,
+.field[data-filled] .line::after,
+.field:has(> :not(:placeholder-shown):is(input, textarea)):not(:has(> button))
+  .line::after {
+  opacity: 0.5;
+  transform: none;
+  transform-origin: left;
+}
+
+.field.field:focus-within .line::after {
+  opacity: 1;
+  transform: none;
+  transform-origin: left;
+}
+
+.field.field:has([aria-invalid="true"]) .line::after {
+  background: #ffb4a8;
+  opacity: 1;
+  transform: none;
+}
+
+/* What to put right slides open under the line. */
+.error {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.25s ease,
+    visibility 0.25s;
+}
+
+.error[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.error p {
+  margin: 0;
+  overflow: hidden;
+}
+
+.error p,
+.failed p {
+  font-size: max(1.7rem, 13px);
+  line-height: 1.5;
+  color: #ffb4a8;
+}
+
+.error p::before {
+  content: "";
+  display: block;
+  height: 0.5em;
+}
+
+.failed p {
+  margin: 2.4rem 0 0;
+}
+
+/* ---------- the dropdown ---------- */
+.field > button {
+  cursor: pointer;
+}
+
+.field > button svg {
+  position: absolute;
+  top: 2.2em;
+  right: 0;
+  width: 0.7em;
+  color: var(--rest);
+  transition:
+    transform 0.3s,
+    color 0.3s;
+}
+
+.field:is(:hover, :focus-within) > button svg {
+  color: #fff;
+}
+
+.field > button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.list {
+  position: absolute;
+  z-index: 2;
+  top: 4.4em;
+  left: 0;
+  right: 0;
+  max-height: 15em;
+  padding: 0.6em 1.2em;
+  overflow-y: auto;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+.list[data-open] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.list > span {
+  display: block;
+  padding: 0.7em 0;
+  border-bottom: 1px solid var(--rule);
+  color: #8c8585;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.list > span:last-child {
+  border-bottom: 0;
+}
+
+/* The one under the pointer or the arrow keys, and the chosen one. */
+.list > .at {
+  color: #d6d0d0;
+}
+
+.list > [aria-selected="true"] {
+  color: #fff;
+}
+
+/* ---------- sending ---------- */
+.end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem 4rem;
+  margin-top: 4rem;
+  font-size: max(1.8rem, 13px);
+  line-height: 1.4;
+  color: #cfc8c8;
+}
+
+/* Red, and a dark circle grows out of the pointer to fill it. */
+.send {
+  --fill: #090909;
+  --on-fill: #fff;
+  flex: 0 0 auto;
+  padding: 1em 2em;
+  border: 1px solid #d40027;
+  border-radius: 10rem;
+  background: #d40027;
+  color: #fff;
+  font-family: var(--f-serif);
+  font-size: max(2.2rem, 16px);
+  line-height: 1.2;
+}
+
+.send.send.send:is(:hover, :focus-visible) {
+  border-color: #d40027;
+}
+
+.send:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.send:focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- sent ---------- */
+.thanks:focus {
+  outline: none;
+}
+
+.thanks h2 {
+  margin: 0;
+  font-size: 7.6rem;
+  font-weight: 400;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.thanks p {
+  margin: 2.4rem 0 0;
+  font-size: 2.4rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 991px) {
+  .section {
+    padding-block: 17rem 10rem;
+  }
+
+  .title {
+    font-size: 8.4rem;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 5rem;
+    margin-top: 8rem;
+  }
+
+  .side {
+    position: static;
+    order: 1;
+    font-size: 2rem;
+  }
+
+  .thanks h2 {
+    font-size: 6rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: 15rem 8rem;
+  }
+
+  .title {
+    font-size: 4.2rem;
+  }
+
+  .body {
+    margin-top: 5.6rem;
+  }
+
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+  }
+
+  .field.wide > textarea {
+    height: 9em;
+  }
+
+  .end {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 3rem;
+  }
+
+  .send {
+    width: 100%;
+  }
+
+  .thanks h2 {
+    font-size: 4.2rem;
+  }
+
+  .thanks p {
+    font-size: 1.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field label,
+  .line::after,
+  .error,
+  .list,
+  .field > button svg {
+    transition: none;
+  }
+}

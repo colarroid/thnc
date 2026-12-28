@@ -18,12 +18,14 @@ const HARVEST = [
  * The theme of the year. With `data-grown` on an ancestor the letters of
  * HARVEST grow up from the ground one after another, and the sickle swings in.
  * It hangs behind the top line and in front of the S, as on the flyer.
+ * With `plain`, the words alone.
  */
-export default function HarvestMark() {
+export default function HarvestMark({ plain }: { plain?: boolean }) {
   return (
     <svg
       className={s.mark}
-      viewBox="100 1236 1402 632"
+      // The sickle reaches above and below the words.
+      viewBox={plain ? "100 1396 1402 464" : "100 1236 1402 632"}
       role="img"
       aria-label="Supernatural Harvest"
     >
@@ -37,14 +39,16 @@ export default function HarvestMark() {
           />
         ))}
       </g>
-      <image
-        className={s.sickle}
-        href="/brand/sickle.webp"
-        x="884"
-        y="1234"
-        width="412"
-        height="634"
-      />
+      {!plain && (
+        <image
+          className={s.sickle}
+          href="/brand/sickle.webp"
+          x="884"
+          y="1234"
+          width="412"
+          height="634"
+        />
+      )}
       <path className={s.top} transform="translate(90 1380)" d={TOP} />
     </svg>
   );

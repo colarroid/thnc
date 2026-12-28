@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ContactLetter from "@/components/ContactLetter";
+import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import SiteHeader from "@/components/SiteHeader";
 import { site } from "@/lib/site";
@@ -17,7 +17,7 @@ export default function ContactUs() {
     <>
       <SiteHeader />
       <main>
-        <ContactLetter />
+        <ContactForm />
         <section
           className={s.info}
           aria-label="Contact details"

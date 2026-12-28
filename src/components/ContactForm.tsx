@@ -14,16 +14,16 @@ import { sendMessage, type ContactState } from "@/app/contact-us/actions";
 import { enquiries } from "@/lib/enquiries";
 import { site } from "@/lib/site";
 import HeroGlow from "./HeroGlow";
-import s from "./ContactLetter.module.css";
+import s from "./ContactForm.module.css";
 
 const playfair = Playfair_Display({ subsets: ["latin"], weight: "400" });
 
 const EMPTY: ContactState = {};
 const BLANK = { name: "", enquiry: "", subject: "", message: "", email: "" };
 
-/** The Contact page's opening: a message written as a letter, filling in the
-    gaps, over the hero's moving background. */
-export default function ContactLetter() {
+/** The Contact page's opening: the title and a form to write to us with,
+    over the hero's moving background. */
+export default function ContactForm() {
   const sectionRef = useRef<HTMLElement>(null);
   const [seen, setSeen] = useState(false);
 
@@ -60,18 +60,19 @@ export default function ContactLetter() {
           Rather talk?{" "}
           <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>Call us instead</a>
         </p>
-        <Letter />
+        <Form />
       </div>
     </section>
   );
 }
 
-function Letter() {
+function Form() {
   const [state, send, pending] = useActionState(sendMessage, EMPTY);
   const [values, setValues] = useState(BLANK);
+  const [edited, setEdited] = useState<string[]>([]); // since the last send
   const formRef = useRef<HTMLFormElement>(null);
   const thanksRef = useRef<HTMLDivElement>(null);
-  const { sent, errors = {}, failed } = state;
+  const { sent, failed } = state;
 
   // To the first thing to put right, or to the thanks that replace the form.
   useEffect(() => {
@@ -94,87 +95,48 @@ function Letter() {
       </div>
     );
 
+  // What is wrong with a field, until they start putting it right.
+  const wrong = (name: keyof typeof BLANK) =>
+    edited.includes(name) ? undefined : state.errors?.[name];
+  const set = (name: keyof typeof BLANK, value: string) => {
+    setValues((v) => ({ ...v, [name]: value }));
+    setEdited((e) => (e.includes(name) ? e : [...e, name]));
+  };
   const field = (name: keyof typeof BLANK) => ({
+    id: `contact-${name}`,
     name,
     value: values[name],
-    onChange: (
-      e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    ) => {
-      const { value } = e.currentTarget;
-      setValues((v) => ({ ...v, [name]: value }));
-    },
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+      set(name, e.currentTarget.value),
     required: true,
-    "aria-invalid": Boolean(errors[name]),
-    "aria-describedby": errors[name] ? "letter-errors" : undefined,
+    placeholder: " ", // unseen: tells the CSS when the box is empty
+    "aria-invalid": Boolean(wrong(name)),
+    "aria-describedby": `contact-${name}-error`,
   });
 
   return (
     <form
       ref={formRef}
-      className={s.letter}
-      data-reveal-each=""
-      aria-label="Send us a message"
+      className={s.form}
+      data-reveal=""
+      aria-labelledby="contact-form-title"
       noValidate
       action={send}
       // Sent by hand, so that React doesn't empty the form after an error.
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
+        setEdited([]);
         startTransition(() => send(data));
       }}
     >
-      <p>
-        Hello, I’m{" "}
-        <Gap value={values.name} hint="your name">
-          <input
-            {...field("name")}
-            autoComplete="name"
-            maxLength={120}
-            placeholder="your name"
-            aria-label="Your name"
-          />
-        </Gap>
-      </p>
-      <p>
-        My type of enquiry is{" "}
-        <Gap value={values.enquiry} hint="choose one" kind="pick">
-          <Pick
-            name="enquiry"
-            label="Type of enquiry"
-            hint="choose one"
-            options={enquiries}
-            value={values.enquiry}
-            onPick={(enquiry) => setValues((v) => ({ ...v, enquiry }))}
-            invalid={Boolean(errors.enquiry)}
-          />
-        </Gap>
-      </p>
-      <p>
-        The subject is{" "}
-        <Gap value={values.subject} hint="your subject">
-          <input
-            {...field("subject")}
-            maxLength={200}
-            placeholder="your subject"
-            aria-label="Subject"
-          />
-        </Gap>
-      </p>
-      <p>
-        and I’d like to say
-        <Gap value={values.message} hint="how can we help?" kind="tall">
-          <textarea
-            {...field("message")}
-            rows={1}
-            maxLength={5000}
-            placeholder="how can we help?"
-            aria-label="Message"
-          />
-        </Gap>
-      </p>
-      <p>
-        Reply to me at{" "}
-        <Gap value={values.email} hint="your email">
+      <h2 id="contact-form-title">Send us a message</h2>
+
+      <div className={s.fields}>
+        <Field name="name" label="Your name" error={wrong("name")}>
+          <input {...field("name")} autoComplete="name" maxLength={120} />
+        </Field>
+        <Field name="email" label="Your email" error={wrong("email")}>
           <input
             {...field("email")}
             type="email"
@@ -183,11 +145,30 @@ function Letter() {
             autoCapitalize="none"
             spellCheck={false}
             maxLength={254}
-            placeholder="your email"
-            aria-label="Email address"
           />
-        </Gap>
-      </p>
+        </Field>
+        <Field
+          name="enquiry"
+          label="Type of enquiry"
+          error={wrong("enquiry")}
+          filled={Boolean(values.enquiry)}
+        >
+          <Pick
+            name="enquiry"
+            label="Type of enquiry"
+            options={enquiries}
+            value={values.enquiry}
+            onPick={(enquiry) => set("enquiry", enquiry)}
+            invalid={Boolean(wrong("enquiry"))}
+          />
+        </Field>
+        <Field name="subject" label="Subject" error={wrong("subject")}>
+          <input {...field("subject")} maxLength={200} />
+        </Field>
+        <Field name="message" label="Message" error={wrong("message")} wide>
+          <textarea {...field("message")} maxLength={5000} />
+        </Field>
+      </div>
 
       <div className="sr-only" aria-hidden="true">
         <label>
@@ -196,28 +177,62 @@ function Letter() {
         </label>
       </div>
 
-      <div id="letter-errors" role="alert" className={s.errors}>
-        {[...Object.values(errors), failed].filter(Boolean).map((text) => (
-          <p key={text}>{text}</p>
-        ))}
+      <div role="alert" className={s.failed}>
+        {failed && <p>{failed}</p>}
       </div>
 
       <div className={s.end}>
-        <button type="submit" className={`ink ${s.send}`} disabled={pending}>
-          {pending ? "Sending…" : "Send"}
-        </button>
         <span>We only use your details to reply to you.</span>
+        <button type="submit" className={`ink ${s.send}`} disabled={pending}>
+          {pending ? "Sending…" : "Send message"}
+        </button>
       </div>
     </form>
   );
 }
 
-/** The dropdown: a button in the letter, and its list in the site's style.
+/** A box with its label resting in it. The label moves up out of the way once
+    the box is in use or filled in, and a line draws itself underneath. */
+function Field({
+  name,
+  label,
+  error,
+  filled,
+  wide,
+  children,
+}: {
+  name: string;
+  label: string;
+  error?: string;
+  /** For the dropdown; the others are read by the CSS. */
+  filled?: boolean;
+  wide?: boolean;
+  children: ReactNode;
+}) {
+  // Kept while the message slides shut.
+  const [last, setLast] = useState(error);
+  if (error && error !== last) setLast(error);
+
+  return (
+    <div
+      className={`${s.field} ${wide ? s.wide : ""}`}
+      data-filled={filled || undefined}
+    >
+      <label htmlFor={`contact-${name}`}>{label}</label>
+      {children}
+      <span className={s.line} />
+      <div className={s.error} data-open={error ? "" : undefined}>
+        <p id={`contact-${name}-error`}>{last}</p>
+      </div>
+    </div>
+  );
+}
+
+/** The dropdown: a button like the other boxes, and its list.
     Focus stays on the button; the arrow keys move a highlight in the list. */
 function Pick({
   name,
   label,
-  hint,
   options,
   value,
   onPick,
@@ -225,7 +240,6 @@ function Pick({
 }: {
   name: string;
   label: string;
-  hint: string;
   options: readonly string[];
   value: string;
   onPick: (value: string) => void;
@@ -277,20 +291,19 @@ function Pick({
       <button
         type="button"
         role="combobox"
-        className={value ? "" : s.unset}
-        aria-label={label}
+        id={`contact-${name}`}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={`${id}-list`}
         aria-activedescendant={open ? `${id}-${at}` : undefined}
         aria-required="true"
         aria-invalid={invalid}
-        aria-describedby={invalid ? "letter-errors" : undefined}
+        aria-describedby={`contact-${name}-error`}
         onClick={() => (open ? setOpen(false) : show())}
         onKeyDown={onKeyDown}
         onBlur={() => setOpen(false)}
       >
-        {value || hint}
+        {value}
         <svg viewBox="0 0 14 8" fill="none" stroke="currentColor">
           <path d="m1 1 6 6 6-6" strokeWidth="1.5" />
         </svg>
@@ -301,7 +314,7 @@ function Pick({
         role="listbox"
         aria-label={label}
         className={s.list}
-        hidden={!open}
+        data-open={open || undefined}
         // Keeps the focus, and so the list, while an option is pressed.
         onMouseDown={(e) => e.preventDefault()}
       >
@@ -320,27 +333,5 @@ function Pick({
         ))}
       </span>
     </>
-  );
-}
-
-/** A gap in the letter: as wide (or as tall) as what is written in it. */
-function Gap({
-  value,
-  hint,
-  kind,
-  children,
-}: {
-  value: string;
-  hint: string;
-  kind?: "tall" | "pick";
-  children: ReactNode;
-}) {
-  return (
-    <span
-      className={`${s.gap} ${kind ? s[kind] : ""}`}
-      data-value={(value || hint) + (kind === "tall" ? " " : "")}
-    >
-      {children}
-    </span>
   );
 }

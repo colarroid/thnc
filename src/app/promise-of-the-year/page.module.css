@@ -1,3 +1,13 @@
+/* Warm paper, as on the Leadership page; the footer stays dark. */
+.page {
+  background: #f6f2ee;
+  color: #1a1410;
+}
+
+.word :focus-visible {
+  outline-color: #a14a12;
+}
+
 /* ---------- hero: the year's artwork ---------- */
 .hero {
   position: relative;
@@ -5,22 +15,18 @@
   height: 100svh;
   min-height: 60rem;
   overflow: hidden;
-  background: #0b0d0c;
+  background: #4d6b82; /* the picture's sky, until it shows */
+  color: #fff;
 }
 
-/* Quiets the far sides and the edges the header and text sit on. */
+/* Only what the white header and text need to be read on the picture. */
 .shade {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(to top, #090909, rgba(9, 9, 9, 0) 5%),
-    linear-gradient(to bottom, rgba(9, 9, 9, 0.5), rgba(9, 9, 9, 0) 18%),
-    radial-gradient(
-      ellipse 62% 90% at 50% 45%,
-      rgba(9, 12, 14, 0) 45%,
-      rgba(9, 12, 14, 0.4) 100%
-    );
+    linear-gradient(to top, rgba(9, 20, 28, 0.45), rgba(9, 20, 28, 0) 22%),
+    linear-gradient(to bottom, rgba(9, 30, 48, 0.45), rgba(9, 30, 48, 0) 18%);
 }
 
 .heroText {
@@ -35,7 +41,7 @@
 
 .heroLine {
   margin: 0;
-  max-width: 24rem;
+  white-space: nowrap;
   font-family: var(--f-serif);
   font-size: 3.2rem;
   line-height: 1.15;
@@ -65,7 +71,7 @@
   font-size: 3.2rem;
   font-weight: 400;
   line-height: 1.1;
-  color: #8a8a8a;
+  color: #655a52;
 }
 
 .verses {
@@ -78,7 +84,7 @@
 .verse {
   margin: 0;
   padding-top: 3.2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid #d3c9c0;
 }
 
 .verse blockquote {
@@ -91,7 +97,8 @@
 .verse figcaption {
   margin-top: 3.2rem;
   font-size: 1.8rem;
-  color: #f6c66b;
+  font-weight: 500;
+  color: #8a5200;
 }
 
 /* ---------- tablets and phones: the flyer as drawn, text beneath ---------- */
@@ -100,14 +107,15 @@
     height: auto;
     min-height: 0;
     padding-bottom: 6rem;
-    background: var(--bg);
+    background: none;
+    color: inherit;
   }
 
   .shade {
     background: linear-gradient(
       to bottom,
-      rgba(9, 9, 9, 0.5),
-      rgba(9, 9, 9, 0) 14%
+      rgba(9, 30, 48, 0.45),
+      rgba(9, 30, 48, 0) 14%
     );
   }
 
@@ -144,7 +152,6 @@
   }
 
   .heroLine {
-    max-width: none;
     font-size: 2.6rem;
   }
 

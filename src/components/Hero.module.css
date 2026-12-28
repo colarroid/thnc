@@ -19,29 +19,39 @@
   overflow: hidden;
 }
 
-/* The moving background (HeroGlow.tsx), dimmed for the text and melting into
-   the page below; it goes dark as the hero is scrolled away. */
-.glow {
+/* The worship film, dimmed so the white text over it always reads. It fades
+   into the light page as the hero is scrolled away. */
+.backdrop {
   position: absolute;
   inset: 0;
-  background: #1a0f20;
+  background: #0c0908;
   opacity: calc(1 - var(--h));
 }
 
-.glow canvas {
+.backdrop video {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 
-.glow::after {
+.backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to top, var(--bg), transparent 26%),
-    linear-gradient(to bottom, rgba(9, 9, 9, 0.45), transparent 26%),
-    linear-gradient(to right, rgba(9, 9, 9, 0.4), transparent 70%);
+    linear-gradient(to bottom, rgba(12, 9, 8, 0.4), transparent 24%),
+    linear-gradient(to right, rgba(12, 9, 8, 0.4), transparent 75%),
+    rgba(12, 9, 8, 0.45);
+}
+
+/* What lies on the film is white. */
+.titleBlock,
+.scrollWrap,
+.onFilm {
+  --fg: #fff;
+  --bg: #1a1410;
+  --glass: rgba(23, 23, 23, 0.7);
 }
 
 /* ---------- title: each line rises out of its own mask, in turn ---------- */
@@ -49,10 +59,10 @@
 .titleBlock {
   --w: min(100%, 192rem);
   position: absolute;
-  top: 50%;
+  bottom: 11rem; /* clear of the scroll prompt */
   left: calc((100% - var(--w)) / 2 + 10rem + (var(--w) - 56rem) / 12);
   right: var(--edge);
-  transform: translateY(calc(-50% - var(--h) * 150%));
+  transform: translateY(calc(var(--h) * -150%));
   opacity: calc(1 - var(--h));
   will-change: opacity, transform;
   text-align: left;
@@ -135,21 +145,23 @@
   align-items: center;
   column-gap: 0.7em;
   padding: 0.95em 1.6em;
-  border: 1px solid #fff;
+  --fill: var(--fg);
+  --on-fill: var(--bg);
+  border: 1px solid var(--fg);
   font-family: var(--f-body);
   font-size: max(1.8rem, 13px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: 0.02em;
-  color: #fff;
+  color: var(--fg);
   pointer-events: auto;
 }
 
 .solid {
   --fill: #d40027;
   --on-fill: #fff;
-  background: #fff;
-  color: #1a1a1a;
+  background: var(--fg);
+  color: var(--bg);
 }
 
 .button > svg {
@@ -249,7 +261,7 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   align-items: center;
   padding: var(--fp);
   border: 1px solid transparent;
-  background-color: rgba(23, 23, 23, 0);
+  background-color: transparent;
   transition:
     padding 0.55s cubic-bezier(0.22, 0.8, 0.24, 1),
     background-color 0.4s,
@@ -262,12 +274,12 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   pointer-events: auto;
 }
 
-/* Scrolled: translucent dark glass with a hairline edge. */
+/* Scrolled: translucent glass with a hairline edge. */
 .scrolled .frame {
   /* More room inside, left and right: the logo and links ease inward. */
   padding-inline: var(--fx);
-  background-color: rgba(23, 23, 23, 0.7);
-  border-color: rgba(255, 255, 255, 0.08);
+  background-color: var(--glass);
+  border-color: color-mix(in srgb, var(--fg) 10%, transparent);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
@@ -331,6 +343,7 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
 }
 
 .logo {
+  position: relative;
   display: block;
   width: 13rem;
 }
@@ -339,6 +352,30 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* The logo for dark grounds, laid over the other while on the film. */
+.logo .logoWhite {
+  position: absolute;
+  inset: 0;
+}
+
+.logo img {
+  transition: opacity 0.4s;
+}
+
+.logo:has(.logoWhite) img:first-child,
+.logo .logoWhite {
+  opacity: 0;
+}
+
+.top:not(.onFilm) .logo img:first-child,
+.onFilm .logo .logoWhite {
+  opacity: 1;
+}
+
+.edgeLink {
+  transition: color 0.4s;
 }
 
 /* ---------- bottom centre: scroll prompt with a moving shine ---------- */
@@ -370,15 +407,15 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   -webkit-text-fill-color: transparent;
   background-image: linear-gradient(
     92deg,
-    rgba(255, 255, 255, 0.16),
-    rgba(255, 255, 255, 0.2) 5%,
-    #fff 25%,
-    rgba(255, 255, 255, 0.2) 45%,
-    rgba(255, 255, 255, 0.16) 50%,
-    rgba(255, 255, 255, 0.22) 55%,
-    #fff 75%,
-    rgba(255, 255, 255, 0.2) 95%,
-    rgba(255, 255, 255, 0.16)
+    color-mix(in srgb, var(--fg) 16%, transparent),
+    color-mix(in srgb, var(--fg) 20%, transparent) 5%,
+    var(--fg) 25%,
+    color-mix(in srgb, var(--fg) 20%, transparent) 45%,
+    color-mix(in srgb, var(--fg) 16%, transparent) 50%,
+    color-mix(in srgb, var(--fg) 22%, transparent) 55%,
+    var(--fg) 75%,
+    color-mix(in srgb, var(--fg) 20%, transparent) 95%,
+    color-mix(in srgb, var(--fg) 16%, transparent)
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;
@@ -450,7 +487,7 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   width: 9.6rem;
   height: 9.6rem;
   border-style: solid;
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: color-mix(in srgb, var(--fg) 18%, transparent);
   /* The progress arc traces this one, so it holds still once grown. */
   animation: ringIn 1.3s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
@@ -562,12 +599,11 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   stroke-linecap: butt;
 }
 
-/* The favicon, turned white, pulsing inside the inner ring. */
+/* The church mark, pulsing inside the inner ring. */
 .loaderMark {
   position: relative;
   width: 5.4rem;
   height: auto;
-  filter: brightness(0) invert(1);
   animation: markPulse 1.2s ease-in-out infinite;
 }
 
@@ -640,6 +676,10 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
     display: none;
   }
 
+  .titleBlock {
+    bottom: 6rem;
+  }
+
   .actions {
     column-gap: 2.4rem;
   }
@@ -672,5 +712,34 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
 
   .title {
     font-size: 4rem;
+  }
+}
+
+/* Phones on their side: sized by the height, so the title stays clear of
+   the logo. */
+@media (max-height: 480px) and (max-width: 991px) and (orientation: landscape) {
+  .scrollWrap {
+    display: none;
+  }
+
+  .titleBlock {
+    bottom: 6vh;
+  }
+
+  .tagline {
+    margin-bottom: 2vh;
+    font-size: 4.6vh;
+  }
+
+  .title {
+    font-size: 10vh;
+  }
+
+  .buttons {
+    margin-top: 5vh;
+  }
+
+  .button {
+    font-size: 13px;
   }
 }
