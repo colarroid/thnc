@@ -188,7 +188,7 @@
 /* The theme of the year: centred on the screen, behind the film. */
 .theme {
   --w: 88rem;
-  --mark: var(--fg);
+  --mark: var(--red);
   position: absolute;
   top: calc(50% - var(--w) * 0.194);
   left: calc(50% - var(--w) / 2);
