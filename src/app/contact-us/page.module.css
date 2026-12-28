@@ -1,0 +1,110 @@
+.info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 6rem;
+  padding: 15rem calc(var(--edge) + 5rem);
+  background: #f6f2ee;
+  color: #1a1410;
+  font-size: 2.2rem;
+  line-height: 1.6;
+}
+
+.heading {
+  margin: 0 0 1.6rem;
+  font-family: var(--f-serif);
+  font-size: 3.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.details {
+  margin: 0;
+}
+
+.details dt {
+  font-weight: 600;
+}
+
+.details dd + dt {
+  margin-top: 2rem;
+}
+
+.details dd {
+  margin: 0;
+  color: #5b514a;
+}
+
+.details a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.details a:hover {
+  color: #1a1410;
+}
+
+.address {
+  max-width: 17em;
+}
+
+.line {
+  margin: 0;
+  color: #5b514a;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.8em;
+  margin-top: 3rem;
+  padding: 1.05em 1.7em;
+  background: #1a1410;
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.3s;
+}
+
+.button svg {
+  height: 0.72em;
+  transition: transform 0.3s;
+}
+
+.button:hover {
+  background: #d40027;
+}
+
+.button:hover svg {
+  transform: translateX(0.25em);
+}
+
+.info :focus-visible {
+  outline-color: #a14a12;
+}
+
+@media (max-width: 991px) {
+  .info {
+    column-gap: 4rem;
+    padding: 9rem var(--edge);
+    font-size: 1.9rem;
+  }
+
+  .heading {
+    font-size: 3.2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .info {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 5rem;
+    padding-block: 7rem;
+    font-size: 1.7rem;
+  }
+
+  .button {
+    font-size: 1.6rem;
+  }
+}

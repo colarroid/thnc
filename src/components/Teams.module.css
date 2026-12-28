@@ -167,6 +167,7 @@
 }
 
 .person {
+  position: relative;
   flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
   scroll-snap-align: start;
 }

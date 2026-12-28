@@ -18,6 +18,20 @@ const LOADER_END = 99; // the count stops here and the site is revealed
 const RING_R = 49.5; // progress ring, drawn on the inner circle (viewBox 100)
 const RING_LEN = 2 * Math.PI * RING_R;
 
+/** Where the pointer crossed a button's edge: its hover colour spreads from
+ *  there, and shrinks back to there. */
+const inkFrom = (e: React.PointerEvent<HTMLElement>) => {
+  const box = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--x", `${e.clientX - box.left}px`);
+  e.currentTarget.style.setProperty("--y", `${e.clientY - box.top}px`);
+};
+
+const Chevron = () => (
+  <svg viewBox="0 0 8 14" fill="none" stroke="currentColor" aria-hidden="true">
+    <path d="m1 1 6 6-6 6" strokeWidth="1.8" />
+  </svg>
+);
+
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -262,19 +276,23 @@ export default function Hero() {
             <div className={s.buttons}>
               <a
                 className={`${s.button} ${s.solid}`}
+                onPointerEnter={inkFrom}
+                onPointerLeave={inkFrom}
                 href={site.contact.map}
                 target="_blank"
                 rel="noopener"
               >
-                Join in Person <span aria-hidden="true">→</span>
+                Join in Person <Chevron />
               </a>
               <a
                 className={s.button}
+                onPointerEnter={inkFrom}
+                onPointerLeave={inkFrom}
                 href={site.joinOnline}
                 target="_blank"
                 rel="noopener"
               >
-                Watch Now <span aria-hidden="true">→</span>
+                Watch Now <Chevron />
               </a>
             </div>
           </div>

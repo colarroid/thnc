@@ -1,6 +1,6 @@
 import { createHash, randomInt } from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
 import promises from "./promises.json";
+import { database } from "./supabase";
 
 // Server only. Remembers which promise each email was given (in Supabase),
 // so the same email always gets the same promise. No two emails share one
@@ -18,23 +18,11 @@ const publicPart = ({ reference, text }: Scripture): Scripture => ({
 });
 
 async function give(year: number, person: string) {
-  // Either name will do for each.
-  const url = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key =
-    process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) {
-    if (process.env.NODE_ENV === "development") {
-      const { giveLocally } = await import("./promiseStore.local");
-      return giveLocally(year, person, ids);
-    }
-    throw new Error(
-      `Not set: ${[!url && "SUPABASE_URL", !key && "SUPABASE_SERVICE_ROLE_KEY"].filter(Boolean).join(" and ")}`,
-    );
+  const supabase = database();
+  if (!supabase) {
+    const { giveLocally } = await import("./promiseStore.local");
+    return giveLocally(year, person, ids);
   }
-
-  const supabase = createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
   const { data, error } = await supabase
     .rpc("give_promise", { p_year: year, p_person: person, p_ids: ids })
     .single<{ promise_id: number; returning_person: boolean }>();

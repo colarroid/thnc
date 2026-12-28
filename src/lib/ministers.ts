@@ -3,6 +3,8 @@ export type Minister = {
   name: string;
   role: string;
   photo: string;
+  /** Paragraphs; *asterisks* mark a title in italics. */
+  bio?: string[];
 };
 
 const PHOTOS = "/images/ministers";
@@ -12,11 +14,25 @@ export const ministers: Minister[] = [
     name: "Olumide Owolabi",
     role: "Senior Pastor",
     photo: `${PHOTOS}/olumide-owolabi.jpg`,
+    bio: [
+      "Olumide Owolabi is a pastor, author and business leader. He and his wife, Pastor ImisiOluwa Owolabi, serve together as Lead Pastors of The Hope Nation Church.",
+      "He is the author of *Built, Not Self-Made: A Man’s Guide to Building With God*. Drawing on Psalm 127, the book challenges the idea of the self-made man. Its message is simple: God made man, and only God can define him.",
+      "Olumide also brings years of leadership in the marketplace. He has held senior commercial roles in aviation and consumer goods, including at Air France-KLM and Guinness Nigeria, and most recently served as Country Manager of Travelstart Nigeria. His work has earned him several awards, including Air France-KLM’s global Sales Excellence Champion of Champions in 2019.",
+      "In the church and in the workplace, he is committed to helping people grow and lead well.",
+    ],
   },
   {
     name: "ImisiOluwa Owolabi",
     role: "Senior Pastor",
     photo: `${PHOTOS}/imisioluwa-owolabi.jpg`,
+    bio: [
+      "ImisiOluwa Owolabi is a transformational leader, pastor, strategist, certified therapist, and legacy builder who seamlessly integrates faith, strategy, and innovation to inspire sustainable hope and global leadership.",
+      "She is the President of Hope365 Ministries and Founder of Dreams Meet Strategy (DMS), a globally-focused academy and consulting firm that helps individuals and organizations birth ideas, structure sustainable businesses, elevate leadership, and shape lasting legacies.",
+      "Through pioneering platforms like the Hope365 App (a revolutionary, free one-stop hub for courses, community, and personal/spiritual development) and movements like WhenFriendsPray and The Intercession and Revival Academy (IARA), ImisiOluwa equips a generation of kingdom-focused, solution-driven leaders who are spiritually rooted and globally relevant.",
+      "A holder of a Master’s degree in Theology, with over 16 years of experience as a corporate trainer and strategist, her voice combines prophetic insight, emotional intelligence, and strategic innovation, helping people turn purpose into influence and vision into tangible results, reflecting her belief that faith and leadership are not separate journeys, but one cohesive calling.",
+      "An award-winning voice in leadership and ministry, ImisiOluwa has been featured in Leading Ladies Africa’s 100 Most Inspiring Women in Nigeria, The Church 100, and Mogulette Africa’s 100 Most Inspiring Women in Africa. Her books, *When Prayer Becomes A Lifestyle: Prayer Looks Good on You* and others, continue to shape lives across generations.",
+      "She co-pastors The Hope Nation Church in Lagos, Nigeria, alongside her husband and best friend, Olumide Owolabi, and carries one life-defining identity, “Jesus’ Baby,” committed to building a world where faith fuels strategy, living each day to inspire hope, awaken greatness, and extend God’s kingdom influence across every sphere.",
+    ],
   },
   {
     name: "Emmanuel Aina",
