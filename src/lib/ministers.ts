@@ -3,6 +3,8 @@ export type Minister = {
   name: string;
   role: string;
   photo: string;
+  /** Their page's address: /leadership/slug (a folder in src/app/leadership). */
+  slug?: string;
   /** Paragraphs; *asterisks* mark a title in italics. */
   bio?: string[];
 };
@@ -12,6 +14,7 @@ const PHOTOS = "/images/ministers";
 export const ministers: Minister[] = [
   {
     name: "Olumide Owolabi",
+    slug: "olumide-owolabi",
     role: "Senior Pastor",
     photo: `${PHOTOS}/olumide-owolabi.jpg`,
     bio: [
@@ -23,6 +26,7 @@ export const ministers: Minister[] = [
   },
   {
     name: "ImisiOluwa Owolabi",
+    slug: "imisioluwa-owolabi",
     role: "Senior Pastor",
     photo: `${PHOTOS}/imisioluwa-owolabi.jpg`,
     bio: [
@@ -55,6 +59,9 @@ export const ministers: Minister[] = [
     photo: `${PHOTOS}/funke-oloyede.jpg`,
   },
 ];
+
+/** The address of someone's own page, if they have one. */
+export const bioPath = ({ slug }: Minister) => slug && `/leadership/${slug}`;
 
 export type Team = { id: string; name: string; members: Minister[] };
 

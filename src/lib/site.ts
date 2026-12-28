@@ -2,6 +2,13 @@
 // thehopenation.church pages until this site has its own.
 const CHURCH = "https://thehopenation.church";
 
+/** Whether a menu link is the page being visited ("page"), or the section it
+    belongs to ("true"), as Leadership is for each pastor's page. */
+export function currentFor(href: string, pathname: string) {
+  if (href === pathname) return "page";
+  if (href !== "/" && pathname.startsWith(`${href}/`)) return "true";
+}
+
 export const site = {
   name: "The Hope Nation Church",
   joinOnline: `${CHURCH}/stream`,

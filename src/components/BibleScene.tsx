@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { drawPage, layoutBible } from "@/lib/biblePages";
+import { startPainter } from "@/lib/biblePainter";
 
 /*
   An open Bible for the menu. The book itself is the "Open Bible" model by
@@ -50,7 +50,6 @@ const D = MODEL_PAGE_D * S;
 const SEGS = 48; // pieces across a page, for the curl
 const ROWS = 6; // pieces head to tail
 const LEAD = 0.65; // how far the outer edge leads the turn (the curl)
-const FIRST_PAGE_NO = 1113; // printed number of the first page of Psalms
 
 /** Height of the right-hand page at u (0 at the spine, 1 at the fore-edge). */
 function pageHeight(u: number) {
@@ -172,19 +171,16 @@ export default function BibleScene({ turnRef, active, className }: Props) {
       if (disposed) return;
       await breathe();
       if (disposed) return;
-      const { pages, startPage } = layoutBible();
-      await breathe();
-      if (disposed) return;
 
       // ---------- renderer ----------
       const lite = softwareGraphics();
       const renderer = new THREE.WebGLRenderer({ antialias: !lite, alpha: true, powerPreference: "high-performance" });
       // Full sharpness, up to 2x. Without a graphics card, turning pages are
-      // drawn at 70% (fast), then redrawn sharp once the book is still.
+      // drawn at 45%, twenty times a second (the list stays smooth), then redrawn sharp once the book is still.
       // (Drawn a little larger than the screen when still: smooths the edges
       // that the lighter mode cannot.)
       const sharpRatio = lite ? Math.min(window.devicePixelRatio * 1.6, 2) : Math.min(window.devicePixelRatio, 2);
-      const movingRatio = lite ? 0.7 : sharpRatio;
+      const movingRatio = lite ? 0.45 : sharpRatio;
       renderer.setPixelRatio(movingRatio);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -193,7 +189,7 @@ export default function BibleScene({ turnRef, active, className }: Props) {
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.domElement.style.cssText = "display:block;width:100%;height:100%";
       host.appendChild(renderer.domElement);
-      const maxAniso = renderer.capabilities.getMaxAnisotropy();
+      const maxAniso = lite ? 2 : renderer.capabilities.getMaxAnisotropy();
 
       const scene = new THREE.Scene();
       // Soft studio reflections, so leather and gold read as real materials.
@@ -271,31 +267,65 @@ export default function BibleScene({ turnRef, active, className }: Props) {
       model.position.z = -MODEL_PAGE_MID_Z * S;
       book.add(model);
 
-      // ---------- page textures, painted when first needed ----------
+      // ---------- page textures, painted in the background ----------
       // Spread s shows page L(s) on the left and R(s) on the right; spread 0
       // opens on the first page of St. John.
-      const L = (s: number) => startPage + 2 * s - 1;
-      const R = (s: number) => startPage + 2 * s;
-      const cache = new Map<number, THREE.CanvasTexture>();
+      const L = (s: number) => 2 * s - 1;
+      const R = (s: number) => 2 * s;
+      let raf = 0;
+      let dirty = true; // something changed: draw again
+      const cache = new Map<number, THREE.Texture>();
+      let wanted: number[] = []; // the pages round this spread, nearest first
+      let painting = false;
+      const paintNext = () => {
+        if (painting || disposed) return;
+        const k = wanted.find((w) => !cache.has(w));
+        if (k === undefined) return;
+        painting = true;
+        painter.paint(k);
+      };
+      const want = (s: number) => {
+        wanted = [L(s), R(s), R(s + 1), L(s + 1), R(s - 1), L(s - 1), R(s + 2), L(s + 2), R(s - 2), L(s - 2)];
+        paintNext();
+      };
+      // Copying a page to the graphics card is quick, but not when the
+      // processor stands in for one: then it waits until the list is still.
+      let arrived: (() => void) | null = null;
+      const painter = startPainter((k, picture) => {
+        if (disposed) return;
+        const keep = () => {
+          arrived = null;
+          painting = false;
+          const t = new THREE.Texture(picture as ImageBitmap);
+          t.flipY = !(picture instanceof ImageBitmap); // the worker's are flipped already
+          t.colorSpace = THREE.SRGBColorSpace;
+          t.anisotropy = maxAniso;
+          t.needsUpdate = true;
+          renderer.initTexture(t);
+          if (picture instanceof ImageBitmap) picture.close(); // the graphics card has it now
+          cache.set(k, t);
+          while (cache.size > 16) {
+            // Drop the page furthest from the ones being read.
+            const far = [...cache.keys()].reduce((a, b) => (Math.abs(b - wanted[0]) > Math.abs(a - wanted[0]) ? b : a));
+            cache.get(far)?.dispose();
+            cache.delete(far);
+          }
+          if (wanted.indexOf(k) < 4) dirty = true; // it may be showing
+          paintNext();
+        };
+        if (lite && activeRef.current && raf) arrived = keep;
+        else keep();
+      });
+      cleanups.push(() => painter.stop());
+      // A page still being painted shows the nearest one that is ready: the
+      // words cannot be read mid-turn, and nothing has to wait.
       const texFor = (k: number) => {
-        let t = cache.get(k);
-        if (t) {
-          cache.delete(k);
-          cache.set(k, t); // most recently used last
-          return t;
-        }
-        const isRight = (k - startPage) % 2 === 0;
-        // A left-hand page is the back of a sheet, so it is painted mirrored.
-        t = new THREE.CanvasTexture(drawPage(pages, k, FIRST_PAGE_NO + (k - startPage), isRight, !isRight));
-        t.colorSpace = THREE.SRGBColorSpace;
-        t.anisotropy = maxAniso;
-        cache.set(k, t);
-        while (cache.size > 16) {
-          const [oldest, ot] = cache.entries().next().value as [number, THREE.CanvasTexture];
-          cache.delete(oldest);
-          ot.dispose();
-        }
-        return t;
+        const ready = cache.get(k);
+        if (ready) return ready;
+        let best: number | null = null;
+        for (const c of cache.keys())
+          if ((c - k) % 2 === 0 && (best === null || Math.abs(c - k) < Math.abs(best - k))) best = c;
+        return best === null ? null : cache.get(best)!;
       };
 
       const pageMat = (side: THREE.Side) =>
@@ -332,7 +362,6 @@ export default function BibleScene({ turnRef, active, className }: Props) {
 
       // ---------- framing: spine near the left edge, left page off screen ----------
       book.rotation.set(0.05, -0.32, 0);
-      let dirty = true;
       const resize = () => {
         const w = host.clientWidth;
         const h = host.clientHeight;
@@ -354,8 +383,6 @@ export default function BibleScene({ turnRef, active, className }: Props) {
 
       // ---------- draw only when the list moves ----------
       let last = NaN;
-      let prefetch: number[] = [];
-      let raf = 0;
       let sharp = !lite;
       let movedAt = 0;
       const setRatio = (r: number) => {
@@ -364,15 +391,16 @@ export default function BibleScene({ turnRef, active, className }: Props) {
         renderer.setSize(host.clientWidth, host.clientHeight, false);
       };
       const tick = () => {
-        // Menu closed: stop. Pages still get painted ahead, in idle time.
+        // Menu closed: stop.
         if (!activeRef.current) {
           raf = 0;
-          paintAhead();
+          arrived?.();
           return;
         }
         raf = requestAnimationFrame(tick);
         const p = turnRef.current ?? 0;
         if (p !== last || dirty) {
+          if (lite && performance.now() - movedAt < 50) return;
           if (lite) {
             setRatio(movingRatio);
             sharp = false;
@@ -391,26 +419,15 @@ export default function BibleScene({ turnRef, active, className }: Props) {
           }
           leaf.visible = f > 0;
           renderer.render(scene, camera);
-          prefetch = [R(s + 1), L(s + 1), R(s - 1), L(s - 1), L(s + 2), R(s + 2)].filter((k) => !cache.has(k));
-        } else if (!sharp && performance.now() - movedAt > 220) {
+          if (wanted[0] !== L(s)) want(s);
+        } else if (!sharp && performance.now() - movedAt > 400) {
           // Still for a moment: one sharp frame.
           sharp = true;
           setRatio(sharpRatio);
           renderer.render(scene, camera);
-        } else if (prefetch.length) {
-          // Paint one upcoming page per quiet frame, so turning never stalls.
-          texFor(prefetch.shift()!);
+        } else if (arrived && performance.now() - movedAt > 600) {
+          arrived();
         }
-      };
-      let idleId = 0;
-      const paintAhead = () => {
-        if (idleId || !prefetch.length || !window.requestIdleCallback) return;
-        idleId = window.requestIdleCallback(() => {
-          idleId = 0;
-          if (disposed || activeRef.current || !prefetch.length) return;
-          texFor(prefetch.shift()!);
-          paintAhead();
-        });
       };
       wakeRef.current = () => {
         if (!raf && !disposed) {
@@ -421,7 +438,6 @@ export default function BibleScene({ turnRef, active, className }: Props) {
 
       cleanups.push(() => {
         cancelAnimationFrame(raf);
-        if (idleId) window.cancelIdleCallback(idleId);
         ro.disconnect();
         scene.traverse((o) => {
           if (o instanceof THREE.Mesh) {
@@ -438,15 +454,20 @@ export default function BibleScene({ turnRef, active, className }: Props) {
       });
 
       // The first two pages, then the shaders (in the background where the
-      // browser can), each with a breath, then the first frame.
+      // browser can), then the first frame.
       {
         const s0 = Math.floor((turnRef.current ?? 0) + 1e-4);
+        want(s0);
+        while (!cache.has(L(s0)) || !cache.has(R(s0))) {
+          await new Promise((r) => window.setTimeout(r, 30));
+          if (disposed) return;
+        }
         leftMat.map = texFor(L(s0));
-        await breathe();
-        if (disposed) return;
         rightMat.map = texFor(R(s0));
-        await breathe();
-        if (disposed) return;
+        // The turning leaf needs its picture now too, or its shader would be
+        // built during the first turn.
+        leafFront.map = rightMat.map;
+        leafBack.map = leftMat.map;
         try {
           await renderer.compileAsync(scene, camera);
         } catch {
@@ -459,7 +480,6 @@ export default function BibleScene({ turnRef, active, className }: Props) {
       renderer.render(scene, camera);
       last = turnRef.current ?? 0;
       dirty = false;
-      prefetch = [R(1), L(1), R(-1), L(-1)].filter((k) => !cache.has(k));
       tick();
     };
 

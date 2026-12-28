@@ -45,8 +45,22 @@ type Line =
 type Ref = { y: number; text: string };
 export type Page = { title?: string; head: string; range: string; cols: Line[][]; refs: Ref[] };
 
+export type Canvas = HTMLCanvasElement | OffscreenCanvas;
+type Ctx = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+
+/** A canvas, on the page or in a worker (which has no document). */
+function makeCanvas(w: number, h: number): Canvas {
+  if (typeof document === "undefined") return new OffscreenCanvas(w, h);
+  const c = document.createElement("canvas");
+  c.width = w;
+  c.height = h;
+  return c;
+}
+// Kept in ordinary memory: the finished page is copied out, not shown.
+const context = (c: Canvas) => c.getContext("2d", { willReadFrequently: true }) as Ctx;
+
 let fonts = { body: "", sc: "", num: "", serif: BIBLE_SERIF };
-let measureCtx: CanvasRenderingContext2D | null = null;
+let measureCtx: Ctx | null = null;
 
 function setFonts(serif: string) {
   fonts = {
@@ -58,7 +72,7 @@ function setFonts(serif: string) {
 }
 
 function measure(text: string, font: string) {
-  if (!measureCtx) measureCtx = document.createElement("canvas").getContext("2d")!;
+  if (!measureCtx) measureCtx = context(makeCanvas(1, 1));
   measureCtx.font = font;
   return measureCtx.measureText(text).width;
 }
@@ -170,7 +184,7 @@ function buildRefs(books: Book[]) {
 }
 
 /** Lays the whole excerpt out into pages. */
-export function layoutBible(serif = BIBLE_SERIF): { pages: Page[]; startPage: number } {
+function layoutBible(serif = BIBLE_SERIF): { pages: Page[]; startPage: number } {
   setFonts(serif);
   const books = kjv as Book[];
   const refFor = buildRefs(books);
@@ -321,7 +335,7 @@ function rand(seed: number) {
 }
 
 /** Letter-spaced capitals, centred on cx. */
-function spaced(g: CanvasRenderingContext2D, text: string, cx: number, y: number, tracking: number) {
+function spaced(g: Ctx, text: string, cx: number, y: number, tracking: number) {
   const chars = [...text];
   const widths = chars.map((c) => g.measureText(c).width);
   const total = widths.reduce((a, b) => a + b, 0) + tracking * (chars.length - 1);
@@ -332,7 +346,7 @@ function spaced(g: CanvasRenderingContext2D, text: string, cx: number, y: number
   });
 }
 
-function rule(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, w: number) {
+function rule(g: Ctx, x0: number, y0: number, x1: number, y1: number, w: number) {
   g.lineWidth = w;
   g.beginPath();
   g.moveTo(x0, y0);
@@ -341,13 +355,13 @@ function rule(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y
 }
 
 /** Text with a hairline of ink round it: the heavy look of letterpress. */
-function inked(g: CanvasRenderingContext2D, t: string, x: number, y: number) {
+function inked(g: Ctx, t: string, x: number, y: number) {
   g.fillText(t, x, y);
   g.strokeText(t, x, y);
 }
 
 /** Paints a page's type. gutterLeft: the spine is on the left of this page. */
-function paintText(g: CanvasRenderingContext2D, page: Page, pageNo: number, gutterLeft: boolean, seed: number) {
+function paintText(g: Ctx, page: Page, pageNo: number, gutterLeft: boolean, seed: number) {
   const r = rand(seed);
   const left = gutterLeft ? INNER : OUTER;
   const right = PAGE_W - (gutterLeft ? OUTER : INNER);
@@ -437,16 +451,14 @@ function paintText(g: CanvasRenderingContext2D, page: Page, pageNo: number, gutt
   });
 }
 
-const papers: HTMLCanvasElement[] = [];
+const papers: Canvas[] = [];
 
 /** Paper sheets, painted once and shared round the pages (they are costly). */
 function paper(index: number) {
   const k = ((index % 3) + 3) % 3;
   if (papers[k]) return papers[k];
-  const c = document.createElement("canvas");
-  c.width = PAGE_W;
-  c.height = PAGE_H;
-  const g = c.getContext("2d")!;
+  const c = makeCanvas(PAGE_W, PAGE_H);
+  const g = context(c);
   const r = rand(k * 7919 + 17);
   g.fillStyle = PAPER;
   g.fillRect(0, 0, PAGE_W, PAGE_H);
@@ -479,13 +491,11 @@ function paper(index: number) {
  * page, spine on its left. mirror: flipped, for a page seen from the back of
  * a sheet in 3D.
  */
-export function drawPage(pages: Page[], index: number, pageNo: number, gutterLeft: boolean, mirror: boolean) {
+function drawPage(pages: Page[], index: number, pageNo: number, gutterLeft: boolean, mirror: boolean) {
   const n = pages.length;
   const at = (k: number) => pages[((k % n) + n) % n];
-  const c = document.createElement("canvas");
-  c.width = PAGE_W;
-  c.height = PAGE_H;
-  const g = c.getContext("2d")!;
+  const c = makeCanvas(PAGE_W, PAGE_H);
+  const g = context(c);
 
   if (mirror) {
     g.translate(PAGE_W, 0);
@@ -496,10 +506,8 @@ export function drawPage(pages: Page[], index: number, pageNo: number, gutterLef
   g.drawImage(paper(index), 0, 0);
 
   // The type is drawn on its own layer, then laid on the paper in one go.
-  const layer = document.createElement("canvas");
-  layer.width = PAGE_W;
-  layer.height = PAGE_H;
-  const lg = layer.getContext("2d")!;
+  const layer = makeCanvas(PAGE_W, PAGE_H);
+  const lg = context(layer);
 
   // ---- show-through: the other side of the leaf, faint and reversed ----
   const back = gutterLeft ? index + 1 : index - 1;
@@ -528,4 +536,18 @@ export function drawPage(pages: Page[], index: number, pageNo: number, gutterLef
   g.fillRect(0, 0, PAGE_W, PAGE_H);
 
   return c;
+}
+
+const FIRST_PAGE_NO = 1113; // printed number of the first page of St. John
+let bible: ReturnType<typeof layoutBible> | null = null;
+
+/**
+ * Paints a page, counted from the first page of St. John (0). Even pages are
+ * right-hand ones; a left-hand page is the back of a sheet, so it is painted
+ * mirrored.
+ */
+export function paintPage(page: number) {
+  bible ??= layoutBible();
+  const isRight = page % 2 === 0;
+  return drawPage(bible.pages, bible.startPage + page, FIRST_PAGE_NO + page, isRight, !isRight);
 }

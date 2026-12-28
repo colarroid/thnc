@@ -200,6 +200,23 @@
   color: #655a52;
 }
 
+.bio {
+  display: inline-block;
+  margin-top: 1.4rem;
+  padding: 0.6rem 0;
+  font-size: 1.7rem;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* The whole card opens the bio. */
+.bio::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 @media (max-width: 991px) {
   .bar {
     --under: 10rem;
@@ -284,6 +301,11 @@
 
   .role {
     margin-top: 0.4rem;
+    font-size: 1.6rem;
+  }
+
+  .bio {
+    margin-top: 0.8rem;
     font-size: 1.6rem;
   }
 }

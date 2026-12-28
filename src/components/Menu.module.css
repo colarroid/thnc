@@ -139,6 +139,11 @@
   transform-origin: left;
 }
 
+/* The page being visited stays underlined as the wheel turns. */
+.link[aria-current]::after {
+  transform: scaleX(1);
+}
+
 .link:hover,
 .link:focus-visible {
   color: var(--fg);

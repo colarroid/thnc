@@ -131,7 +131,8 @@ export default function HeroGlow({
     const sync = () => {
       cancelAnimationFrame(raf);
       raf = 0;
-      if (activeRef.current && !document.hidden && !still.matches) {
+      const covered = document.body.classList.contains("no-scroll");
+      if (activeRef.current && !covered && !document.hidden && !still.matches) {
         last = performance.now();
         raf = requestAnimationFrame(step);
       }
@@ -141,10 +142,14 @@ export default function HeroGlow({
     const ro = new ResizeObserver(fit);
     ro.observe(canvas);
     document.addEventListener("visibilitychange", sync);
+    // The open menu covers the page and locks its scrolling: rest meanwhile.
+    const lock = new MutationObserver(sync);
+    lock.observe(document.body, { attributeFilter: ["class"] });
     sync();
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      lock.disconnect();
       document.removeEventListener("visibilitychange", sync);
       syncRef.current = null;
     };

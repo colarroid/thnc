@@ -5,6 +5,7 @@ import {
   startTransition,
   useActionState,
   useEffect,
+  useId,
   useRef,
   useState,
 } from "react";
@@ -18,7 +19,7 @@ import s from "./ContactLetter.module.css";
 const playfair = Playfair_Display({ subsets: ["latin"], weight: "400" });
 
 const EMPTY: ContactState = {};
-const BLANK = { name: "", subject: "", message: "", email: "" };
+const BLANK = { name: "", enquiry: "", subject: "", message: "", email: "" };
 
 /** The Contact page's opening: a message written as a letter, filling in the
     gaps, over the hero's moving background. */
@@ -79,7 +80,7 @@ function Letter() {
       const bad = formRef.current?.querySelector<HTMLElement>(
         "[aria-invalid=true]",
       );
-      (bad?.querySelector("input") ?? bad)?.focus();
+      bad?.focus();
     }
   }, [state]);
 
@@ -133,22 +134,20 @@ function Letter() {
           />
         </Gap>
       </p>
-      <div
-        className={s.line}
-        role="radiogroup"
-        aria-required="true"
-        aria-invalid={Boolean(errors.enquiry)}
-        aria-labelledby="enquiry-label"
-        aria-describedby={errors.enquiry ? "letter-errors" : undefined}
-      >
-        <span id="enquiry-label">My type of enquiry is</span>{" "}
-        {enquiries.map((type) => (
-          <label key={type} className={s.choice}>
-            <input type="radio" name="enquiry" value={type} required />
-            <span>{type}</span>
-          </label>
-        ))}
-      </div>
+      <p>
+        My type of enquiry is{" "}
+        <Gap value={values.enquiry} hint="choose one" kind="pick">
+          <Pick
+            name="enquiry"
+            label="Type of enquiry"
+            hint="choose one"
+            options={enquiries}
+            value={values.enquiry}
+            onPick={(enquiry) => setValues((v) => ({ ...v, enquiry }))}
+            invalid={Boolean(errors.enquiry)}
+          />
+        </Gap>
+      </p>
       <p>
         The subject is{" "}
         <Gap value={values.subject} hint="your subject">
@@ -162,7 +161,7 @@ function Letter() {
       </p>
       <p>
         and I’d like to say
-        <Gap value={values.message} hint="how can we help?" tall>
+        <Gap value={values.message} hint="how can we help?" kind="tall">
           <textarea
             {...field("message")}
             rows={1}
@@ -212,22 +211,133 @@ function Letter() {
   );
 }
 
+/** The dropdown: a button in the letter, and its list in the site's style.
+    Focus stays on the button; the arrow keys move a highlight in the list. */
+function Pick({
+  name,
+  label,
+  hint,
+  options,
+  value,
+  onPick,
+  invalid,
+}: {
+  name: string;
+  label: string;
+  hint: string;
+  options: readonly string[];
+  value: string;
+  onPick: (value: string) => void;
+  invalid: boolean;
+}) {
+  const [open, setOpen] = useState(false);
+  const [at, setAt] = useState(0); // the highlighted option
+  const id = useId();
+
+  const show = () => {
+    setAt(Math.max(options.indexOf(value), 0));
+    setOpen(true);
+  };
+  const pick = (i: number) => {
+    onPick(options[i]);
+    setOpen(false);
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const last = options.length - 1;
+    const letter = options.findIndex((o) =>
+      o.toLowerCase().startsWith(e.key.toLowerCase()),
+    );
+    const to =
+      e.key === "ArrowDown"
+        ? Math.min(at + 1, last)
+        : e.key === "ArrowUp"
+          ? Math.max(at - 1, 0)
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? last
+              : letter;
+    if (e.key === "Escape") setOpen(false);
+    else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (open) pick(at);
+      else show();
+    } else if (to >= 0) {
+      e.preventDefault();
+      if (!open) show();
+      if (open || to === letter) setAt(to);
+    }
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        role="combobox"
+        className={value ? "" : s.unset}
+        aria-label={label}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={`${id}-list`}
+        aria-activedescendant={open ? `${id}-${at}` : undefined}
+        aria-required="true"
+        aria-invalid={invalid}
+        aria-describedby={invalid ? "letter-errors" : undefined}
+        onClick={() => (open ? setOpen(false) : show())}
+        onKeyDown={onKeyDown}
+        onBlur={() => setOpen(false)}
+      >
+        {value || hint}
+        <svg viewBox="0 0 14 8" fill="none" stroke="currentColor">
+          <path d="m1 1 6 6 6-6" strokeWidth="1.5" />
+        </svg>
+      </button>
+      <input type="hidden" name={name} value={value} />
+      <span
+        id={`${id}-list`}
+        role="listbox"
+        aria-label={label}
+        className={s.list}
+        hidden={!open}
+        // Keeps the focus, and so the list, while an option is pressed.
+        onMouseDown={(e) => e.preventDefault()}
+      >
+        {options.map((option, i) => (
+          <span
+            key={option}
+            id={`${id}-${i}`}
+            role="option"
+            aria-selected={option === value}
+            className={i === at ? s.at : ""}
+            onMouseMove={() => setAt(i)}
+            onClick={() => pick(i)}
+          >
+            {option}
+          </span>
+        ))}
+      </span>
+    </>
+  );
+}
+
 /** A gap in the letter: as wide (or as tall) as what is written in it. */
 function Gap({
   value,
   hint,
-  tall = false,
+  kind,
   children,
 }: {
   value: string;
   hint: string;
-  tall?: boolean;
+  kind?: "tall" | "pick";
   children: ReactNode;
 }) {
   return (
     <span
-      className={`${s.gap} ${tall ? s.tall : ""}`}
-      data-value={(value || hint) + (tall ? " " : "")}
+      className={`${s.gap} ${kind ? s[kind] : ""}`}
+      data-value={(value || hint) + (kind === "tall" ? " " : "")}
     >
       {children}
     </span>

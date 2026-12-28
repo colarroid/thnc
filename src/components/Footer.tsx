@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { BackToTop, Year } from "./FooterEnd";
+import { BackToTop, PageLink, Year } from "./FooterEnd";
 import s from "./Footer.module.css";
 
 const { email, phones, address, map } = site.contact;
@@ -138,9 +138,9 @@ function Item({
     </>
   );
   return href.startsWith("/") ? (
-    <Link href={href} className={s.link}>
+    <PageLink href={href} className={s.link}>
       {inside}
-    </Link>
+    </PageLink>
   ) : (
     <a
       href={href}

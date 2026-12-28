@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { site } from "@/lib/site";
+import { currentFor, site } from "@/lib/site";
 import s from "./Menu.module.css";
 
 const BibleScene = dynamic(() => import("./BibleScene"), { ssr: false });
@@ -32,14 +32,16 @@ function loopDelta(a: number, n: number) {
 
 export default function Menu({ open, onClose, toggleRef, year, ready, eager }: Props) {
   const pathname = usePathname();
+  // The page being visited (or its section), or -1 when it isn't in the menu.
+  const here = items.findIndex((item) => currentFor(item.href, pathname));
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
   // pos: the item in the middle, as a float so the wheel glides between items.
-  const pos = useRef(0);
-  const target = useRef(0);
-  const [active, setActive] = useState(0);
+  const pos = useRef(Math.max(here, 0));
+  const target = useRef(Math.max(here, 0));
+  const [active, setActive] = useState(Math.max(here, 0));
 
   // Tablets and phones (991px and under) get a plain scrolling list, no
   // wheel and no Bible, as on the reference site.
@@ -75,7 +77,6 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
     if (compact) {
       // The list lays itself out; clear anything the wheel left behind.
       linkRefs.current.forEach((a) => a?.parentElement?.removeAttribute("style"));
-      pos.current = target.current = 0;
       return;
     }
     let raf = 0;
@@ -197,14 +198,19 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
     };
   }, [open, onClose, toggleRef, compact]);
 
-  // ---------- open: start on Home, lock the page, focus the middle item ----------
+  // ---------- open: start on this page, lock the page, focus the middle item ----------
   useEffect(() => {
     document.body.classList.toggle("no-scroll", open);
     if (!open) return;
-    pos.current = target.current = 0;
-    linkRefs.current[0]?.focus({ preventScroll: true });
+    const start = Math.max(here, 0);
+    pos.current = target.current = start;
+    const link = linkRefs.current[start];
+    link?.focus({ preventScroll: true });
+    // (The small-screen list scrolls; the wheel turns by itself.)
+    if (window.matchMedia("(max-width: 991px)").matches)
+      link?.scrollIntoView({ block: "center", behavior: "instant" });
     return () => document.body.classList.remove("no-scroll");
-  }, [open]);
+  }, [open, here]);
 
   // Tabbing onto an item turns the wheel to it.
   const onItemFocus = (i: number) => {
@@ -249,8 +255,8 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
                     linkRefs.current[i] = el;
                   }}
                   href={item.href}
-                  className={`${s.link} ${i === (compact ? 0 : active) ? s.active : ""}`}
-                  aria-current={item.href === pathname ? "page" : undefined}
+                  className={`${s.link} ${i === (compact ? here : active) ? s.active : ""}`}
+                  aria-current={currentFor(item.href, pathname)}
                   onFocus={() => onItemFocus(i)}
                   onClick={() => {
                     if (item.href === pathname) onClose();

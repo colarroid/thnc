@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { Team } from "@/lib/ministers";
-import Bio from "./Bio";
+import { bioPath, type Team } from "@/lib/ministers";
 import s from "./Teams.module.css";
 
 /** One team: its name, and its people in a row that slides sideways. */
@@ -80,7 +80,16 @@ export default function TeamRow({ team }: { team: Team }) {
             </div>
             <h3 className={s.personName}>{m.name}</h3>
             <p className={s.role}>{m.role}</p>
-            {m.bio && <Bio person={m} />}
+            {m.slug && (
+              <Link
+                href={bioPath(m)!}
+                className={s.bio}
+                aria-label={`Read bio of ${m.name}`}
+                draggable={false}
+              >
+                Read bio
+              </Link>
+            )}
           </li>
         ))}
       </ul>

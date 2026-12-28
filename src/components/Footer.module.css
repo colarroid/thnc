@@ -107,6 +107,12 @@
   font-weight: 500;
 }
 
+.link[aria-current] {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
 .address {
   align-items: flex-start;
   max-width: 36rem;
