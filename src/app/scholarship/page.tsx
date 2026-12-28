@@ -594,7 +594,7 @@ export default function Scholarship() {
           <ScholarshipChecker />
         </div>
       </main>
-      <Footer ground="dark" />
+      <Footer />
     </>
   );
 }

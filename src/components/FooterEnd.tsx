@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { currentFor } from "@/lib/site";
-import { useEffect, useState } from "react";
 
 /** This year, read in the browser so a page built last year isn't stale. */
 export function Year() {
@@ -36,4 +35,29 @@ export function PageLink(props: {
 }) {
   const current = currentFor(props.href, usePathname());
   return <Link {...props} aria-current={current} />;
+}
+
+/** The drifting name. It only moves while it is on screen (data-on). */
+export function Drift({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const watch = new IntersectionObserver(([entry]) =>
+      el.toggleAttribute("data-on", entry.isIntersecting),
+    );
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className={className} aria-hidden="true">
+      <div>{children}</div>
+    </div>
+  );
 }

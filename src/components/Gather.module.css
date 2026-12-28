@@ -1,0 +1,209 @@
+/* Type, colours and spacing are the reference site's, at each screen size. */
+.gather {
+  position: relative;
+  z-index: 3;
+  padding: 10vh var(--edge) 0;
+}
+
+/* ---------- heading: each word goes from near-black to grey ---------- */
+.title {
+  --lit: 1;
+  max-width: 85.6rem;
+  margin: 0 auto 3.2rem;
+  font-family: var(--f-serif);
+  font-size: 7.2rem;
+  font-weight: 400;
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.title span {
+  color: color-mix(
+    in srgb,
+    var(--txt-body)
+      clamp(0%, (var(--lit) * (var(--count) + 3) - var(--i)) * 33.3%, 100%),
+    #212121
+  );
+}
+
+/* ---------- the three ways ---------- */
+.ways {
+  --col: 44.9rem;
+  /* The reference's gap, or what three columns leave of the screen. */
+  --gap: clamp(
+    8rem,
+    (100vw - var(--edge) * 2 - 1.6rem - var(--col) * 3) / 2,
+    16.8rem
+  );
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, var(--col)));
+  justify-content: center;
+  column-gap: var(--gap);
+}
+
+.way {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 11rem 0;
+  text-align: center;
+}
+
+.way + .way::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gap) / -2);
+  width: 1px;
+  background: linear-gradient(
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+}
+
+.icon {
+  width: 10rem;
+  height: 10rem;
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Each line draws itself in once its card appears (Reveals.tsx). */
+.icon path {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+[data-unseen] .icon path {
+  stroke-dashoffset: 1;
+  transition: none;
+}
+
+.way h3 {
+  margin: 5rem 0 2rem;
+  font-family: var(--f-serif);
+  font-size: 3.2rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.way p {
+  margin: 0 0 3.2rem;
+  font-size: 1.8rem;
+  line-height: 1.625;
+  text-wrap: pretty;
+  color: var(--txt-body);
+}
+
+.way strong {
+  display: block;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.button {
+  --fill: #d40027;
+  --on-fill: #fff;
+  margin-top: auto;
+  padding: 1.9rem 3.9rem;
+  border: 1px solid #d40027;
+  border-radius: 10rem;
+  font-family: var(--f-serif);
+  font-size: 2rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Small laptops, where the scale stops shrinking. */
+@media (max-width: 1200px) and (min-width: 992px) {
+  .way p {
+    font-size: max(1.8rem, 13px);
+  }
+}
+
+@media (max-width: 991px) {
+  .title {
+    max-width: 57rem;
+    font-size: 4.8rem;
+  }
+
+  .ways {
+    --gap: 4.8rem;
+  }
+
+  .way h3 {
+    margin-top: 4.2rem;
+  }
+
+  .way p {
+    font-size: 1.6rem;
+  }
+
+  .button {
+    padding-inline: 3rem;
+  }
+}
+
+/* Phones: one after another, the lines lying between them. */
+@media (max-width: 767px) {
+  .gather {
+    padding: 0 2rem 3rem;
+  }
+
+  .title {
+    max-width: none;
+    margin-bottom: 8rem;
+    font-size: 3.2rem;
+    line-height: 1.25;
+  }
+
+  .ways {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8rem;
+  }
+
+  .way {
+    padding: 0;
+  }
+
+  .way + .way::before {
+    inset: -4rem 0 auto;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 255, 255, 0.25),
+      transparent
+    );
+  }
+
+  .icon {
+    width: 8rem;
+    height: 8rem;
+  }
+
+  .way h3 {
+    margin: 3.2rem 0 1.6rem;
+    font-size: 2rem;
+    line-height: 1.33;
+  }
+
+  .way p {
+    margin-bottom: 1.6rem;
+    font-size: 1.4rem;
+    line-height: 1.375;
+  }
+
+  .button {
+    padding: 1.6rem 3.9rem;
+    font-size: 1.6rem;
+  }
+}

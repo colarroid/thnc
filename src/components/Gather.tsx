@@ -1,0 +1,99 @@
+import { site } from "@/lib/site";
+import LitTitle from "./LitTitle";
+import s from "./Gather.module.css";
+
+const { address, map } = site.contact;
+const telegram = site.socials.find((so) => so.label === "Telegram")!.href;
+
+// Drawn on a 64 by 64 grid; each line draws itself in as its card appears.
+const CHURCH = [
+  "M4 58h56",
+  "M32 4v11M28.5 8h7",
+  "M25 27v-6l7-6 7 6v6",
+  "M19 58V32l13-9 13 9v26",
+  "M19 38 9 44v14M45 38l10 6v14",
+  "M27 58V48a5 5 0 0 1 10 0v10M32 43v15",
+  "M32 31a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z",
+];
+const HANDS = [
+  "M12 7.9C11.3 5.4 12.7 3.8 14.9 4.9C18.8 7.2 22.6 10 25.8 12.8C29.7 16.4 34.3 19.9 36.4 23.8C38.2 27.7 37.5 32.7 41.1 37.5",
+  "M28.3 15.3C28.7 12.8 30.1 11.1 31.3 12.1C32.4 13.6 31.8 16.4 32.6 18.9",
+  "M12.7 8.6C14.1 7.2 15.6 7.9 17 9.7L24.8 18.5C26.2 20.3 27.6 21.5 29.4 22.8",
+  "M13.1 13.9C12.4 11.8 14.1 11.4 15.6 13.2C17.7 16.4 19.8 20.6 23 24.5",
+  "M13.3 14.3C15.2 18.2 17.7 22.4 18.8 27.7C19.6 33.7 21.9 37.3 25.5 40.1C28.3 42.2 31.1 44.4 33.3 46.8",
+  "M12 7.9C11 11.8 11.7 15.7 10.6 20.6C9.5 24.5 11.7 27.4 13.4 31.3C14.9 35.2 17 38.7 19.8 44.4",
+  "M13.8 18.2C13.4 21.7 14.1 24.9 17 27.4",
+  "M33.6 47.2C36.8 43.3 40 39 43.9 36.9C47.4 35.5 50.6 37.6 53.8 41.2",
+  "M33.6 47.2C32.9 51.1 34.3 53.6 37.9 52.9C40.7 52.5 42.5 51.8 42.5 48.6C42.8 44.4 45.7 40.8 48.8 37.6",
+  "M35.4 53.4C32.2 54.3 31.1 57.8 33.6 59C37.5 59.6 41.4 56 42.5 50",
+  "M16.6 40.8C14.5 45.1 15.2 50.4 18.4 53.6C22.3 56.7 29 54.6 32.9 49",
+  "M16.3 50C20.5 52.1 25.5 49 28.3 43.3",
+];
+const PLAYER = [
+  "M10 9h44a4 4 0 0 1 4 4v38a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Z",
+  "M6 42h52",
+  "M28 19.500v12l10-6Z",
+  "M15 46a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z",
+  "M24 48.500h27",
+];
+
+const ways = [
+  {
+    icon: CHURCH,
+    title: "Sundays | 8AM",
+    text: "Experience powerful teachings, vibrant worship, and a community rooted in hope, love, and faith in Christ.",
+    strong: `${address}.`,
+    href: map,
+    action: "Get Directions",
+  },
+  {
+    icon: HANDS,
+    title: "Daily Prayers",
+    text: "Start your day with purpose, join us for Daily Prayers every Monday to Friday from 5:30 AM to 6:00 AM.",
+    href: telegram,
+    action: "Join Telegram",
+  },
+  {
+    icon: PLAYER,
+    title: "Join Online",
+    text: "Can’t make it in person? No worries! Join us online and experience powerful worship, life-giving messages, and the presence of God—right where you are.",
+    href: site.joinOnline,
+    action: "Watch",
+  },
+];
+
+/** The three ways to join the church, side by side with a line between. */
+export default function Gather() {
+  return (
+    <section className={s.gather} aria-labelledby="gather-title">
+      <LitTitle
+        id="gather-title"
+        text="Sundays, Daily Prayers and Online are three ways to join Hope Nation"
+      />
+      <div className={s.ways} data-reveal-each="">
+        {ways.map(({ icon, title, text, strong, href, action }) => (
+          <article key={title} className={s.way}>
+            <svg className={s.icon} viewBox="0 0 64 64" aria-hidden="true">
+              {icon.map((d) => (
+                <path key={d} d={d} pathLength={1} />
+              ))}
+            </svg>
+            <h3>{title}</h3>
+            <p>
+              {text}
+              {strong && <strong>{strong}</strong>}
+            </p>
+            <a
+              className={`ink ${s.button}`}
+              href={href}
+              target="_blank"
+              rel="noopener"
+            >
+              {action}
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

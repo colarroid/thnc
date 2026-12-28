@@ -50,7 +50,7 @@ export default function PromiseOfTheYear() {
           </div>
         </section>
       </main>
-      <Footer ground="dark" />
+      <Footer />
     </PromiseRequest>
   );
 }
