@@ -27,7 +27,8 @@ html {
 
 @media (max-width: 1440px) and (min-width: 991px) {
   html {
-    font-size: 0.5690909vw;
+    /* No smaller than this, or the text on small laptops gets tiny. */
+    font-size: max(0.5690909vw, 7px);
   }
   :root {
     --txt-edge: 2rem;
@@ -55,7 +56,7 @@ html {
 
 @media (max-width: 479px) {
   html {
-    font-size: 2.5445293vw;
+    font-size: max(2.5445293vw, 9px);
   }
   :root {
     --edge: 2rem;
@@ -193,5 +194,126 @@ button {
   html {
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  }
+}
+
+/* ---------- parts of a page coming in as they are scrolled to ---------- */
+/* Set by Reveals.tsx. The motions move `translate` and `scale`, not
+   `transform`, which stays free for each part's own hover and layout. */
+@media screen {
+  [data-unseen] {
+    opacity: 0;
+  }
+}
+
+[data-revealing] {
+  animation: reveal-rise 1.1s cubic-bezier(0.19, 1, 0.22, 1)
+    var(--reveal-wait, 0ms) backwards;
+}
+
+[data-revealing="fade"] {
+  animation-name: reveal-fade;
+}
+
+[data-revealing="image"] {
+  animation-name: reveal-image;
+  animation-duration: 1.4s;
+}
+
+[data-revealing="grow"] {
+  transform-origin: left;
+  animation-name: reveal-grow;
+  animation-duration: 1.4s;
+}
+
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    translate: 0 4rem;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-image {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes reveal-grow {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* ---------- boxed buttons ---------- */
+/* On hover a circle of colour (--fill, with its text in --on-fill) spreads
+   from where the pointer came in, and shrinks away to where it left
+   (--x, --y: Ink.tsx). */
+.ink {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Wide enough to cover the button from any of its corners. */
+.ink::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: 230%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--fill, #fff);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.8s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.ink > svg {
+  transition: transform 0.3s;
+}
+
+/* (Twice, to win over each button's own colours.) */
+.ink.ink:focus-visible {
+  border-color: var(--fill, #fff);
+  color: var(--on-fill, #1a1a1a);
+}
+
+.ink:focus-visible::before {
+  transform: translate(-50%, -50%);
+}
+
+/* Not on touch screens, where a tap would leave it filled. */
+@media (hover: hover) {
+  .ink.ink:hover:not(:disabled) {
+    border-color: var(--fill, #fff);
+    color: var(--on-fill, #1a1a1a);
+  }
+
+  .ink:hover:not(:disabled)::before {
+    transform: translate(-50%, -50%);
+  }
+
+  .ink:hover > svg {
+    transform: translateX(0.25em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink::before {
+    transition: none;
   }
 }

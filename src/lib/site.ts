@@ -32,7 +32,7 @@ export const site = {
     { label: "Get Involved", href: `${CHURCH}/get-involved` },
     { label: "Live Stream", href: `${CHURCH}/stream/`, tag: "Watch" },
     { label: "Promise of the Year", href: "/promise-of-the-year" },
-    { label: "Scholarship", href: "https://scholarship.thehopenation.church/", tag: "Apply" },
+    { label: "Scholarship", href: "/scholarship" },
     { label: "Give", href: `${CHURCH}/give` },
     { label: "Contact Us", href: "/contact-us" },
   ],

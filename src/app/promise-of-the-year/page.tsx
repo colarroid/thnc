@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Footer from "@/components/Footer";
+import HarvestArt from "@/components/HarvestArt";
 import { PromiseRequest, RequestButton } from "@/components/PromiseRequest";
 import SiteHeader from "@/components/SiteHeader";
 import header from "@/components/Hero.module.css";
@@ -20,44 +20,27 @@ export default function PromiseOfTheYear() {
     <PromiseRequest year={year}>
       <SiteHeader action={<RequestButton className={header.edgeLink} />} />
       <main>
-        {/* The year's artwork, lettering and all. Wide screens get it with
+        {/* The year's artwork, its lettering growing in. Wide screens get it with
             the scenery carried out to both sides; upright ones, as drawn. */}
         <section className={s.hero} aria-labelledby="year-title">
           <h1 id="year-title" className="sr-only">
             {year}: {title}. {scriptures.map((v) => v.reference).join(", ")}
           </h1>
-          <div className={s.wide}>
-            <Image
-              src="/images/promise/harvest-scene.jpg"
-              alt=""
-              fill
-              sizes="(max-width: 991px) 1px, 240vh"
-              loading="eager"
-            />
-          </div>
-          <div className={s.tall}>
-            <Image
-              src="/images/promise/harvest.jpg"
-              alt=""
-              width={1600}
-              height={2030}
-              sizes="(max-width: 991px) 100vw, 1px"
-              loading="eager"
-            />
-          </div>
+          <HarvestArt shape="wide" />
+          <HarvestArt shape="tall" />
           <div className={s.shade} />
 
-          <div className={s.heroText}>
+          <div className={s.heroText} data-reveal-each="">
             <p className={s.heroLine}>Our promise for the year</p>
-            <RequestButton className={s.button} />
+            <RequestButton className={`ink ${s.button}`} />
           </div>
         </section>
 
         <section className={s.word} aria-labelledby="word-title">
-          <h2 id="word-title" className={s.label}>
+          <h2 id="word-title" className={s.label} data-reveal="">
             / The word for {year}
           </h2>
-          <div className={s.verses}>
+          <div className={s.verses} data-reveal-each="">
             {scriptures.map((v) => (
               <figure key={v.reference} className={s.verse}>
                 <blockquote>{v.text}</blockquote>

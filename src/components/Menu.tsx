@@ -25,9 +25,9 @@ const items = site.menu;
 const N = items.length;
 const VISIBLE = 3.6; // items shown above and below the middle one
 
-/** Signed distance from a to b round a loop of n, in (-n/2, n/2]. */
-function loopDelta(a: number, n: number) {
-  return ((((a + n / 2) % n) + n) % n) - n / 2;
+/** Keeps the wheel between the first item and the last. */
+function within(at: number) {
+  return Math.min(N - 1, Math.max(0, at));
 }
 
 export default function Menu({ open, onClose, toggleRef, year, ready, eager }: Props) {
@@ -88,13 +88,13 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
       linkRefs.current.forEach((a, i) => {
         const li = a?.parentElement;
         if (!li) return;
-        const d = loopDelta(i - pos.current, N);
+        const d = i - pos.current;
         const far = Math.abs(d);
         li.style.transform = `translate3d(0, ${(d * itemH).toFixed(2)}px, 0)`;
         li.style.opacity = far > VISIBLE ? "0" : String(Math.max(0, 1 - Math.max(0, far - 1) * 0.32));
         li.style.visibility = far > VISIBLE + 0.5 ? "hidden" : "visible";
       });
-      const mid = ((Math.round(pos.current) % N) + N) % N;
+      const mid = within(Math.round(pos.current));
       setActive((prev) => (prev === mid ? prev : mid));
     };
     draw();
@@ -114,7 +114,7 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
       wheelAcc += e.deltaY;
       const now = performance.now();
       if (Math.abs(wheelAcc) > 30 && now - lastStep > 120) {
-        target.current += Math.sign(wheelAcc);
+        target.current = within(target.current + Math.sign(wheelAcc));
         wheelAcc = 0;
         lastStep = now;
       }
@@ -133,12 +133,14 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
       const itemH = listRef.current?.firstElementChild?.getBoundingClientRect().height ?? 60;
       const dy = e.clientY - dragY;
       if (Math.abs(dy) > 6) moved = true;
-      target.current = dragStart - dy / itemH;
+      // Past either end it only gives a little, then springs back.
+      const at = dragStart - dy / itemH;
+      target.current = within(at) + (at - within(at)) * 0.2;
     };
     const onUp = () => {
       if (dragY === null) return;
       dragY = null;
-      target.current = Math.round(target.current);
+      target.current = within(Math.round(target.current));
     };
     // A drag shouldn't also count as a click on a link.
     const onClickCapture = (e: MouseEvent) => {
@@ -154,13 +156,13 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
       if (compact && (e.key === "ArrowDown" || e.key === "ArrowUp")) return;
       if (e.key === "ArrowDown") {
         e.preventDefault();
-        target.current = Math.round(target.current) + 1;
-        linkRefs.current[(((Math.round(target.current) % N) + N) % N)]?.focus({ preventScroll: true });
+        target.current = within(Math.round(target.current) + 1);
+        linkRefs.current[target.current]?.focus({ preventScroll: true });
       }
       if (e.key === "ArrowUp") {
         e.preventDefault();
-        target.current = Math.round(target.current) - 1;
-        linkRefs.current[(((Math.round(target.current) % N) + N) % N)]?.focus({ preventScroll: true });
+        target.current = within(Math.round(target.current) - 1);
+        linkRefs.current[target.current]?.focus({ preventScroll: true });
       }
       // Keep Tab inside the menu and the Close button.
       if (e.key === "Tab") {
@@ -214,9 +216,7 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
 
   // Tabbing onto an item turns the wheel to it.
   const onItemFocus = (i: number) => {
-    if (compact) return;
-    const d = loopDelta(i - target.current, N);
-    target.current = Math.round(target.current + d);
+    if (!compact) target.current = i;
   };
 
   return (
@@ -293,7 +293,7 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
         {/* Tablets and phones: the Join Online button (and, on phones,
             the ©) close the menu, as the header has no room for them. */}
         <div className={s.foot}>
-          <a href={site.joinOnline} target="_blank" rel="noopener" className={s.footBtn}>
+          <a href={site.joinOnline} target="_blank" rel="noopener" className={`ink ${s.footBtn}`}>
             Join Online
           </a>
           <p className={s.footCopy}>

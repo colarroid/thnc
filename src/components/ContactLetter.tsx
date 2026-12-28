@@ -56,7 +56,7 @@ export default function ContactLetter() {
       </h1>
 
       <div className={s.body}>
-        <p className={s.side}>
+        <p className={s.side} data-reveal="fade">
           Rather talk?{" "}
           <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>Call us instead</a>
         </p>
@@ -112,6 +112,7 @@ function Letter() {
     <form
       ref={formRef}
       className={s.letter}
+      data-reveal-each=""
       aria-label="Send us a message"
       noValidate
       action={send}
@@ -202,7 +203,7 @@ function Letter() {
       </div>
 
       <div className={s.end}>
-        <button type="submit" className={s.send} disabled={pending}>
+        <button type="submit" className={`ink ${s.send}`} disabled={pending}>
           {pending ? "Sending…" : "Send"}
         </button>
         <span>We only use your details to reply to you.</span>

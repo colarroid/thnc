@@ -3,11 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./Teams.module.css";
 
-/** The bar that jumps between teams. It sticks under the header, and marks
-    the team being read. */
+/** The bar that jumps between a page's parts (teams, on Leadership). It
+    sticks under the header, and marks the part being read. */
 export default function TeamNav({
+  label = "Teams",
   teams,
 }: {
+  label?: string;
   teams: { id: string; name: string }[];
 }) {
   const [current, setCurrent] = useState(teams[0].id);
@@ -60,9 +62,9 @@ export default function TeamNav({
   }, [current]);
 
   return (
-    <nav ref={barRef} className={s.bar} aria-label="Teams">
+    <nav ref={barRef} className={s.bar} aria-label={label}>
       <span className={s.barLabel} aria-hidden="true">
-        Teams
+        {label}
       </span>
       <ul ref={listRef} className={s.barList}>
         {teams.map((team) => (

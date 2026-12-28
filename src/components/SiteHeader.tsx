@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { useNavBar } from "@/lib/useNavBar";
 import Menu from "./Menu";
 import s from "./Hero.module.css";
 
@@ -14,21 +15,13 @@ import s from "./Hero.module.css";
 export default function SiteHeader({ action }: { action?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [intent, setIntent] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = useNavBar();
   const [year, setYear] = useState<number | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    const raf = requestAnimationFrame(() => {
-      onScroll();
-      setYear(new Date().getFullYear());
-    });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-    };
+    const raf = requestAnimationFrame(() => setYear(new Date().getFullYear()));
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   const close = useCallback(() => {
@@ -42,11 +35,7 @@ export default function SiteHeader({ action }: { action?: ReactNode }) {
         className={`${s.top} ${s.in} ${scrolled && !open ? s.scrolled : ""}`}
       >
         <div className={s.frame}>
-          <Link
-            href="/"
-            className={s.logo}
-            aria-label={`${site.name}, home`}
-          >
+          <Link href="/" className={s.logo} aria-label={`${site.name}, home`}>
             <Image
               src="/brand/hn-logo.png"
               alt=""

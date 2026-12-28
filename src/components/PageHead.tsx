@@ -14,7 +14,9 @@ export default function PageHead({
 }) {
   return (
     <header className={s.hero}>
-      <h1 className={`${s.title} ${playfair.className}`}>{title}</h1>
+      <h1 className={`${s.title} ${playfair.className}`}>
+        <span>{title}</span>
+      </h1>
       <p className={s.intro}>{intro}</p>
     </header>
   );

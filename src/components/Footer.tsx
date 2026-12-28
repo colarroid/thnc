@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { BackToTop, PageLink, Year } from "./FooterEnd";
+import Reveals from "./Reveals";
 import s from "./Footer.module.css";
 
 const { email, phones, address, map } = site.contact;
@@ -22,7 +23,7 @@ export default function Footer({
   return (
     <footer className={`${s.footer} ${ground === "dark" ? s.onDark : ""}`}>
       <div className={s.card}>
-        <div className={s.main}>
+        <div className={s.main} data-reveal-each="">
           <div className={s.brand}>
             <Link href="/" className={s.logo} aria-label={`${site.name}, home`}>
               <Image
@@ -97,6 +98,7 @@ export default function Footer({
           <BackToTop className={s.top} />
         </div>
       </div>
+      <Reveals />
     </footer>
   );
 }

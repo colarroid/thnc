@@ -36,7 +36,7 @@ export default function TeamRow({ team }: { team: Team }) {
   const titleId = `${team.id}-title`;
   return (
     <section id={team.id} className={s.team} aria-labelledby={titleId}>
-      <div className={s.head}>
+      <div className={s.head} data-reveal="">
         <svg
           className={s.turn}
           viewBox="0 0 16 16"
@@ -69,7 +69,7 @@ export default function TeamRow({ team }: { team: Team }) {
       <ul ref={rowRef} className={s.row} tabIndex={0} aria-labelledby={titleId}>
         {team.members.map((m) => (
           <li key={m.name} className={s.person}>
-            <div className={s.photo}>
+            <div className={s.photo} data-reveal="image">
               <Image
                 src={m.photo}
                 alt={`Portrait of ${m.name}`}
@@ -78,12 +78,17 @@ export default function TeamRow({ team }: { team: Team }) {
                 draggable={false}
               />
             </div>
-            <h3 className={s.personName}>{m.name}</h3>
-            <p className={s.role}>{m.role}</p>
+            <h3 className={s.personName} data-reveal="fade">
+              {m.name}
+            </h3>
+            <p className={s.role} data-reveal="fade">
+              {m.role}
+            </p>
             {m.slug && (
               <Link
                 href={bioPath(m)!}
                 className={s.bio}
+                data-reveal="fade"
                 aria-label={`Read bio of ${m.name}`}
                 draggable={false}
               >

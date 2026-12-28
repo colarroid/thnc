@@ -113,7 +113,7 @@ function Request({ year }: { year: number }) {
             {someone === 0 ? (
               <button
                 type="button"
-                className={s.button}
+                className={`ink ${s.button}`}
                 onClick={() => setSomeone(1)}
               >
                 Request for someone
@@ -163,7 +163,7 @@ function ForSomeone({
               : `A promise for ${who} in ${year}`
           }
         />
-        <button type="button" className={s.button} onClick={onAnother}>
+        <button type="button" className={`ink ${s.button}`} onClick={onAnother}>
           Request for someone else
         </button>
       </div>
@@ -238,7 +238,7 @@ function EmailForm({
           aria-describedby={`${id}-help`}
           className={s.input}
         />
-        <button type="submit" className={s.button} disabled={pending}>
+        <button type="submit" className={`ink ${s.button}`} disabled={pending}>
           {pending ? "Requesting…" : submit}
         </button>
       </div>

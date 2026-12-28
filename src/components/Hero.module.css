@@ -130,14 +130,7 @@
   transform: none;
 }
 
-/* On hover a circle of colour (--fill) spreads from where the pointer came in,
-   and shrinks away to where it left (--x, --y: Hero.tsx). */
 .button {
-  --fill: #fff;
-  --on-fill: #1a1a1a;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   column-gap: 0.7em;
@@ -150,24 +143,6 @@
   letter-spacing: 0.02em;
   color: #fff;
   pointer-events: auto;
-  transition:
-    border-color 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-    color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Wide enough to cover the button from any of its corners. */
-.button::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: var(--x, 50%);
-  top: var(--y, 50%);
-  width: 230%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--fill);
-  transform: translate(-50%, -50%) scale(0);
-  transition: transform 0.8s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 .solid {
@@ -180,39 +155,9 @@
 .button > svg {
   width: auto;
   height: 0.72em;
-  transition: transform 0.3s;
-}
-
-.button:focus-visible {
-  border-color: var(--fill);
-  color: var(--on-fill);
-}
-
-.button:focus-visible::before {
-  transform: translate(-50%, -50%);
-}
-
-/* Not on touch screens, where a tap would leave it filled. */
-@media (hover: hover) {
-  .button:hover {
-    border-color: var(--fill);
-    color: var(--on-fill);
-  }
-
-  .button:hover::before {
-    transform: translate(-50%, -50%);
-  }
-
-  .button:hover > svg {
-    transform: translateX(0.25em);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button::before {
-    transition: none;
-  }
-
   .buttons {
     transform: none;
     transition: none;
@@ -254,6 +199,13 @@
   transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1);
 }
 
+/* Easier to tap than its text is tall. */
+.edgeLink::before {
+  content: "";
+  position: absolute;
+  inset: -1.3rem -1rem;
+}
+
 .edgeLink:hover::after,
 .edgeLink:focus-visible::after {
   transform: scaleX(1);
@@ -280,7 +232,15 @@
   padding: calc(var(--top-y) - var(--fp)) calc(var(--edge) - var(--fp)) 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.8s ease 0.2s;
+  transition:
+    opacity 0.8s ease 0.2s,
+    transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* Away while the page is scrolled down (useNavBar.ts), unless the keyboard
+   is in it. */
+html[data-nav="away"] .top:not(:has(:focus-visible)) {
+  transform: translateY(-101%);
 }
 
 .frame {

@@ -18,7 +18,11 @@ export default function ContactUs() {
       <SiteHeader />
       <main>
         <ContactLetter />
-        <section className={s.info} aria-label="Contact details">
+        <section
+          className={s.info}
+          aria-label="Contact details"
+          data-reveal-each=""
+        >
           <div>
             <h2 className={s.heading}>Contact Us</h2>
             <dl className={s.details}>
@@ -41,7 +45,12 @@ export default function ContactUs() {
             <p className={s.line}>
               Join us in person. Find your way to where we meet in Yaba.
             </p>
-            <a className={s.button} href={map} target="_blank" rel="noopener">
+            <a
+              className={`ink ${s.button}`}
+              href={map}
+              target="_blank"
+              rel="noopener"
+            >
               Get Directions
               <svg
                 viewBox="0 0 8 14"

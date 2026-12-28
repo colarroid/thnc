@@ -1,0 +1,64 @@
+/* One screen, less the bar below it (Teams.module.css). Above that bar's
+   black backing. */
+.hero {
+  --h: 0;
+  position: relative;
+  z-index: 2;
+  height: calc(100vh - 8rem);
+  height: calc(100svh - 8rem);
+  min-height: 62rem;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* A little under the middle, clear of the header. */
+.block {
+  top: 53%;
+}
+
+/* The year in full-height figures, level with the capitals. */
+.block h1 {
+  font-variant-numeric: lining-nums;
+}
+
+/* Whether applications are open, where the home hero has its tagline. */
+.status {
+  display: flex;
+  align-items: center;
+  column-gap: 0.7em;
+  margin: 0 0 2.4rem;
+  font-size: 2.4rem;
+  line-height: 1.35;
+}
+
+.status::before {
+  content: "";
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+  background: #ff3b52;
+}
+
+.open::before {
+  background: #2fc26b;
+}
+
+@media (max-width: 991px) {
+  .status {
+    margin-bottom: 1.6rem;
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    height: calc(100vh - 6.4rem);
+    height: calc(100svh - 6.4rem);
+    min-height: 50rem;
+  }
+
+  .status {
+    font-size: 1.7rem;
+  }
+}

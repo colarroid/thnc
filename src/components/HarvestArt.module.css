@@ -1,0 +1,67 @@
+.wide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  animation: settle 2.4s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
+}
+
+/* Covers the hero whatever its shape, keeping the lettering in register. */
+.wide .art {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 100cqh * 4702 / 1991);
+  transform: translate(-50%, -50%);
+}
+
+.tall {
+  display: none;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Where the flyer has the lettering, measured on each picture. */
+.mark {
+  position: absolute;
+  top: 59.82%;
+  left: 35.155%;
+  width: 29.817%;
+}
+
+.tall .mark {
+  top: 60.887%;
+  left: 6.25%;
+  width: 87.625%;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    scale: 1.06;
+  }
+}
+
+@media (max-width: 991px) {
+  .wide {
+    display: none;
+  }
+
+  .tall {
+    display: block;
+    animation: settle 2s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
+  }
+
+  .tall .art {
+    position: relative;
+  }
+
+  .tall img {
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 7%);
+    mask-image: linear-gradient(to top, transparent, #000 7%);
+  }
+}

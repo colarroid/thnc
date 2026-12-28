@@ -342,13 +342,6 @@
     font-size: 1.6rem;
     line-height: 1.2;
     color: var(--fg);
-    transition: background-color 0.4s, border-color 0.4s;
-  }
-
-  .footBtn:hover,
-  .footBtn:focus-visible {
-    background: var(--red-bright);
-    border-color: var(--red-bright);
   }
 
   .footCopy {

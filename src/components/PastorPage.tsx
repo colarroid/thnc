@@ -43,7 +43,7 @@ export default function PastorPage({ slug }: { slug: string }) {
               <Chevron back />
               Leadership
             </Link>
-            <div className={s.photo}>
+            <div className={s.photo} data-reveal="image">
               <Image
                 src={photo}
                 alt={`Portrait of ${name}`}
@@ -53,7 +53,7 @@ export default function PastorPage({ slug }: { slug: string }) {
               />
             </div>
           </div>
-          <div className={s.text}>
+          <div className={s.text} data-reveal-each="">
             {bio!.map((p) => (
               // *Asterisks* mark a title in italics.
               <p key={p}>

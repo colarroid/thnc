@@ -99,17 +99,14 @@
 }
 
 .button {
+  --fill: #d40027;
+  --on-fill: #fff;
   flex: 0 0 auto;
   padding: 1.9rem 3rem;
   background: #1a1410;
   color: #fff;
   font-size: 1.8rem;
   line-height: 1.2;
-  transition: background-color 0.3s;
-}
-
-.button:hover {
-  background: #45372c;
 }
 
 .button:disabled {

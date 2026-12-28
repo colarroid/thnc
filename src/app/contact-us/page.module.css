@@ -54,6 +54,8 @@
 }
 
 .button {
+  --fill: #d40027;
+  --on-fill: #fff;
   display: inline-flex;
   align-items: center;
   column-gap: 0.8em;
@@ -64,20 +66,10 @@
   font-size: 1.8rem;
   font-weight: 600;
   line-height: 1.2;
-  transition: background-color 0.3s;
 }
 
 .button svg {
   height: 0.72em;
-  transition: transform 0.3s;
-}
-
-.button:hover {
-  background: #d40027;
-}
-
-.button:hover svg {
-  transform: translateX(0.25em);
 }
 
 .info :focus-visible {

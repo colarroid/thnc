@@ -189,7 +189,9 @@ export default function Intro() {
         <div className={s.main}>
           <div ref={holdRef} className={s.hold}>
             <div ref={headRef} className={s.head}>
-              <p className={s.label}>/ We are a movement</p>
+              <p className={s.label} data-reveal="fade">
+                / We are a movement
+              </p>
               <h2 id="intro-title" className={s.title} aria-label={TITLE}>
                 {letters.map((word, w) => (
                   <Fragment key={w}>
@@ -210,10 +212,10 @@ export default function Intro() {
             </div>
           </div>
 
-          <div className={s.line} aria-hidden="true" />
+          <div className={s.line} data-reveal="grow" aria-hidden="true" />
 
           <div className={s.lower}>
-            <div className={s.body}>
+            <div className={s.body} data-reveal-each="">
               {BODY.map((p) => (
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}

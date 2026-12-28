@@ -13,6 +13,12 @@
   background: #f6f2ee;
   font-size: 1.8rem;
   line-height: 1.2;
+  transition: top 0.45s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* Up to the top while the header is away. */
+html[data-nav="away"] .bar {
+  top: 0;
 }
 
 /* The title band's black, kept behind the header while the bar is stuck. */

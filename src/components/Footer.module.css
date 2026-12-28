@@ -219,7 +219,20 @@
   }
 
   .heading {
-    margin-bottom: 2.4rem;
+    margin-bottom: 1.4rem;
+  }
+
+  /* Taller to tap, and as far apart as before. */
+  .links {
+    row-gap: 0;
+  }
+
+  .link {
+    padding-block: 0.9rem;
+  }
+
+  .top {
+    padding-block: 1rem;
   }
 
   .end {
@@ -237,7 +250,7 @@
 
   .card {
     padding: 5rem 2rem 3rem;
-    font-size: 1.5rem;
+    font-size: max(1.5rem, 14px);
   }
 
   .card::after {
@@ -258,12 +271,12 @@
   }
 
   .heading {
-    margin-bottom: 1.8rem;
+    margin-bottom: 1rem;
   }
 
   .end {
     margin-top: 4.4rem;
     padding-top: 2.4rem;
-    font-size: 1.35rem;
+    font-size: max(1.35rem, 13px);
   }
 }

@@ -8,27 +8,6 @@
   background: #0b0d0c;
 }
 
-.wide {
-  position: absolute;
-  inset: 0;
-  animation: settle 2.4s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
-}
-
-.wide img {
-  object-fit: cover;
-}
-
-.tall {
-  display: none;
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
-    scale: 1.06;
-  }
-}
-
 /* Quiets the far sides and the edges the header and text sit on. */
 .shade {
   position: absolute;
@@ -63,17 +42,14 @@
 }
 
 .button {
+  --fill: #d40027;
+  --on-fill: #fff;
   display: inline-block;
   padding: 1.8rem 3rem;
   background: #f6c66b;
   color: #1a1204;
   font-size: 1.8rem;
   line-height: 1.2;
-  transition: background-color 0.3s;
-}
-
-.button:hover {
-  background: #ffdc97;
 }
 
 /* ---------- the two scriptures ---------- */
@@ -125,23 +101,6 @@
     min-height: 0;
     padding-bottom: 6rem;
     background: var(--bg);
-  }
-
-  .wide {
-    display: none;
-  }
-
-  .tall {
-    display: block;
-    animation: settle 2s cubic-bezier(0.22, 0.8, 0.24, 1) backwards;
-  }
-
-  .tall img {
-    display: block;
-    width: 100%;
-    height: auto;
-    -webkit-mask-image: linear-gradient(to top, transparent, #000 7%);
-    mask-image: linear-gradient(to top, transparent, #000 7%);
   }
 
   .shade {

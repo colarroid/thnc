@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
+import Ink from "@/components/Ink";
 import "./globals.css";
 
 // The church's serif, served from this site (thehopenation.church won't let
@@ -40,10 +41,14 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${reckless.variable} ${schabo.variable} ${inter.variable}`}>
+    <html
+      lang="en"
+      className={`${reckless.variable} ${schabo.variable} ${inter.variable}`}
+    >
       <body>
         {children}
         <div className="grain" aria-hidden="true" />
+        <Ink />
       </body>
     </html>
   );

@@ -7,6 +7,8 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { startGlide, type Glide } from "@/lib/glide";
 import { trackLoading } from "@/lib/siteProgress";
+import { useNavBar } from "@/lib/useNavBar";
+import { Chevron } from "./heroButton";
 import HeroGlow from "./HeroGlow";
 import Menu from "./Menu";
 import s from "./Hero.module.css";
@@ -17,20 +19,6 @@ const playfair = Playfair_Display({ subsets: ["latin"], weight: "400" });
 const LOADER_END = 99; // the count stops here and the site is revealed
 const RING_R = 49.5; // progress ring, drawn on the inner circle (viewBox 100)
 const RING_LEN = 2 * Math.PI * RING_R;
-
-/** Where the pointer crossed a button's edge: its hover colour spreads from
- *  there, and shrinks back to there. */
-const inkFrom = (e: React.PointerEvent<HTMLElement>) => {
-  const box = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--x", `${e.clientX - box.left}px`);
-  e.currentTarget.style.setProperty("--y", `${e.clientY - box.top}px`);
-};
-
-const Chevron = () => (
-  <svg viewBox="0 0 8 14" fill="none" stroke="currentColor" aria-hidden="true">
-    <path d="m1 1 6 6-6 6" strokeWidth="1.8" />
-  </svg>
-);
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -111,13 +99,7 @@ export default function Hero() {
   const [menuIntent, setMenuIntent] = useState(false);
 
   // ---------- top edge: a frosted bar once the page is scrolled ----------
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const scrolled = useNavBar();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
@@ -275,9 +257,7 @@ export default function Hero() {
             </p>
             <div className={s.buttons}>
               <a
-                className={`${s.button} ${s.solid}`}
-                onPointerEnter={inkFrom}
-                onPointerLeave={inkFrom}
+                className={`ink ${s.button} ${s.solid}`}
                 href={site.contact.map}
                 target="_blank"
                 rel="noopener"
@@ -285,9 +265,7 @@ export default function Hero() {
                 Join in Person <Chevron />
               </a>
               <a
-                className={s.button}
-                onPointerEnter={inkFrom}
-                onPointerLeave={inkFrom}
+                className={`ink ${s.button}`}
                 href={site.joinOnline}
                 target="_blank"
                 rel="noopener"
