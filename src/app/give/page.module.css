@@ -1,0 +1,227 @@
+/* A large title over full-width rows, ruled off from each other: what it is
+   on the left, a big figure on the right. Sizes, spacing and the way the rows
+   tip into place follow the reference site. */
+.give {
+  max-width: 192rem;
+  margin: 0 auto;
+  padding: 20rem calc(var(--edge) + 13.8rem) 16rem;
+}
+
+.title {
+  max-width: 124rem;
+  margin: 0 auto 12rem;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  font-family: var(--f-serif);
+  font-size: 14rem;
+  font-weight: 400;
+  line-height: 0.95;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.title span {
+  display: block;
+  animation: rise 1.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* ---------- accounts ---------- */
+.accounts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.account {
+  perspective: 40rem;
+  perspective-origin: center top;
+  view-timeline: --account block;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 4rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--fg);
+}
+
+.account:last-child .row {
+  border-bottom: 1px solid var(--fg);
+}
+
+/* Each row swings up from its top edge as it is scrolled in. (Browsers
+   without scroll-driven animation show the rows in place.) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .row {
+      transform-origin: center top;
+      animation: tip linear both;
+      animation-timeline: --account;
+      animation-range: cover 4vh cover 28vh;
+    }
+  }
+}
+
+@keyframes tip {
+  from {
+    opacity: 0;
+    transform: rotateX(-45deg);
+  }
+}
+
+.name {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: max(2rem, 14px);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--txt-body);
+}
+
+.bank {
+  margin: 0;
+  font-size: max(1.7rem, 13px);
+  line-height: 1.4;
+  color: var(--txt-desc);
+}
+
+.number {
+  display: flex;
+  align-items: baseline;
+  column-gap: 2.4rem;
+  margin: 0.6rem 0 0;
+  font-family: var(--f-serif);
+  font-size: 7.2rem;
+  line-height: 1.05;
+  font-variant-numeric: lining-nums;
+}
+
+.currency {
+  flex: none;
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 16rem;
+  line-height: 1.2;
+}
+
+/* Underlined, the line drawing out and back in on hover. */
+.copy {
+  position: relative;
+  padding: 0.2rem 0;
+  font-family: var(--f-body);
+  font-size: max(1.8rem, 13px);
+  line-height: 1.4;
+  color: var(--red-bright);
+}
+
+/* Easier to tap than its text is tall. */
+.copy::before {
+  content: "";
+  position: absolute;
+  inset: -1.2rem -1rem;
+}
+
+.copy::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+.copy:hover::after {
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+.help {
+  margin: 6rem 0 0;
+  font-size: max(2rem, 14px);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--txt-body);
+}
+
+.help a {
+  color: var(--red-bright);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title span {
+    animation: none;
+  }
+}
+
+@media (max-width: 991px) {
+  .give {
+    padding: 17rem var(--edge) 12rem;
+  }
+
+  .title {
+    margin-bottom: 8rem;
+    font-size: 8.8rem;
+  }
+
+  .number {
+    font-size: 4.8rem;
+  }
+
+  .currency {
+    font-size: 9.6rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .give {
+    padding: 13rem var(--edge) 9rem;
+  }
+
+  .title {
+    margin-bottom: 5.6rem;
+    font-size: 5.2rem;
+    line-height: 1;
+  }
+
+  .row {
+    column-gap: 1.6rem;
+    padding: 1.8rem 0;
+  }
+
+  .name {
+    font-size: 1.4rem;
+  }
+
+  .bank {
+    font-size: 1.3rem;
+  }
+
+  .number {
+    column-gap: 1.2rem;
+    font-size: 2.8rem;
+  }
+
+  .copy {
+    font-size: 1.4rem;
+  }
+
+  .currency {
+    font-size: 4.4rem;
+  }
+
+  .help {
+    margin-top: 4.4rem;
+    font-size: 1.6rem;
+  }
+}

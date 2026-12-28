@@ -5,6 +5,7 @@ import { Montserrat } from "next/font/google";
 import Image from "next/image";
 import { site } from "@/lib/site";
 import HarvestMark from "./HarvestMark";
+import IntroFilm from "./IntroFilm";
 import s from "./Intro.module.css";
 
 const TITLE =
@@ -214,8 +215,8 @@ export default function Intro() {
               <p className={montserrat.className}>2027 our year of</p>
               <HarvestMark plain />
             </div>
-            {/* A black box for now: this section's own film goes in here. */}
-            <div className={s.film} aria-hidden="true" />
+            {/* A black box until this section has its own film (give it a src). */}
+            <IntroFilm />
           </div>
         </div>
       </div>

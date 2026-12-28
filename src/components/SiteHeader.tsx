@@ -11,8 +11,15 @@ import s from "./Hero.module.css";
 
 /** The top bar and menu for inner pages (the home page has its own, which
     also runs the loader). A page can put its own action beside
-    Menu in place of Join Online. */
-export default function SiteHeader({ action }: { action?: ReactNode }) {
+    Menu in place of Join Online. On a light page, `light` picks the logo with
+    dark lettering; the other colours come from data-theme (globals.css). */
+export default function SiteHeader({
+  action,
+  light = false,
+}: {
+  action?: ReactNode;
+  light?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [intent, setIntent] = useState(false);
   const scrolled = useNavBar();
@@ -37,7 +44,7 @@ export default function SiteHeader({ action }: { action?: ReactNode }) {
         <div className={s.frame}>
           <Link href="/" className={s.logo} aria-label={`${site.name}, home`}>
             <Image
-              src="/brand/hn-logo.png"
+              src={light ? "/brand/hn-logo-dark.png" : "/brand/hn-logo.png"}
               alt=""
               width={440}
               height={220}

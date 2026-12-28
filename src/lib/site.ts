@@ -33,7 +33,7 @@ export const site = {
     { label: "Live Stream", href: `${CHURCH}/stream/`, tag: "Watch" },
     { label: "Promise of the Year", href: "/promise-of-the-year" },
     { label: "Scholarship", href: "/scholarship" },
-    { label: "Give", href: `${CHURCH}/give` },
+    { label: "Give", href: "/give" },
     { label: "Contact Us", href: "/contact-us" },
   ],
 } as const;
