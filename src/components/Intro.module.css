@@ -89,7 +89,7 @@
   display: grid;
   grid-template-columns: minmax(0, 57.4rem) minmax(0, 62rem);
   justify-content: space-between;
-  align-items: end;
+  align-items: start;
   column-gap: 8rem;
 }
 
