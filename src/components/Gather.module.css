@@ -3,6 +3,8 @@
   position: relative;
   z-index: 3;
   padding: 10vh var(--edge) 0;
+  /* Ruled off from its neighbours, right across the screen. */
+  border-block: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
 }
 
 /* ---------- heading: each letter lights up ---------- */
@@ -148,7 +150,7 @@
 /* Phones: one after another, the lines lying between them. */
 @media (max-width: 767px) {
   .gather {
-    padding: 0 2rem 3rem;
+    padding: 8rem 2rem;
   }
 
   .title {
