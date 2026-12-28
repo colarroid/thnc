@@ -32,17 +32,27 @@ export default async function Sermons() {
         ))}
       </Drift>
 
-      <SermonPointer>
-        <List sermons={sermons} />
-      </SermonPointer>
-      <a
-        href={`${youtube}/videos`}
-        target="_blank"
-        rel="noopener"
-        className={`ink ${s.more}`}
-      >
-        View more on YouTube <Chevron />
-      </a>
+      <div className={s.body}>
+        <div className={s.invite} data-reveal-each="">
+          <p className={s.label}>Sermons</p>
+          <p className={s.line}>
+            There’s a word for you in what God is saying.
+          </p>
+          <a
+            href={`${youtube}/videos`}
+            target="_blank"
+            rel="noopener"
+            className={`ink ${s.more}`}
+          >
+            View more on YouTube <Chevron />
+          </a>
+        </div>
+        <div>
+          <SermonPointer>
+            <List sermons={sermons} />
+          </SermonPointer>
+        </div>
+      </div>
     </section>
   );
 }
