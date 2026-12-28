@@ -1,10 +1,10 @@
-/* A large title over full-width rows, ruled off from each other: what it is
-   on the left, a big figure on the right. Sizes, spacing and the way the rows
+/* A large title over wide rows, ruled off from each other: what it is on
+   the left, a big figure on the right. Sizes, spacing and the way the rows
    tip into place follow the reference site. */
 .give {
   max-width: 192rem;
   margin: 0 auto;
-  padding: 20rem calc(var(--edge) + 13.8rem) 16rem;
+  padding: 20rem var(--edge) 16rem;
 }
 
 .title {
@@ -32,9 +32,12 @@
 }
 
 /* ---------- accounts ---------- */
+/* Eight of the reference site's twelve columns (with 4rem between them), ten
+   on laptops and all of them on smaller screens. */
 .accounts {
   list-style: none;
-  margin: 0;
+  width: calc((100% - 44rem) * 8 / 12 + 28rem);
+  margin: 0 auto;
   padding: 0;
 }
 
@@ -164,6 +167,12 @@
   }
 }
 
+@media (max-width: 1440px) {
+  .accounts {
+    width: calc((100% - 44rem) * 10 / 12 + 36rem);
+  }
+}
+
 @media (max-width: 991px) {
   .give {
     padding: 17rem var(--edge) 12rem;
@@ -172,6 +181,10 @@
   .title {
     margin-bottom: 8rem;
     font-size: 8.8rem;
+  }
+
+  .accounts {
+    width: auto;
   }
 
   .number {
