@@ -5,7 +5,7 @@
   padding: 10vh var(--edge) 0;
 }
 
-/* ---------- heading: each word goes from near-black to grey ---------- */
+/* ---------- heading: each letter goes from grey to white ---------- */
 .title {
   --lit: 1;
   max-width: 85.6rem;
@@ -18,12 +18,12 @@
   text-wrap: balance;
 }
 
-.title span {
+.title i {
+  font-style: normal;
   color: color-mix(
     in srgb,
+    var(--fg) clamp(0%, (var(--lit) * var(--count) - var(--i)) * 100%, 100%),
     var(--txt-body)
-      clamp(0%, (var(--lit) * (var(--count) + 3) - var(--i)) * 33.3%, 100%),
-    #212121
   );
 }
 
@@ -100,12 +100,6 @@
   line-height: 1.625;
   text-wrap: pretty;
   color: var(--txt-body);
-}
-
-.way strong {
-  display: block;
-  font-weight: 600;
-  color: var(--fg);
 }
 
 .button {

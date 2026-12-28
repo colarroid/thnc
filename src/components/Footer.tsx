@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import { site } from "@/lib/site";
 import { BackToTop, Drift, PageLink, Year } from "./FooterEnd";
+import Newsletter from "./Newsletter";
 import Reveals from "./Reveals";
 import s from "./Footer.module.css";
 
-const { email, phones, address, map } = site.contact;
+const { email, phones, address } = site.contact;
 
-/** Closes every page: an invitation and our links, over the church's name
+/** Closes every page: the newsletter and our links, over the church's name
     drifting past in giant faded letters. */
 export default function Footer() {
   return (
@@ -15,22 +16,10 @@ export default function Footer() {
         <div className={s.invite} data-reveal-each="">
           <h2 className={s.title}>There is a place for you here.</h2>
           <p>
-            A church for all, where no one is left behind. Join us in person in
-            Yaba, or online from wherever you are.
+            A church for all, where no one is left behind. Get news, events and
+            encouragement from us in your inbox.
           </p>
-          <div className={s.pill}>
-            <a href={site.joinOnline} target="_blank" rel="noopener">
-              Join online
-            </a>
-            <a
-              href={map}
-              target="_blank"
-              rel="noopener"
-              className={`ink ${s.visit}`}
-            >
-              Get directions
-            </a>
-          </div>
+          <Newsletter />
         </div>
 
         <div className={s.columns} data-reveal-each="">

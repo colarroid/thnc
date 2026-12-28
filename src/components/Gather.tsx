@@ -2,7 +2,7 @@ import { site } from "@/lib/site";
 import LitTitle from "./LitTitle";
 import s from "./Gather.module.css";
 
-const { address, map } = site.contact;
+const { map } = site.contact;
 const telegram = site.socials.find((so) => so.label === "Telegram")!.href;
 
 // Drawn on a 64 by 64 grid; each line draws itself in as its card appears.
@@ -42,7 +42,6 @@ const ways = [
     icon: CHURCH,
     title: "Sundays | 8AM",
     text: "Experience powerful teachings, vibrant worship, and a community rooted in hope, love, and faith in Christ.",
-    strong: `${address}.`,
     href: map,
     action: "Get Directions",
   },
@@ -56,7 +55,7 @@ const ways = [
   {
     icon: PLAYER,
     title: "Join Online",
-    text: "Can’t make it in person? No worries! Join us online and experience powerful worship, life-giving messages, and the presence of God—right where you are.",
+    text: "Can’t make it in person? No worries! Join us online and experience the presence of God.",
     href: site.joinOnline,
     action: "Watch",
   },
@@ -71,7 +70,7 @@ export default function Gather() {
         text="Sundays, Daily Prayers and Online are three ways to join Hope Nation"
       />
       <div className={s.ways} data-reveal-each="">
-        {ways.map(({ icon, title, text, strong, href, action }) => (
+        {ways.map(({ icon, title, text, href, action }) => (
           <article key={title} className={s.way}>
             <svg className={s.icon} viewBox="0 0 64 64" aria-hidden="true">
               {icon.map((d) => (
@@ -79,10 +78,7 @@ export default function Gather() {
               ))}
             </svg>
             <h3>{title}</h3>
-            <p>
-              {text}
-              {strong && <strong>{strong}</strong>}
-            </p>
+            <p>{text}</p>
             <a
               className={`ink ${s.button}`}
               href={href}
