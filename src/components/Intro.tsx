@@ -1,8 +1,10 @@
 "use client";
 
 import { Fragment, useEffect, useRef } from "react";
+import { Montserrat } from "next/font/google";
 import Image from "next/image";
 import { site } from "@/lib/site";
+import HarvestMark from "./HarvestMark";
 import s from "./Intro.module.css";
 
 const TITLE =
@@ -14,6 +16,9 @@ const BODY = [
   "Rooted in the vision of translating the gospel in powerful ways so no one is left behind, we are building more than a church. We are building a home, a family, and a nation of hope.",
   "Join us and be part of something greater.",
 ];
+
+// Matches the top line of the year's lettering, for the line above it.
+const montserrat = Montserrat({ subsets: ["latin"], weight: "700" });
 
 const learnMore =
   site.menu.find((m) => m.label === "About Hope Nation")?.href ?? "/";
@@ -39,7 +44,7 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
 /**
  * "/ We are a movement": a large serif statement whose letters light up, one
  * after another, as it scrolls through the screen; the church's mission and a
- * link; then the film, which opens from a small frame to the full width.
+ * link; then the theme of the year, which the film covers as it opens from a small frame to the full width.
  * Sizes, spacing and scroll timing follow the reference site.
  */
 export default function Intro() {
@@ -48,6 +53,7 @@ export default function Intro() {
   const headRef = useRef<HTMLDivElement>(null);
   const figureRef = useRef<HTMLElement>(null);
   const reelRef = useRef<HTMLDivElement>(null);
+  const themeRef = useRef<HTMLParagraphElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   // ---------- scrolling ----------
@@ -57,7 +63,8 @@ export default function Intro() {
     const head = headRef.current;
     const figure = figureRef.current;
     const reel = reelRef.current;
-    if (!section || !hold || !head || !figure || !reel) return;
+    const theme = themeRef.current;
+    if (!section || !hold || !head || !figure || !reel || !theme) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       section.style.setProperty("--lit", String(COUNT - 1 + SOFT));
       return;
@@ -71,6 +78,14 @@ export default function Intro() {
     let last = 0;
     const set = (name: string, value: number, digits = 4) =>
       section.style.setProperty(name, value.toFixed(digits));
+
+    // The year's theme comes up once it is this far up the screen, and again
+    // after it has gone back below it.
+    const grow = (top: number, at: number) => {
+      const vh = window.innerHeight;
+      if (top < vh * at) theme.dataset.grown = "";
+      else if (top > vh) delete theme.dataset.grown;
+    };
 
     const frame = (now: number) => {
       raf = 0;
@@ -93,9 +108,12 @@ export default function Intro() {
         const f = reel.getBoundingClientRect();
         const past = vh * 0.24 - f.top;
         const opening = f.height - vh * (0.64 + FILM_HOLD);
+        grow(f.top, 0.55);
         goal.film = clamp(past / opening);
         // However fast the scroll, it is fully open by the end of the hold.
         filmFloor = clamp((past - opening) / (vh * FILM_HOLD));
+      } else {
+        grow(theme.getBoundingClientRect().top, 0.8);
       }
       // The picture opens up from the bottom: from its top entering the screen
       // until nearly all of it is showing.
@@ -223,6 +241,10 @@ export default function Intro() {
 
         <div ref={reelRef} className={s.reel}>
           <div className={s.frame}>
+            <div ref={themeRef} className={s.theme}>
+              <p className={montserrat.className}>2027 our year of</p>
+              <HarvestMark />
+            </div>
             <div className={s.film}>
               <video
                 ref={videoRef}

@@ -130,12 +130,17 @@
   transform: none;
 }
 
+/* On hover a second colour (--fill) sweeps across from left to right; it
+   leaves the same way, off to the right. */
 .button {
+  --fill: #fff;
+  --on-fill: #1a1a1a;
   display: inline-flex;
   align-items: center;
   column-gap: 0.7em;
   padding: 0.95em 1.6em;
   border: 1px solid #fff;
+  background: linear-gradient(var(--fill), var(--fill)) no-repeat right / 0 100%;
   font-family: var(--f-body);
   font-size: max(1.8rem, 13px);
   font-weight: 500;
@@ -144,27 +149,38 @@
   color: #fff;
   pointer-events: auto;
   transition:
-    background-color 0.3s,
-    color 0.3s;
+    background-size 0.55s cubic-bezier(0.65, 0, 0.2, 1),
+    color 0.3s 0.12s;
+}
+
+.solid {
+  --fill: #1a1a1a;
+  --on-fill: #fff;
+  background-color: #fff;
+  color: #1a1a1a;
 }
 
 .button > span {
   transition: transform 0.3s;
 }
 
-.button:hover > span {
-  transform: translateX(0.25em);
+.button:focus-visible {
+  background-position: left;
+  background-size: 100% 100%;
+  color: var(--on-fill);
 }
 
-.button:hover,
-.solid {
-  background: #fff;
-  color: #1a1a1a;
-}
+/* Not on touch screens, where a tap would leave it filled. */
+@media (hover: hover) {
+  .button:hover {
+    background-position: left;
+    background-size: 100% 100%;
+    color: var(--on-fill);
+  }
 
-.solid:hover {
-  background: transparent;
-  color: #fff;
+  .button:hover > span {
+    transform: translateX(0.25em);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

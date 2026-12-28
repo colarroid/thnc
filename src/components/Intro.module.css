@@ -151,13 +151,30 @@
   filter: brightness(calc(0.45 + var(--open) * 0.55));
 }
 
+/* Side by side on wide screens, the picture is cropped to end level with the
+   text, so nothing but the usual space comes before the film. */
+@media (min-width: 992px) {
+  .figure {
+    position: relative;
+    align-self: stretch;
+  }
+
+  .figure img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+}
+
 /* ---------- film: pinned, opening from its top left corner ---------- */
 .reel {
   position: relative;
   z-index: 2;
   grid-column: 2 / -2;
   grid-row: 2;
-  /* 150vh as on the reference site, plus the hold (FILM_HOLD in Intro.tsx). */
+  /* 150vh as on the reference site, plus FILM_HOLD (Intro.tsx). */
   height: 185vh;
   margin-bottom: 12vh;
 }
@@ -168,8 +185,38 @@
   height: 76vh;
 }
 
+/* The theme of the year: centred on the screen, behind the film. */
+.theme {
+  --w: 88rem;
+  position: absolute;
+  top: calc(50% - var(--w) * 0.225);
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+}
+
+/* Sits on the lettering, to the left of the sickle's point. */
+.theme p {
+  position: absolute;
+  top: 14.5%;
+  left: 2%;
+  margin: 0;
+  font-size: calc(var(--w) * 0.0375);
+  line-height: 1;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--fg);
+  opacity: 0;
+}
+
+.theme[data-grown] p {
+  opacity: 1;
+  transition: opacity 0.7s ease 0.15s;
+}
+
 .film {
   position: relative;
+  z-index: 1;
   height: 100%;
   border-radius: 0.6rem;
   overflow: hidden;
@@ -246,10 +293,20 @@
   .frame {
     position: static;
     height: auto;
-    aspect-ratio: 679 / 387;
+  }
+
+  /* The theme waits partway up the screen while the film slides over it. */
+  .theme {
+    --w: 56rem;
+    position: sticky;
+    inset: 32vh auto auto;
+    margin-inline: auto;
   }
 
   .film {
+    height: auto;
+    aspect-ratio: 679 / 387;
+    margin-top: 24vh;
     transform: none;
   }
 }
@@ -290,6 +347,10 @@
   .reel {
     padding-bottom: 10rem;
   }
+
+  .theme {
+    --w: 35rem;
+  }
 }
 
 /* Less motion: everything already in place. */
@@ -297,5 +358,31 @@
   .intro {
     --open: 1;
     --film: 1;
+  }
+
+  /* The theme above the film, neither of them pinned. */
+  .reel,
+  .frame {
+    height: auto;
+  }
+
+  .frame {
+    position: static;
+  }
+
+  .theme {
+    position: relative;
+    inset: auto;
+    margin-inline: auto;
+  }
+
+  .theme p {
+    opacity: 1;
+  }
+
+  .film {
+    height: auto;
+    aspect-ratio: 1100 / 684;
+    margin-top: 8rem;
   }
 }
