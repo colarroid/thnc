@@ -185,6 +185,11 @@
   height: 76vh;
 }
 
+/* Only matters on small screens, where the theme waits inside it. */
+.wait {
+  display: contents;
+}
+
 /* The theme of the year: centred on the screen, behind the film. */
 .theme {
   --w: 88rem;
@@ -248,8 +253,8 @@
 
 .watch span {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 74%;
+  left: 85%;
   display: grid;
   place-items: center;
   width: 11rem;
@@ -265,11 +270,19 @@
   transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* On touch screens it waits in the middle, out of the way once playing or
-   where there is only a picture. */
-.watch[data-playing] span,
-.watch[data-still] span {
+/* On touch screens it waits in the lower right, clear of the preacher and
+   the title, and goes once playing. */
+.watch[data-playing] span {
   scale: 0;
+}
+
+@media (max-width: 767px) {
+  .watch span {
+    width: 6.6rem;
+    height: 6.6rem;
+    margin: -3.3rem 0 0 -3.3rem;
+    font-size: 1.4rem;
+  }
 }
 
 /* With a mouse it takes the place of the pointer. */
@@ -282,8 +295,7 @@
     scale: 0;
   }
 
-  .watch:hover span,
-  .watch[data-still]:hover span {
+  .watch:hover span {
     scale: 1;
   }
 }
@@ -348,18 +360,28 @@
     height: auto;
   }
 
-  /* The theme waits partway up the screen while the film slides over it. */
+  /* The theme waits partway up the screen until the film has come up to it;
+     from there the two scroll on together. */
+  .wait {
+    display: block;
+  }
+
+  .wait::after {
+    content: "";
+    display: block;
+    height: 24vh;
+  }
+
   .theme {
     --w: 56rem;
     position: sticky;
     inset: 32vh auto auto;
-    margin-inline: auto;
+    margin: 0 auto 2rem;
   }
 
   .film {
     height: auto;
     aspect-ratio: 679 / 387;
-    margin-top: 24vh;
     transform: none;
   }
 }
@@ -421,6 +443,10 @@
 
   .frame {
     position: static;
+  }
+
+  .wait::after {
+    content: none;
   }
 
   .theme {

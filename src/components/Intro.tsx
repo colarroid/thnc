@@ -46,7 +46,8 @@ const clamp = (n: number) => Math.min(1, Math.max(0, n));
  * "/ We are a movement": a large serif statement whose letters light up, one
  * after another, as it scrolls through the screen; the church's mission and a
  * link; then the theme of the year, which the film
- * covers as it opens from a small frame to the full width.
+ * covers as it opens from a small frame to the full width (on small screens
+ * the film comes up below it instead).
  * Sizes, spacing and scroll timing follow the reference site.
  */
 export default function Intro() {
@@ -211,9 +212,11 @@ export default function Intro() {
 
         <div ref={reelRef} className={s.reel}>
           <div className={s.frame}>
-            <div ref={themeRef} className={s.theme}>
-              <p className={montserrat.className}>2027 our year of</p>
-              <HarvestMark plain />
+            <div className={s.wait}>
+              <div ref={themeRef} className={s.theme}>
+                <p className={montserrat.className}>2027 our year of</p>
+                <HarvestMark plain />
+              </div>
             </div>
             {/* Only a picture until this section has its own film (give it a src). */}
             <IntroFilm

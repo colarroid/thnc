@@ -6,9 +6,9 @@ import s from "./Intro.module.css";
 
 /**
  * The film after the introduction, and the round Watch / Pause button that
- * trails the pointer over it. Touch screens show the button in the middle
+ * trails the pointer over it. Touch screens show the button in a corner
  * until the film plays. Without a `src` it is only the `poster`: the
- * label still trails a mouse, for show, but there is nothing to press.
+ * label still shows, but there is nothing to press.
  */
 export default function IntroFilm({
   src,
@@ -57,7 +57,6 @@ export default function IntroFilm({
         <Image src={poster} alt={alt} fill sizes="100vw" />
         <div
           className={s.watch}
-          data-still=""
           aria-hidden="true"
           onPointerEnter={follow}
           onPointerMove={follow}

@@ -174,7 +174,9 @@ button {
 /* Fine grain over the whole site, menu included. */
 .grain {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh; /* down to the edge once a phone’s bars slide away */
   z-index: 1001;
   pointer-events: none;
   overflow: hidden;
