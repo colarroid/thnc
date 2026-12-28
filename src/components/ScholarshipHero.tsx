@@ -31,7 +31,7 @@ export default function ScholarshipHero() {
   const { open, session, form } = scholarship;
   return (
     <section ref={ref} className={s.hero} aria-labelledby="scholarship-title">
-      <div className={h.glow} aria-hidden="true">
+      <div className={s.glow} aria-hidden="true">
         <HeroGlow active={seen} />
       </div>
       <div className={`${h.titleBlock} ${s.block} ${ready ? h.in : ""}`}>

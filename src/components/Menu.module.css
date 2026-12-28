@@ -6,6 +6,7 @@
   z-index: 50;
   overflow: hidden;
   background: var(--bg);
+  color: var(--fg);
   touch-action: none;
   user-select: none;
   opacity: 0;
@@ -59,7 +60,11 @@
   left: 0;
   width: 15vw;
   pointer-events: none;
-  background: linear-gradient(to right, color-mix(in srgb, var(--bg) 60%, transparent), transparent);
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--bg) 60%, transparent),
+    transparent
+  );
 }
 
 /* ---------- list + contact ---------- */
@@ -84,8 +89,20 @@
   overflow: clip;
   /* The top and bottom of the list fade out (a mask, so the shape behind
      still shows through). */
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--mask, 33.85%), #000 calc(100% - var(--mask, 33.85%)), transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 var(--mask, 33.85%), #000 calc(100% - var(--mask, 33.85%)), transparent);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--mask, 33.85%),
+    #000 calc(100% - var(--mask, 33.85%)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--mask, 33.85%),
+    #000 calc(100% - var(--mask, 33.85%)),
+    transparent
+  );
 }
 
 .list {
@@ -158,6 +175,16 @@
   outline: none;
 }
 
+/* Switched off (isOff in site.ts): greyed, and still under the pointer. */
+.link.off {
+  color: color-mix(in srgb, var(--fg) 42%, transparent);
+  cursor: default;
+}
+
+.link.off::after {
+  display: none;
+}
+
 /* "Apply" / "Watch": sits beside the link, centred on its height. */
 .tag {
   position: absolute;
@@ -172,7 +199,6 @@
   color: var(--fg);
   opacity: 0.8;
 }
-
 
 .contact {
   position: absolute;
@@ -216,7 +242,6 @@
 .contactLink:focus-visible {
   color: var(--fg);
 }
-
 
 @media (max-width: 1440px) and (min-width: 991px) {
   .tag {
@@ -265,8 +290,20 @@
     overflow: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 5rem, #000 calc(100% - 4.8rem), transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 5rem, #000 calc(100% - 4.8rem), transparent);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 5rem,
+      #000 calc(100% - 4.8rem),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 5rem,
+      #000 calc(100% - 4.8rem),
+      transparent
+    );
   }
 
   .list {
@@ -367,8 +404,20 @@
   }
 
   .wheel {
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4.5rem, #000 calc(100% - 3.2rem), transparent);
-    mask-image: linear-gradient(to bottom, transparent, #000 4.5rem, #000 calc(100% - 3.2rem), transparent);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 4.5rem,
+      #000 calc(100% - 3.2rem),
+      transparent
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      #000 4.5rem,
+      #000 calc(100% - 3.2rem),
+      transparent
+    );
   }
 
   .item {

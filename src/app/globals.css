@@ -17,7 +17,8 @@
   --txt-edge: 1.4rem;
 }
 
-/* The same parts on warm paper: put data-theme="light" on whatever holds them. */
+/* The same parts on warm paper: put data-theme="light" on whatever holds them.
+   The top bar and the menu always have it; a page's <main> can too. */
 [data-theme="light"] {
   --bg: #f6f2ee;
   --fg: #1a1410;
@@ -30,10 +31,13 @@
   --unlit: #b3a699;
   --unlit-soft: #94877b;
   --label: #4f453d;
-  --glass: rgba(246, 242, 238, 0.82);
+  --glass: rgba(246, 242, 238, 0.9);
   --shape: 0.55; /* the menu's faint cross */
   --fade: 0.14; /* how much each step from the menu's middle item fades */
   --mask: 16%; /* and where the list's ends start to */
+}
+
+main[data-theme="light"] {
   background: var(--bg);
   color: var(--fg);
 }

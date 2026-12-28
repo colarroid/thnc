@@ -11,12 +11,22 @@
   background: var(--bg);
 }
 
+/* As tall as the screen gets once a phone's address bar has slid away, so
+   the film always reaches the bottom. --bar is the height of that address
+   bar: what sits at the bottom stays above it. */
 .stage {
+  --bar: 0px;
   position: sticky;
   top: 0;
   height: 100vh;
-  height: 100svh;
   overflow: hidden;
+}
+
+@supports (height: 100lvh) {
+  .stage {
+    --bar: calc(100lvh - 100svh);
+    height: 100lvh;
+  }
 }
 
 /* The worship film, dimmed so the white text over it always reads. It fades
@@ -24,8 +34,14 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  background: #0c0908;
+  background: #0c0908 url("/video/hero-poster.jpg") center / cover;
   opacity: calc(1 - var(--h));
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .backdrop {
+    background-image: url("/video/hero-phone.jpg");
+  }
 }
 
 .backdrop video {
@@ -33,6 +49,11 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* No play arrow over it where the phone holds the film back. */
+.backdrop video::-webkit-media-controls-start-playback-button {
+  display: none;
 }
 
 .backdrop::after {
@@ -45,13 +66,13 @@
     rgba(12, 9, 8, 0.45);
 }
 
-/* What lies on the film is white. */
+/* What lies on the film is white, as is the top bar while it is clear and
+   over the dark top of a page. */
 .titleBlock,
 .scrollWrap,
-.onFilm {
+.top.onDark {
   --fg: #fff;
   --bg: #1a1410;
-  --glass: rgba(23, 23, 23, 0.7);
 }
 
 /* ---------- title: each line rises out of its own mask, in turn ---------- */
@@ -59,7 +80,7 @@
 .titleBlock {
   --w: min(100%, 192rem);
   position: absolute;
-  bottom: 11rem; /* clear of the scroll prompt */
+  bottom: calc(var(--bar) + 11rem); /* clear of the scroll prompt */
   left: calc((100% - var(--w)) / 2 + 10rem + (var(--w) - 56rem) / 12);
   right: var(--edge);
   transform: translateY(calc(var(--h) * -150%));
@@ -354,7 +375,7 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   height: auto;
 }
 
-/* The logo for dark grounds, laid over the other while on the film. */
+/* The logo for dark grounds, laid over the other while on one. */
 .logo .logoWhite {
   position: absolute;
   inset: 0;
@@ -369,8 +390,8 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   opacity: 0;
 }
 
-.top:not(.onFilm) .logo img:first-child,
-.onFilm .logo .logoWhite {
+.top:not(.onDark) .logo img:first-child,
+.onDark .logo .logoWhite {
   opacity: 1;
 }
 
@@ -383,7 +404,7 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 3.6rem;
+  bottom: calc(var(--bar) + 3.6rem);
   display: flex;
   justify-content: center;
   opacity: 0;
@@ -677,7 +698,7 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   }
 
   .titleBlock {
-    bottom: 6rem;
+    bottom: calc(var(--bar) + 6rem);
   }
 
   .actions {
@@ -723,7 +744,7 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   }
 
   .titleBlock {
-    bottom: 6vh;
+    bottom: calc(var(--bar) + 6vh);
   }
 
   .tagline {

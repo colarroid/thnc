@@ -46,18 +46,18 @@ const ways = [
     action: "Get Directions",
   },
   {
-    icon: HANDS,
-    title: "Daily Prayers",
-    text: "Start your day with purpose, join us for Daily Prayers every Monday to Friday from 5:30 AM to 6:00 AM.",
-    href: telegram,
-    action: "Join Telegram",
-  },
-  {
     icon: PLAYER,
     title: "Join Online",
     text: "Can’t make it in person? No worries! Join us online and experience the presence of God.",
     href: site.joinOnline,
     action: "Watch",
+  },
+  {
+    icon: HANDS,
+    title: "Daily Prayers",
+    text: "Start your day with purpose, join us for Daily Prayers every Monday to Friday from 5:30 AM to 6:00 AM.",
+    href: telegram,
+    action: "Join Telegram",
   },
 ];
 
@@ -67,7 +67,7 @@ export default function Gather() {
     <section className={s.gather} aria-labelledby="gather-title">
       <LitTitle
         id="gather-title"
-        text="Sundays, Daily Prayers and Online are three ways to join Hope Nation"
+        text="Sundays, Online and Daily Prayers are three ways to join Hope Nation"
       />
       <div className={s.ways} data-reveal-each="">
         {ways.map(({ icon, title, text, href, action }) => (

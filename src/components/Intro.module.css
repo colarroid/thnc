@@ -223,6 +223,10 @@
   will-change: transform;
 }
 
+.film img {
+  object-fit: cover;
+}
+
 .film video {
   display: block;
   width: 100%;
@@ -261,8 +265,10 @@
   transition: scale 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* On touch screens it waits in the middle, out of the way once playing. */
-.watch[data-playing] span {
+/* On touch screens it waits in the middle, out of the way once playing or
+   where there is only a picture. */
+.watch[data-playing] span,
+.watch[data-still] span {
   scale: 0;
 }
 
@@ -276,7 +282,8 @@
     scale: 0;
   }
 
-  .watch:hover span {
+  .watch:hover span,
+  .watch[data-still]:hover span {
     scale: 1;
   }
 }

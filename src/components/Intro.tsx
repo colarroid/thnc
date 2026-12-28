@@ -215,8 +215,11 @@ export default function Intro() {
               <p className={montserrat.className}>2027 our year of</p>
               <HarvestMark plain />
             </div>
-            {/* A black box until this section has its own film (give it a src). */}
-            <IntroFilm />
+            {/* Only a picture until this section has its own film (give it a src). */}
+            <IntroFilm
+              poster="/images/supernatural-harvest.jpg"
+              alt="Pastor ImisiOluwa Owolabi preaching on Supernatural Harvest"
+            />
           </div>
         </div>
       </div>

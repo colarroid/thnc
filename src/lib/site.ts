@@ -2,6 +2,10 @@
 // thehopenation.church pages until this site has its own.
 const CHURCH = "https://thehopenation.church";
 
+/** Menu and footer links to the current website are switched off: they show,
+    greyed, but go nowhere until this site has those pages. */
+export const isOff = (href: string) => href.startsWith(CHURCH);
+
 /** Whether a menu link is the page being visited ("page"), or the section it
     belongs to ("true"), as Leadership is for each pastor's page. */
 export function currentFor(href: string, pathname: string) {

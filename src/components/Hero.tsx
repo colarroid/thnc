@@ -68,7 +68,6 @@ export default function Hero() {
   // --h runs 0 to 1 over the first screen scrolled, holding for a sixth of it
   // and then gathering pace; CSS lifts and fades the title with it.
   const [heroGone, setHeroGone] = useState(false);
-  const [onFilm, setOnFilm] = useState(true); // the top bar is over the film
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -80,7 +79,6 @@ export default function Hero() {
       const h = Math.min(1, Math.max(0, p)) ** 2;
       el.style.setProperty("--h", h.toFixed(4));
       setHeroGone(h >= 1);
-      setOnFilm(h < 0.5);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -131,10 +129,16 @@ export default function Hero() {
       if (document.hidden) v.pause();
       else void v.play().catch(() => {});
     };
+    // Phones saving power refuse to start a film until the screen is touched.
+    const nudge = () => {
+      if (v.paused) sync();
+    };
     sync();
     document.addEventListener("visibilitychange", sync);
+    document.addEventListener("touchend", nudge, { passive: true });
     return () => {
       document.removeEventListener("visibilitychange", sync);
+      document.removeEventListener("touchend", nudge);
       v.pause();
     };
   }, [playing]);
@@ -183,10 +187,10 @@ export default function Hero() {
 
       {/* ---------------- top edge (always on screen) ---------------- */}
       <header
-        className={`${s.top} ${loaded ? s.in : ""} ${scrolled && !menuOpen ? s.scrolled : ""} ${onFilm && !menuOpen ? s.onFilm : ""}`}
+        data-theme="light"
+        className={`${s.top} ${loaded ? s.in : ""} ${menuOpen ? "" : scrolled ? s.scrolled : s.onDark}`}
       >
-        {/* Clear at the top of the page; a frosted bar once scrolled. White
-            over the film, dark over the light page. */}
+        {/* Clear, in white, over the film; a light frosted bar once scrolled. */}
         <div className={s.frame}>
           <Link
             href="/"
@@ -260,15 +264,16 @@ export default function Hero() {
       <section ref={sectionRef} className={s.hero} aria-labelledby="hero-title">
         <div className={s.stage} inert={heroGone}>
           <div className={s.backdrop} aria-hidden="true">
-            <video
-              ref={videoRef}
-              src="/video/hero.mp4"
-              poster="/video/hero-poster.jpg"
-              muted
-              loop
-              playsInline
-              preload="metadata"
-            />
+            {/* Its first picture is behind it, in the CSS. Upright phones get
+                their own cut, framed on the people in each shot. */}
+            <video ref={videoRef} muted loop playsInline preload="metadata">
+              <source
+                src="/video/hero-phone.mp4"
+                type="video/mp4"
+                media="(max-width: 767px) and (orientation: portrait)"
+              />
+              <source src="/video/hero.mp4" type="video/mp4" />
+            </video>
           </div>
 
           <h1 id="hero-title" className="sr-only">

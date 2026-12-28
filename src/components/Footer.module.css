@@ -142,8 +142,14 @@
   grid-auto-flow: column;
 }
 
-.link {
+.link,
+.off {
   display: block;
+}
+
+.off {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .link[aria-current] {
@@ -299,6 +305,7 @@
   }
 
   .link,
+  .off,
   .address,
   .top {
     padding-block: 0.8rem;

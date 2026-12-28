@@ -21,7 +21,7 @@ html[data-nav="away"] .bar {
   top: 0;
 }
 
-/* The title band's black, kept behind the header while the bar is stuck. */
+/* The page's own ground, kept behind the header while the bar is stuck. */
 .bar::before {
   content: "";
   position: absolute;
@@ -29,7 +29,7 @@ html[data-nav="away"] .bar {
   right: 0;
   bottom: 100%;
   height: var(--under);
-  background: var(--bg);
+  background: #f6f2ee;
 }
 
 .barLabel {

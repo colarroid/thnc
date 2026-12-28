@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { currentFor, site } from "@/lib/site";
+import { currentFor, isOff, site } from "@/lib/site";
 import s from "./Menu.module.css";
 
 const BibleScene = dynamic(() => import("./BibleScene"), { ssr: false });
@@ -168,7 +168,7 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
       }
       // Keep Tab inside the menu and the Close button.
       if (e.key === "Tab") {
-        const els = [toggleRef.current, ...root.querySelectorAll<HTMLElement>("a")].filter(
+        const els = [toggleRef.current, ...root.querySelectorAll<HTMLElement>("a[href]")].filter(
           Boolean,
         ) as HTMLElement[];
         const first = els[0];
@@ -224,6 +224,7 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
   return (
     <div
       id="site-menu"
+      data-theme="light"
       ref={rootRef}
       className={`${s.menu} ${open ? s.open : ""}`}
       role="dialog"
@@ -250,26 +251,31 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
       <div className={s.content}>
         <nav className={s.wheel} aria-label="Main">
           <ul ref={listRef} className={s.list}>
-            {items.map((item, i) => (
-              <li key={item.label} className={s.item}>
-                <a
-                  ref={(el) => {
-                    linkRefs.current[i] = el;
-                  }}
-                  href={item.href}
-                  className={`${s.link} ${i === (compact ? here : active) ? s.active : ""}`}
-                  aria-current={currentFor(item.href, pathname)}
-                  onFocus={() => onItemFocus(i)}
-                  onClick={() => {
-                    if (item.href === pathname) onClose();
-                  }}
-                  draggable={false}
-                >
-                  {item.label}
-                  {"tag" in item && <span className={s.tag}>{item.tag}</span>}
-                </a>
-              </li>
-            ))}
+            {items.map((item, i) => {
+              const off = isOff(item.href);
+              return (
+                <li key={item.label} className={s.item}>
+                  <a
+                    ref={(el) => {
+                      linkRefs.current[i] = el;
+                    }}
+                    href={off ? undefined : item.href}
+                    role={off ? "link" : undefined}
+                    aria-disabled={off || undefined}
+                    className={`${s.link} ${off ? s.off : ""} ${i === (compact ? here : active) ? s.active : ""}`}
+                    aria-current={currentFor(item.href, pathname)}
+                    onFocus={() => onItemFocus(i)}
+                    onClick={() => {
+                      if (item.href === pathname) onClose();
+                    }}
+                    draggable={false}
+                  >
+                    {item.label}
+                    {"tag" in item && !off && <span className={s.tag}>{item.tag}</span>}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 

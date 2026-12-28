@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { site } from "@/lib/site";
+import { isOff, site } from "@/lib/site";
 import { BackToTop, Drift, PageLink, Year } from "./FooterEnd";
 import Newsletter from "./Newsletter";
 import Reveals from "./Reveals";
@@ -90,7 +90,8 @@ const Links = ({
   children: ReactNode;
 }) => <ul className={`${s.links} ${wide ? s.wide : ""}`}>{children}</ul>;
 
-/** A link whose text rolls up on hover, its double following from below. */
+/** A link whose text rolls up on hover, its double following from below.
+    One that is switched off is plain, greyed text. */
 function Item({
   href,
   text,
@@ -100,6 +101,13 @@ function Item({
   text: string;
   newTab?: boolean;
 }) {
+  if (isOff(href))
+    return (
+      <a role="link" aria-disabled="true" className={s.off}>
+        {text}
+      </a>
+    );
+
   const inside = (
     <span className={s.roll} data-text={text}>
       <span>{text}</span>

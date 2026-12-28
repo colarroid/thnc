@@ -11,8 +11,8 @@ import s from "./Hero.module.css";
 
 /** The top bar and menu for inner pages (the home page has its own, which
     also runs the loader). A page can put its own action beside
-    Menu in place of Join Online. On a light page, `light` picks the logo with
-    dark lettering; the other colours come from data-theme (globals.css). */
+    Menu in place of Join Online. It is a light bar once scrolled; at the top
+    of the page it is clear and white, or dark if the page is `light` there. */
 export default function SiteHeader({
   action,
   light = false,
@@ -39,12 +39,21 @@ export default function SiteHeader({
   return (
     <>
       <header
-        className={`${s.top} ${s.in} ${scrolled && !open ? s.scrolled : ""}`}
+        data-theme="light"
+        className={`${s.top} ${s.in} ${open ? "" : scrolled ? s.scrolled : light ? "" : s.onDark}`}
       >
         <div className={s.frame}>
           <Link href="/" className={s.logo} aria-label={`${site.name}, home`}>
             <Image
-              src={light ? "/brand/hn-logo-dark.png" : "/brand/hn-logo.png"}
+              src="/brand/hn-logo-dark.png"
+              alt=""
+              width={440}
+              height={220}
+              loading="eager"
+            />
+            <Image
+              className={s.logoWhite}
+              src="/brand/hn-logo.png"
               alt=""
               width={440}
               height={220}
