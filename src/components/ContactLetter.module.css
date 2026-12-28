@@ -40,7 +40,7 @@
   );
 }
 
-/* Two lines, one to each side; each rises out of its own mask. */
+/* Two lines; each rises out of its own mask. */
 .title {
   margin: 0;
   font-size: 13.4rem;
@@ -54,10 +54,6 @@
   overflow: hidden;
   padding: 0.06em 0 0.16em;
   margin: -0.06em 0 -0.16em;
-}
-
-.title > span + span {
-  text-align: right;
 }
 
 .title i {
@@ -389,10 +385,6 @@
 
   .title {
     font-size: 4.2rem;
-  }
-
-  .title > span + span {
-    text-align: left;
   }
 
   .body {
