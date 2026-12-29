@@ -21,18 +21,6 @@ export const metadata: Metadata = {
 
 const times = [
   {
-    name: "Sunday School",
-    text: "For the whole family, children and teens included, before the main service.",
-    day: "Sundays",
-    time: "7:30AM",
-  },
-  {
-    name: "Sunday Service",
-    text: "Powerful teachings, vibrant worship, and a community rooted in hope, love, and faith in Christ.",
-    day: "Sundays",
-    time: "8:20AM",
-  },
-  {
     name: "Daily Prayers",
     text: "Online, until 6AM.",
     day: "Monday to Friday",
@@ -45,6 +33,18 @@ const times = [
     day: "Fridays",
     time: "7:00PM",
     link: { href: site.zoom, label: "Join on Zoom" },
+  },
+  {
+    name: "Sunday School",
+    text: "For the whole family, children and teens included, before the main service.",
+    day: "Sundays",
+    time: "7:30AM",
+  },
+  {
+    name: "Sunday Service",
+    text: "Powerful teachings, vibrant worship, and a community rooted in hope, love, and faith in Christ.",
+    day: "Sundays",
+    time: "8:20AM",
   },
 ];
 
