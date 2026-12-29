@@ -6,7 +6,6 @@ import LitTitle from "./LitTitle";
 import s from "./Gather.module.css";
 
 const { map } = site.contact;
-const telegram = site.socials.find((so) => so.label === "Telegram")!.href;
 
 // Drawn on a 64 by 64 grid; each line draws itself in as its card appears.
 const CHURCH = [
@@ -58,8 +57,7 @@ const ways = [
     icon: HANDS,
     title: "Daily Prayers",
     text: "Start your day with purpose, join us for Daily Prayers every Monday to Friday from 5:30 AM to 6:00 AM.",
-    href: telegram,
-    action: "Join Telegram",
+    action: "Ask How to Join",
   },
 ];
 
@@ -95,7 +93,7 @@ export default function Gather() {
                 className={`ink ${s.button}`}
                 timerClassName={s.timer}
               />
-            ) : (
+            ) : href ? (
               <a
                 className={`ink ${s.button}`}
                 href={href}
@@ -104,6 +102,10 @@ export default function Gather() {
               >
                 {action}
               </a>
+            ) : (
+              <Link className={`ink ${s.button}`} href="/contact-us">
+                {action}
+              </Link>
             )}
           </article>
         ))}

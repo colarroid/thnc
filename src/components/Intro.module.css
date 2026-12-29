@@ -472,3 +472,36 @@
     margin-top: 8rem;
   }
 }
+
+/* Without the film: the theme by itself, scrolling with the page. */
+.alone.reel {
+  height: auto;
+  margin: 0;
+  padding: 4rem 0 18rem;
+}
+
+.alone .frame {
+  position: static;
+  height: auto;
+}
+
+.alone .wait::after {
+  content: none;
+}
+
+.alone .theme {
+  position: static;
+  margin: 0 auto;
+}
+
+@media (max-width: 991px) {
+  .alone.reel {
+    padding: 2rem 0 12rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .alone.reel {
+    padding: 2rem 0 9rem;
+  }
+}

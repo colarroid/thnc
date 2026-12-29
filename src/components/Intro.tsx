@@ -48,6 +48,10 @@ const TRAIL_MS = 600;
 // before the next section comes up.
 const FILM_HOLD = 0.35;
 
+// Hidden until this section has its own film: the year's theme then stands
+// alone. Set to true to bring the film, and its opening on scroll, back.
+const SHOW_FILM: boolean = false;
+
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
@@ -115,6 +119,8 @@ export default function Intro() {
         // The title drifts down its block, so it lingers on screen.
         const drift = clamp((vh - h.top) / (h.height + vh * 0.5));
         set("--drift", drift * (h.height - head.offsetHeight), 1);
+      }
+      if (wide.matches && SHOW_FILM) {
         const f = reel.getBoundingClientRect();
         const past = vh * 0.24 - f.top;
         const opening = f.height - vh * (0.64 + FILM_HOLD);
@@ -214,7 +220,7 @@ export default function Intro() {
           </div>
         </div>
 
-        <div ref={reelRef} className={s.reel}>
+        <div ref={reelRef} className={`${s.reel} ${SHOW_FILM ? "" : s.alone}`}>
           <div className={s.frame}>
             <div className={s.wait}>
               <div ref={themeRef} className={s.theme}>
@@ -223,10 +229,12 @@ export default function Intro() {
               </div>
             </div>
             {/* Only a picture until this section has its own film (give it a src). */}
-            <IntroFilm
-              poster="/images/supernatural-harvest.jpg"
-              alt="Pastor ImisiOluwa Owolabi preaching on Supernatural Harvest"
-            />
+            {SHOW_FILM && (
+              <IntroFilm
+                poster="/images/supernatural-harvest.jpg"
+                alt="Pastor ImisiOluwa Owolabi preaching on Supernatural Harvest"
+              />
+            )}
           </div>
         </div>
       </div>

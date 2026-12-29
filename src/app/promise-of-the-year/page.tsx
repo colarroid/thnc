@@ -12,7 +12,7 @@ const { year, title, scriptures } = yearTheme;
 
 export const metadata: Metadata = {
   title: `${year}: ${title} | ${site.name}`,
-  description: `${title} is the ${year} theme of ${site.name}. Read the scriptures for the year and request your own promise.`,
+  description: `${title} is the ${year} theme of ${site.name}. Read the scriptures for the year and pick your own promise.`,
 };
 
 export default function PromiseOfTheYear() {
@@ -31,7 +31,7 @@ export default function PromiseOfTheYear() {
           <div className={s.shade} />
 
           <div className={s.heroText} data-reveal-each="">
-            <p className={s.heroLine}>Promise for the year</p>
+            <p className={s.heroLine}>Promise of the year</p>
             <RequestButton className={`ink ${s.button}`} />
           </div>
         </section>

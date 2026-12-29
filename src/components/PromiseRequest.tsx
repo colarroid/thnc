@@ -73,7 +73,7 @@ export function RequestButton({ className }: { className?: string }) {
   const open = useContext(OpenRequest);
   return (
     <button type="button" className={className} onClick={open}>
-      Request a promise
+      Pick Your Promise
     </button>
   );
 }
@@ -91,7 +91,7 @@ function Request({ year }: { year: number }) {
     <div className={s.inner}>
       <div>
         <h2 id="request-title" className={s.title}>
-          {mine.promise ? `Your promise for ${year}` : "Request your promise"}
+          {mine.promise ? `Your promise for ${year}` : "Pick your promise"}
         </h2>
         <p className={s.note}>
           Receive a promise from God&rsquo;s word to hold on to through {year}.
@@ -134,7 +134,7 @@ function Request({ year }: { year: number }) {
             state={mine}
             label="Email address"
             autoComplete="email"
-            submit="Request a promise"
+            submit="Pick Your Promise"
             required
           />
         )}

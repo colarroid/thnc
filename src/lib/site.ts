@@ -22,7 +22,6 @@ export const site = {
     { label: "YouTube", href: "https://www.youtube.com/@thehopenationchurch" },
     { label: "Instagram", href: "https://www.instagram.com/thehopenationchurch" },
     { label: "Spotify", href: "https://open.spotify.com/show/0cdAHhKAR3u2YiMeQsXIeG" },
-    { label: "Telegram", href: "https://t.me/+6jvG-kZdvYVjNzg8" },
   ],
   contact: {
     email: "info@thehopenation.church",

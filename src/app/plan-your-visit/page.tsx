@@ -12,7 +12,6 @@ import rows from "../give/page.module.css";
 import s from "./page.module.css";
 
 const { phones, address, map } = site.contact;
-const telegram = site.socials.find((l) => l.label === "Telegram")!.href;
 
 export const metadata: Metadata = {
   title: `Plan Your Visit | ${site.name}`,
@@ -34,10 +33,10 @@ const times = [
   },
   {
     name: "Daily Prayers",
-    text: "Online, on Telegram, until 6AM.",
+    text: "Online, until 6AM.",
     day: "Monday to Friday",
     time: "5:30AM",
-    link: { href: telegram, label: "Join Telegram" },
+    link: { href: "/contact-us", label: "Ask how to join" },
   },
 ];
 
@@ -96,9 +95,7 @@ export default function PlanYourVisit() {
                         {link && (
                           <>
                             {" "}
-                            <a href={link.href} target="_blank" rel="noopener">
-                              {link.label}
-                            </a>
+                            <Link href={link.href}>{link.label}</Link>
                           </>
                         )}
                       </p>
