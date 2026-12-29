@@ -96,6 +96,17 @@
   stroke-linejoin: round;
 }
 
+/* Each line draws itself in once its icon appears (Reveals.tsx). */
+.icon path {
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+}
+
+.icon[data-unseen] path {
+  stroke-dashoffset: 1;
+  transition: none;
+}
+
 .way h3 {
   margin: 5rem 0 2rem;
   font-family: var(--f-serif);

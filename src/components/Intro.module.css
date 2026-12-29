@@ -137,6 +137,47 @@
   height: auto;
 }
 
+/* It opens from the bottom as it is scrolled in, settling out of a slight
+   zoom and brightening. (Browsers without scroll-driven animation show it in
+   place.) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .figure {
+      overflow: clip;
+      background: #000;
+      view-timeline: --picture block;
+    }
+
+    .figure,
+    .figure img {
+      animation: open-up linear both;
+      animation-timeline: --picture;
+      animation-range: entry-crossing 0% entry-crossing 95%;
+    }
+
+    .figure img {
+      transform-origin: 50% 100%;
+      animation-name: settle;
+    }
+  }
+}
+
+@keyframes open-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0.45;
+    transform: scale(1.18);
+  }
+}
+
 /* Side by side on wide screens, the picture is cropped to end level with the
    text, so nothing but the usual space comes before the film. */
 @media (min-width: 992px) {
@@ -187,10 +228,13 @@
 }
 
 .theme p {
-  margin: 0 0 1.9% 2%;
+  margin: 0 0 1.9%;
   font-size: calc(var(--w) * 0.0375);
   line-height: 1;
   letter-spacing: 0.17em;
+  /* Evens out the space after the last letter. */
+  text-indent: 0.17em;
+  text-align: center;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--fg);
@@ -478,6 +522,11 @@
   margin: 0 auto;
 }
 
+.pick {
+  margin: 6.4rem 0 0;
+  text-align: center;
+}
+
 @media (max-width: 991px) {
   .alone.reel {
     padding: 14rem 0;
@@ -487,5 +536,9 @@
 @media (max-width: 767px) {
   .alone.reel {
     padding: 11rem 0;
+  }
+
+  .pick {
+    margin-top: 4rem;
   }
 }

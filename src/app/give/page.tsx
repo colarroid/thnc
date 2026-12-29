@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import GlowHero from "@/components/GlowHero";
 import h from "@/components/Hero.module.css";
 import { Chevron } from "@/components/heroButton";
+import PayOnline from "@/components/PayOnline";
 import SiteHeader from "@/components/SiteHeader";
 import { accounts, bank } from "@/lib/giving";
 import { site } from "@/lib/site";
@@ -21,12 +22,10 @@ export default function Give() {
       <SiteHeader />
       <main>
         <GlowHero
-          status="Give by bank transfer"
+          status="Give under a minute."
           lines={["Your giving", "helps carry", "hope further"]}
         >
-          <a className={`ink ${h.button} ${h.solid}`} href="#accounts">
-            See Bank Accounts <Chevron />
-          </a>
+          <PayOnline />
           <Link className={`ink ${h.button}`} href="/contact-us">
             Ask a Question <Chevron />
           </Link>

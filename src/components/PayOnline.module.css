@@ -1,0 +1,119 @@
+/* A card of the site's warm paper over the darkened page. */
+.modal {
+  width: min(72rem, 100vw - 2 * var(--edge));
+  max-width: none;
+  max-height: calc(100dvh - 4rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  /* A hair short of solid: behind a solid box, Chrome and Edge leave a black
+     strip in the hero's moving background. */
+  background: rgb(246 242 238 / 0.995);
+  color: #1a1410;
+  font-family: var(--f-body);
+  /* The hero's text lets the pointer through. */
+  pointer-events: auto;
+}
+
+.modal::backdrop {
+  background: rgb(0 0 0 / 0.7);
+}
+
+.modal[open] {
+  animation: rise 0.35s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1.6rem;
+  }
+}
+
+/* The page behind stays where it is. */
+html:has(.modal[open]) {
+  overflow: hidden;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 3.2rem 5.6rem 5.6rem;
+}
+
+.close {
+  align-self: flex-end;
+  margin-right: -2.4rem;
+  padding: 1rem;
+  font-size: max(1.8rem, 14px);
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.title {
+  margin: 2.4rem 0 0;
+  font-family: var(--f-serif);
+  font-size: 6.4rem;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.text {
+  margin: 2rem 0 0;
+  font-size: max(2rem, 15px);
+  line-height: 1.5;
+  color: #4a413b;
+}
+
+.button {
+  --fill: #d40027;
+  --on-fill: #fff;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.7em;
+  margin-top: 4rem;
+  padding: 1.1em 1.6em;
+  background: #1a1410;
+  color: #fff;
+  font-size: max(1.8rem, 14px);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.button > svg {
+  width: auto;
+  height: 0.72em;
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 1.6rem 2.4rem 3.2rem;
+  }
+
+  .close {
+    margin-right: -1rem;
+  }
+
+  .title {
+    margin-top: 1.2rem;
+    font-size: 4rem;
+  }
+
+  .text {
+    margin-top: 1.4rem;
+    font-size: 1.7rem;
+  }
+
+  .button {
+    margin-top: 2.8rem;
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal[open] {
+    animation: none;
+  }
+}

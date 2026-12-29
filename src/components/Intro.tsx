@@ -3,9 +3,12 @@
 import { Fragment, useEffect, useRef } from "react";
 import { Montserrat } from "next/font/google";
 import Image from "next/image";
+import Link from "next/link";
 import { site } from "@/lib/site";
-import HarvestMark from "./HarvestMark";
+import HarvestMark, { regrow } from "./HarvestMark";
+import { Chevron } from "./heroButton";
 import IntroFilm from "./IntroFilm";
+import h from "./Hero.module.css";
 import s from "./Intro.module.css";
 
 // *Starred* words are set in bold.
@@ -46,6 +49,9 @@ const FILM_HOLD = 0.35;
 // alone. Set to true to bring the film, and its opening on scroll, back.
 const SHOW_FILM: boolean = false;
 
+// While it is on the screen, the theme's lettering grows again this often.
+const REGROW_MS = 5000;
+
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
@@ -72,18 +78,20 @@ export default function Intro() {
     const letters = hold.querySelectorAll<HTMLElement>("[data-letter]");
     let lit = 0;
     let raf = 0;
+    let growing = 0;
 
     const frame = () => {
       raf = 0;
       // Read everything first, then change what has changed.
       const vh = window.innerHeight;
-      const h = hold.getBoundingClientRect();
+      const held = hold.getBoundingClientRect();
+      const themeEnd = theme.getBoundingClientRect().bottom;
       const top = (
         SHOW_FILM && wide.matches ? reel : theme
       ).getBoundingClientRect().top;
 
       // From the statement coming well into the screen until it is mid-screen.
-      const seen = clamp((vh * 0.8 - h.top) / (h.height + vh * 0.25));
+      const seen = clamp((vh * 0.8 - held.top) / (held.height + vh * 0.25));
       const goal = Math.round(seen * COUNT);
       for (; lit < goal; lit++) letters[lit].dataset.lit = "";
       for (; lit > goal; lit--) delete letters[lit - 1].dataset.lit;
@@ -93,6 +101,16 @@ export default function Intro() {
       if (top < vh * (SHOW_FILM && wide.matches ? 0.55 : 0.8))
         theme.dataset.grown = "";
       else if (top > vh) delete theme.dataset.grown;
+
+      const showing = "grown" in theme.dataset && themeEnd > 0;
+      if (showing && !growing)
+        growing = window.setInterval(() => {
+          if (!document.hidden) regrow(theme);
+        }, REGROW_MS);
+      else if (!showing && growing) {
+        clearInterval(growing);
+        growing = 0;
+      }
 
       if (SHOW_FILM && wide.matches) {
         const opening = reel.offsetHeight - vh * (0.64 + FILM_HOLD);
@@ -108,6 +126,7 @@ export default function Intro() {
     window.addEventListener("resize", onScroll);
     return () => {
       cancelAnimationFrame(raf);
+      clearInterval(growing);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -160,7 +179,7 @@ export default function Intro() {
               </a>
             </div>
 
-            <figure className={s.figure} data-reveal="image">
+            <figure className={s.figure}>
               <Image
                 src="/images/woman-praying.jpg"
                 alt="A woman worshipping with her hands open during a service"
@@ -186,6 +205,18 @@ export default function Intro() {
                 poster="/images/supernatural-harvest.jpg"
                 alt="Pastor ImisiOluwa Owolabi preaching on Supernatural Harvest"
               />
+            )}
+            {/* The film covers this spot, so the button needs a new place once
+                it is back. */}
+            {!SHOW_FILM && (
+              <p className={s.pick} data-reveal="">
+                <Link
+                  className={`ink ${h.button} ${h.solid}`}
+                  href="/promise-of-the-year"
+                >
+                  Pick Your Promise <Chevron />
+                </Link>
+              </p>
             )}
           </div>
         </div>

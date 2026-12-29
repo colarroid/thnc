@@ -6,7 +6,7 @@ import s from "./Gather.module.css";
 
 const { map } = site.contact;
 
-// Drawn on a 64 by 64 grid.
+// Drawn on a 64 by 64 grid; each line draws itself in as the icon appears.
 const CHURCH = [
   "M4 58h56",
   "M32 4v11M28.5 8h7",
@@ -79,9 +79,14 @@ export default function Gather() {
       <div className={s.ways}>
         {ways.map(({ icon, title, text, live, href, action }) => (
           <article key={title} className={s.way}>
-            <svg className={s.icon} viewBox="0 0 64 64" aria-hidden="true">
+            <svg
+              className={s.icon}
+              viewBox="0 0 64 64"
+              aria-hidden="true"
+              data-reveal="fade"
+            >
               {icon.map((d) => (
-                <path key={d} d={d} />
+                <path key={d} d={d} pathLength={1} />
               ))}
             </svg>
             <h3>{title}</h3>
