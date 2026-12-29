@@ -137,10 +137,6 @@
   white-space: nowrap;
 }
 
-.button:hover {
-  --dot: #fff;
-}
-
 /* Small laptops, where the scale stops shrinking. */
 @media (max-width: 1200px) and (min-width: 992px) {
   .way p {
@@ -173,14 +169,6 @@
   .button {
     padding: 1.6rem 1.4rem;
     font-size: 1.6rem;
-  }
-}
-
-/* Tablets: small enough for the longest countdown to fit its narrow column. */
-@media (max-width: 991px) and (min-width: 768px) {
-  .button {
-    padding-inline: 0.8rem;
-    font-size: 1.4rem;
   }
 }
 

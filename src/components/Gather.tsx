@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { Chevron } from "./heroButton";
-import JoinOnline from "./JoinOnline";
 import s from "./Gather.module.css";
 
 const { map } = site.contact;
@@ -15,6 +14,11 @@ const CHURCH = [
   "M19 38 9 44v14M45 38l10 6v14",
   "M27 58V48a5 5 0 0 1 10 0v10M32 43v15",
   "M32 31a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z",
+];
+// The church's mark: a heartbeat running into a ring.
+const MARK = [
+  "M2.4 26.1C6 27.3 11 27.6 15 27.6C20.5 27.6 21.6 24.3 26 24.3C28.4 24.3 28.1 27.8 30 27.8C31.8 27.8 34.7 19.5 35.1 15L35.6 6.6L36.9 44L38.7 35L41.5 21.6C42 19.6 42.7 20.6 42.9 22C43.2 24.4 43.8 25.8 44.7 25.8C45.7 25.8 45.9 23.8 47 23.8C48.4 23.8 48.2 27.2 52 27.2C56 27.2 57.6 23.6 61.2 23.5",
+  "M41.3 32.8A13.05 13.05 0 1 1 34.2 32.5L34.8 36.3A9.2 9.2 0 1 0 40.6 36.7Z",
 ];
 const HANDS = [
   "M12 7.9C11.3 5.4 12.7 3.8 14.9 4.9C18.8 7.2 22.6 10 25.8 12.8C29.7 16.4 34.3 19.9 36.4 23.8C38.2 27.7 37.5 32.7 41.1 37.5",
@@ -30,14 +34,6 @@ const HANDS = [
   "M16.6 40.8C14.5 45.1 15.2 50.4 18.4 53.6C22.3 56.7 29 54.6 32.9 49",
   "M16.3 50C20.5 52.1 25.5 49 28.3 43.3",
 ];
-const PLAYER = [
-  "M10 9h44a4 4 0 0 1 4 4v38a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Z",
-  "M6 42h52",
-  "M28 19.500v12l10-6Z",
-  "M15 46a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z",
-  "M24 48.500h27",
-];
-
 const ways = [
   {
     icon: CHURCH,
@@ -47,10 +43,11 @@ const ways = [
     action: "Get Directions",
   },
   {
-    icon: PLAYER,
-    title: "Join Online",
-    text: "Can’t make it in person? No worries!\nJoin us online and experience the presence of God.",
-    live: true,
+    icon: MARK,
+    title: "Feed",
+    text: "Join us every Friday at 7:00 PM for Feed, our online weekday service. Come be part of a time of the Word and fellowship.",
+    href: site.zoom,
+    action: "Join on Zoom",
   },
   {
     icon: HANDS,
@@ -78,7 +75,7 @@ export default function Gather() {
         </Link>
       </div>
       <div className={s.ways}>
-        {ways.map(({ icon, title, text, live, href, action }) => (
+        {ways.map(({ icon, title, text, href, action }) => (
           <article key={title} className={s.way}>
             <svg
               className={s.icon}
@@ -92,18 +89,14 @@ export default function Gather() {
             </svg>
             <h3>{title}</h3>
             <p>{text}</p>
-            {live ? (
-              <JoinOnline className={`ink ${s.button}`} />
-            ) : (
-              <a
-                className={`ink ${s.button}`}
-                href={href}
-                target="_blank"
-                rel="noopener"
-              >
-                {action}
-              </a>
-            )}
+            <a
+              className={`ink ${s.button}`}
+              href={href}
+              target="_blank"
+              rel="noopener"
+            >
+              {action}
+            </a>
           </article>
         ))}
       </div>

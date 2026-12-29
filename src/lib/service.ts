@@ -1,5 +1,5 @@
 // When the church is live, in Lagos time (UTC+1 all year): every Sunday from
-// 8AM to 12PM, and the special services listed here.
+// 8:20AM to 12PM, and the special services listed here.
 const special = [
   {
     name: "Crossover Service",
@@ -9,12 +9,14 @@ const special = [
   },
 ];
 
-const HOUR = 3600 * 1000;
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 const WEEK = 7 * DAY;
 
-// 8AM in Lagos on a Sunday, 4 January 1970; every week counts from it.
-const FIRST_SUNDAY = 3 * DAY + 7 * HOUR;
+// 8:20AM in Lagos on a Sunday, 4 January 1970; every week counts from it.
+const FIRST_SUNDAY = 3 * DAY + 7 * HOUR + 20 * MINUTE;
+const SUNDAY_LASTS = 3 * HOUR + 40 * MINUTE;
 
 /** The service that is on, or the next one, and the seconds until it starts
     (0 while it is on). */
@@ -24,9 +26,9 @@ export function nextService(now: number) {
     const opens = FIRST_SUNDAY + n * WEEK;
     return {
       name: "Live",
-      when: "Sunday at 8AM",
+      when: "Sunday at 8:20AM",
       opens,
-      closes: opens + 4 * HOUR,
+      closes: opens + SUNDAY_LASTS,
     };
   });
   const next = [...special, ...sundays]
@@ -55,7 +57,7 @@ export function visitDays(now: number) {
   const weeks = Math.floor((now - FIRST_SUNDAY) / WEEK);
   const sundays = [0, 1, 2, 3, 4].map((n) => {
     const opens = FIRST_SUNDAY + (weeks + n) * WEEK;
-    return { opens, closes: opens + 4 * HOUR, label: day(opens, "long") };
+    return { opens, closes: opens + SUNDAY_LASTS, label: day(opens, "long") };
   });
   return [
     ...special.map(({ name, opens, closes }) => ({

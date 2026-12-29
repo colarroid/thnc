@@ -33,7 +33,7 @@ const thumbnail = (video: string) =>
 const ways = [
   {
     title: "Virtual Church",
-    text: "Worship with us as it happens, from 8AM on YouTube.",
+    text: "Worship with us as it happens, from 8:20AM on YouTube.",
     action: "Go to the livestream",
     href: site.live,
     image: "/images/watch/online.jpg",
@@ -49,7 +49,7 @@ const ways = [
   },
   {
     title: "Join us in person",
-    text: "We meet in Yaba, Lagos, every Sunday at 8AM.",
+    text: "We meet in Yaba, Lagos, every Sunday at 8:20AM.",
     action: "Plan your visit",
     href: "/plan-your-visit",
     image: "/images/watch/in-person.jpg",
@@ -62,7 +62,7 @@ const ways = [
 // those two open a search of the channel.
 const series = [
   {
-    title: "FEED",
+    title: "Feed",
     href: playlist("PLqmrNcbZJf5YGm-DtuvTws4hMHzCzmV2s"),
     image: thumbnail("36ApUFC8oLQ"),
   },
