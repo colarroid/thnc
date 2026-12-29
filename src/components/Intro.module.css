@@ -473,11 +473,14 @@
   }
 }
 
-/* Without the film: the theme by itself, scrolling with the page. */
+/* Without the film: the theme by itself, scrolling with the page, on a band
+   of the Watch page's darker paper. */
 .alone.reel {
   height: auto;
   margin: 0;
-  padding: 4rem 0 18rem;
+  padding: 20rem 0;
+  /* The colour, out to both edges of the screen. */
+  border-image: linear-gradient(#e9e1d6 0 0) fill 0 / 0 / 0 100vw;
 }
 
 .alone .frame {
@@ -496,12 +499,12 @@
 
 @media (max-width: 991px) {
   .alone.reel {
-    padding: 2rem 0 12rem;
+    padding: 14rem 0;
   }
 }
 
 @media (max-width: 767px) {
   .alone.reel {
-    padding: 2rem 0 9rem;
+    padding: 11rem 0;
   }
 }

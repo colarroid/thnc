@@ -3,6 +3,7 @@ import { isOff, site } from "@/lib/site";
 import { BackToTop, Drift, PageLink, Year } from "./FooterEnd";
 import Newsletter from "./Newsletter";
 import Reveals from "./Reveals";
+import SocialIcon from "./SocialIcon";
 import s from "./Footer.module.css";
 
 const { email, phones, address } = site.contact;
@@ -20,6 +21,20 @@ export default function Footer() {
             encouragement from us in your inbox.
           </p>
           <Newsletter />
+          <ul className={s.socials}>
+            {site.socials.map(({ label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={label}
+                >
+                  <SocialIcon label={label} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div className={s.columns} data-reveal-each="">
@@ -33,16 +48,6 @@ export default function Footer() {
               ))}
             </Links>
           </nav>
-          <div>
-            <h2 className={s.heading}>Follow us</h2>
-            <Links>
-              {site.socials.map(({ label, href }) => (
-                <li key={label}>
-                  <Item href={href} text={label} newTab />
-                </li>
-              ))}
-            </Links>
-          </div>
           <div className={s.contact}>
             <h2 className={s.heading}>Contact us</h2>
             <Links>
@@ -92,15 +97,7 @@ const Links = ({
 
 /** A link whose text rolls up on hover, its double following from below.
     One that is switched off is plain, greyed text. */
-function Item({
-  href,
-  text,
-  newTab,
-}: {
-  href: string;
-  text: string;
-  newTab?: boolean;
-}) {
+function Item({ href, text }: { href: string; text: string }) {
   if (isOff(href))
     return (
       <a role="link" aria-disabled="true" className={s.off}>
@@ -118,11 +115,7 @@ function Item({
       {inside}
     </PageLink>
   ) : (
-    <a
-      href={href}
-      className={s.link}
-      {...(newTab && { target: "_blank", rel: "noopener" })}
-    >
+    <a href={href} className={s.link}>
       {inside}
     </a>
   );

@@ -1,31 +1,207 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Countdown from "@/components/Countdown";
 import Footer from "@/components/Footer";
-import LivePanel from "@/components/LivePanel";
-import PageHead from "@/components/PageHead";
+import GlowHero from "@/components/GlowHero";
+import h from "@/components/Hero.module.css";
+import { Chevron } from "@/components/heroButton";
+import NextLive from "@/components/NextLive";
 import Sermons from "@/components/Sermons";
 import SiteHeader from "@/components/SiteHeader";
+import TeamNav from "@/components/TeamNav";
+import { latestSermons, type Sermon } from "@/lib/sermons";
 import { site } from "@/lib/site";
+import s from "./page.module.css";
 
 export const metadata: Metadata = {
   title: `Watch | ${site.name}`,
   description: `Join ${site.name} live online, and watch our latest sermons.`,
 };
 
-export const viewport: Viewport = { themeColor: "#f6f2ee" };
+const social = (label: string) =>
+  site.socials.find((l) => l.label === label)!.href;
+const youtube = social("YouTube");
+const playlist = (id: string) => `https://www.youtube.com/playlist?list=${id}`;
 
-export default function Watch() {
+// The pictures are moments from the home page's film.
+const ways = [
+  {
+    title: "Live on Sunday",
+    text: "Worship with us as it happens, from 8AM on YouTube.",
+    action: "Go to the livestream",
+    href: site.live,
+    image: "/images/watch/live.jpg",
+    alt: "The church gathered in front of the stage",
+  },
+  {
+    title: "Any time",
+    text: "Missed a Sunday? Watch past services in full.",
+    action: "Browse past services",
+    href: `${youtube}/streams`,
+    image: "/images/watch/anytime.jpg",
+    alt: "A camera operator filming a service",
+  },
+  {
+    title: "On the go",
+    text: "Take us with you, and listen wherever you are.",
+    action: "Listen on Spotify",
+    href: social("Spotify"),
+    image: "/images/watch/listen.jpg",
+    alt: "A saxophonist playing during worship",
+  },
+];
+
+// Playlists on the church's YouTube channel.
+const series = [
+  {
+    title: "FEED",
+    href: playlist("PLqmrNcbZJf5YGm-DtuvTws4hMHzCzmV2s"),
+    image: "/images/watch/feed.jpg",
+  },
+  {
+    title: "Relationships",
+    href: playlist("PLqmrNcbZJf5Zn54xoi5HUup4VboZ0dKNw"),
+    image: "/images/watch/relationships.jpg",
+  },
+  {
+    title: "Recalibrate Retreat 2026",
+    href: playlist("PLLy4fB1VoM68"),
+    image: "/images/watch/retreat.jpg",
+  },
+  {
+    title: "Foundational Doctrine",
+    href: playlist("PLqmrNcbZJf5YElk5Ac0qhcI5dOvzm6OZ1"),
+    image: "/images/watch/doctrine.jpg",
+  },
+];
+
+const newTab = { target: "_blank", rel: "noopener" };
+
+export default async function Watch() {
+  const [latest, ...others] = await latestSermons();
+  const parts = [
+    ...(latest ? [{ id: "latest", name: "Latest message" }] : []),
+    ...(others.length ? [{ id: "sermons", name: "Recent sermons" }] : []),
+    { id: "ways", name: "Ways to join" },
+    { id: "series", name: "Series" },
+  ];
+
   return (
     <>
-      <main data-theme="light">
-        <SiteHeader light />
-        <PageHead
-          title="Watch"
-          intro="Join us live online, or catch up on our latest sermons."
-        />
-        <LivePanel />
-        <Sermons />
+      <SiteHeader />
+      <main>
+        <GlowHero
+          status={<Countdown />}
+          lines={["Worship with", "us anywhere"]}
+        >
+          <a
+            className={`ink ${h.button} ${h.solid}`}
+            href={site.live}
+            {...newTab}
+          >
+            Watch Live <Chevron />
+          </a>
+          <a className={`ink ${h.button}`} href={`#${parts[0].id}`}>
+            {latest ? "Latest Message" : "Ways to Join"} <Chevron />
+          </a>
+        </GlowHero>
+
+        <div data-theme="light" className={s.page}>
+          <TeamNav label="Watch" teams={parts} />
+          {latest && <Latest sermon={latest} />}
+          <NextLive />
+          {others.length > 0 && <Sermons sermons={others} />}
+
+          <section id="ways" className={s.ways} aria-labelledby="ways-title">
+            <h2 id="ways-title" className={s.title} data-reveal="">
+              Ways to join us
+            </h2>
+            <ul data-reveal-each="">
+              {ways.map(({ title, text, action, href, image, alt }) => (
+                <li key={title} className={s.way}>
+                  <div className={s.photo}>
+                    <Image
+                      src={image}
+                      alt={alt}
+                      fill
+                      sizes="(max-width: 767px) 92vw, 30vw"
+                    />
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <a href={href} {...newTab}>
+                    {action} <Chevron />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section
+            id="series"
+            className={s.series}
+            aria-labelledby="series-title"
+          >
+            <div className={s.head} data-reveal="">
+              <div>
+                <h2 id="series-title" className={s.title}>
+                  Go deeper
+                </h2>
+                <p>Teaching series to help you grow in your faith.</p>
+              </div>
+              <a
+                className={`ink ${s.all}`}
+                href={`${youtube}/playlists`}
+                {...newTab}
+              >
+                View all series <Chevron />
+              </a>
+            </div>
+            <ul data-reveal-each="">
+              {series.map(({ title, href, image }) => (
+                <li key={title}>
+                  <a href={href} {...newTab}>
+                    <Image
+                      src={image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 767px) 46vw, (max-width: 991px) 46vw, 23vw"
+                    />
+                    <h3>{title}</h3>
+                    <span>
+                      Watch series <Chevron />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
       </main>
       <Footer />
     </>
   );
 }
+
+/** The newest sermon, across the screen over its picture. */
+const Latest = ({ sermon }: { sermon: Sermon }) => (
+  <section id="latest" className={s.latest} aria-labelledby="latest-title">
+    <Image src={sermon.image} alt="" fill sizes="100vw" />
+    <div data-reveal-each="">
+      <p className={s.label}>Latest message</p>
+      <h2 id="latest-title">{sermon.title}</h2>
+      <p className={s.by}>
+        {[sermon.preacher, sermon.date].filter(Boolean).join(" · ")}
+      </p>
+      <div className={s.buttons}>
+        <a
+          className={`ink ${h.button} ${h.solid}`}
+          href={`https://www.youtube.com/watch?v=${sermon.id}`}
+          {...newTab}
+        >
+          Watch message <Chevron />
+        </a>
+      </div>
+    </div>
+  </section>
+);

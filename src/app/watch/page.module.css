@@ -1,0 +1,407 @@
+.page {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Jumping here lands clear of the header and the bar. */
+.page section[id] {
+  scroll-margin-top: 8rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 6.4rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- the newest sermon ---------- */
+.latest {
+  --bg: #090909;
+  --fg: #fff;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 74rem;
+  padding: 10rem var(--edge);
+  background: #090909;
+  color: #fff;
+  overflow: hidden;
+}
+
+.latest > img {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Dark behind the words, clear over the preacher. */
+.latest::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(to right, rgba(9, 9, 9, 0.85), transparent 68%),
+    linear-gradient(to top, rgba(9, 9, 9, 0.6), transparent 40%);
+}
+
+.latest > div {
+  position: relative;
+  z-index: 2;
+  max-width: 82rem;
+}
+
+.label {
+  margin: 0;
+  font-size: max(1.5rem, 12px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e3c39c;
+}
+
+.latest h2 {
+  margin: 2.4rem 0 2rem;
+  font-family: var(--f-serif);
+  font-size: 8.4rem;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.by {
+  margin: 0;
+  font-size: max(2rem, 14px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6rem;
+  margin-top: 4rem;
+}
+
+/* ---------- three ways to join ---------- */
+.ways {
+  padding: 14rem var(--edge) 16rem;
+  border-top: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+.ways ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 2.4rem;
+  margin: 6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.way {
+  position: relative;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 8 / 9;
+  border-radius: 2.4rem;
+  overflow: hidden;
+  background: #d8cec4;
+}
+
+.photo img,
+.series img {
+  object-fit: cover;
+  transition: scale 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.way:hover .photo img,
+.series li a:hover img {
+  scale: 1.04;
+}
+
+.way h3 {
+  margin: 2.8rem 0 1.2rem;
+  font-family: var(--f-serif);
+  font-size: 3.8rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.way p {
+  margin: 0;
+  font-size: max(1.9rem, 13px);
+  line-height: 1.55;
+  color: var(--txt-body);
+}
+
+.way a {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.7em;
+  margin-top: 1.4rem;
+  padding: 0.8rem 0;
+  font-size: max(1.8rem, 13px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+/* The whole card is the link. */
+.way a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2.4rem;
+}
+
+.way:hover a {
+  color: var(--red-bright);
+}
+
+.way svg,
+.series svg {
+  flex: none;
+  height: 0.7em;
+}
+
+/* ---------- series ---------- */
+.series {
+  padding: 14rem var(--edge) 15rem;
+  background: #e9e1d6;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  column-gap: 4rem;
+}
+
+.head p {
+  margin: 1.8rem 0 0;
+  font-size: max(2rem, 14px);
+  line-height: 1.5;
+  color: var(--txt-body);
+}
+
+.all {
+  --fill: #d40027;
+  --on-fill: #fff;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.8em;
+  padding: 1.05em 1.7em;
+  background: #1a1410;
+  color: #fff;
+  font-size: max(1.8rem, 13px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.series ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.4rem;
+  margin: 6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.series li a {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  aspect-ratio: 1;
+  padding: 3rem;
+  border-radius: 2.4rem;
+  overflow: hidden;
+  background: #1a1410;
+  color: #fff;
+}
+
+.series li img {
+  z-index: -2;
+}
+
+.series li a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(9, 9, 9, 0.88),
+    rgba(9, 9, 9, 0.12) 85%
+  );
+}
+
+.series h3 {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 3.6rem;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.series li span {
+  display: flex;
+  align-items: center;
+  column-gap: 0.7em;
+  margin-top: 1.4rem;
+  font-size: max(1.7rem, 13px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+@media (max-width: 991px) {
+  .title {
+    font-size: 5.2rem;
+  }
+
+  .latest {
+    min-height: 60rem;
+    padding-block: 8rem;
+  }
+
+  .latest > div {
+    max-width: 46rem;
+  }
+
+  .latest h2 {
+    font-size: 5.6rem;
+  }
+
+  .ways,
+  .series {
+    padding-block: 10rem;
+  }
+
+  .ways ul,
+  .series ul {
+    margin-top: 4.4rem;
+  }
+
+  .way h3 {
+    font-size: 3rem;
+  }
+
+  .series ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .series li a {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 767px) {
+  .title {
+    font-size: 4.2rem;
+  }
+
+  /* The words go under the preacher. */
+  .latest {
+    align-items: flex-end;
+    min-height: 62rem;
+    padding-block: 26rem 5rem;
+  }
+
+  .latest > img {
+    object-position: 72% 50%;
+  }
+
+  .latest::before {
+    background: linear-gradient(
+      to top,
+      rgba(9, 9, 9, 0.95) 25%,
+      rgba(9, 9, 9, 0.1) 80%
+    );
+  }
+
+  .latest h2 {
+    margin: 1.6rem 0 1.4rem;
+    font-size: 4rem;
+  }
+
+  .by {
+    font-size: 1.6rem;
+  }
+
+  .buttons {
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+
+  .ways,
+  .series {
+    padding-block: 8rem;
+  }
+
+  .ways ul {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4.4rem;
+    margin-top: 3.6rem;
+  }
+
+  .photo {
+    aspect-ratio: 5 / 4;
+    border-radius: 1.2rem;
+  }
+
+  .way h3 {
+    margin-block: 2rem 0.8rem;
+  }
+
+  .way p,
+  .way a,
+  .head p {
+    font-size: 1.6rem;
+  }
+
+  .head {
+    display: block;
+  }
+
+  .all {
+    margin-top: 2.8rem;
+    font-size: 1.6rem;
+  }
+
+  .series ul {
+    gap: 1.2rem;
+    margin-top: 3.6rem;
+  }
+
+  .series li a {
+    aspect-ratio: 5 / 6;
+    padding: 1.8rem;
+    border-radius: 1.2rem;
+  }
+
+  .series h3 {
+    font-size: 2.4rem;
+  }
+
+  .series li span {
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img,
+  .series img {
+    transition: none;
+  }
+}

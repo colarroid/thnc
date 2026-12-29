@@ -7,7 +7,8 @@ import { cacheLife } from "next/cache";
 // videos only, without Shorts or the raw Sunday live streams.
 const FEED =
   "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF9Wwn9jdsgQFBBvpjkA7aAA";
-const MOST = 5;
+// The newest by itself on the Watch page, and five more.
+const MOST = 6;
 
 export type Sermon = {
   id: string;
