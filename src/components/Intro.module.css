@@ -1,7 +1,6 @@
 /* ============================== INTRODUCTION ============================== */
 
-/* Comes up over the last screen of the hero (see Hero.module.css). Sizes and
-   spacing are the reference site's. Set from Intro.tsx:
+/* Sizes and spacing are the reference site's. Set from Intro.tsx:
    --lit    how many letters of the title are lit
    --drift  how far the title has moved down its block, in px
    --open   0 to 1, the picture opening up
@@ -13,8 +12,6 @@
   --film: 0;
   position: relative;
   z-index: 3;
-  margin-top: -100vh;
-  margin-top: -100svh;
 }
 
 /* Twelve columns; the text and the film take the middle ten. */
@@ -38,8 +35,9 @@
 
 /* ---------- title ---------- */
 .hold {
-  max-width: 75.6rem;
-  height: 100vh;
+  /* The statement runs across 80% of the screen. */
+  width: min(80vw, 160rem);
+  height: 60vh;
 }
 
 .head {
@@ -59,12 +57,17 @@
   margin: 0;
   font-family: var(--f-serif);
   font-weight: 400;
-  font-size: 7.2rem;
-  line-height: 1.05;
+  font-size: 5.6rem;
+  line-height: 1.16;
 }
 
 .word {
   white-space: nowrap;
+}
+
+/* Drawn by the browser: the typeface comes in one weight only. */
+.word > .bold {
+  font-weight: 700;
 }
 
 /* Each letter lights up over five letters' scrolling,
@@ -319,11 +322,11 @@
   }
 
   .main {
-    padding: 0;
+    padding: 12rem 0 0;
   }
 
   .hold {
-    max-width: none;
+    width: auto;
     height: auto;
   }
 
@@ -336,7 +339,7 @@
   }
 
   .title {
-    font-size: 4.8rem;
+    font-size: 4rem;
   }
 
   .line {
@@ -391,6 +394,10 @@
     padding: 0 2rem;
   }
 
+  .main {
+    padding-top: 10rem;
+  }
+
   .label {
     margin-bottom: 1.2rem;
     font-size: 2rem;
@@ -398,8 +405,8 @@
   }
 
   .title {
-    font-size: 3.2rem;
-    line-height: 1.25;
+    font-size: 2.7rem;
+    line-height: 1.3;
   }
 
   .line {

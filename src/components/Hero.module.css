@@ -1,7 +1,7 @@
 /* ============================== HERO ============================== */
 
 /* As on the reference site: the section is two and a half screens tall, its
-   opening pinned, and the introduction overlaps the last screen of it.
+   opening pinned, and the next section overlaps the last screen of it.
    The title lifts and fades as --h runs 0 to 1 (set from Hero.tsx). */
 .hero {
   --h: 0;
@@ -98,6 +98,11 @@
   color: var(--fg);
 }
 
+/* The home page's few words, larger still. */
+.headline .titleLine {
+  font-size: 1.36em;
+}
+
 .titleLine {
   display: block;
   overflow: hidden;
@@ -127,10 +132,6 @@
 
 .titleBlock.in .tagline .titleLine > span {
   transition-delay: 0.3s;
-}
-
-.titleBlock.in .tagline .titleLine + .titleLine > span {
-  transition-delay: 0.4s;
 }
 
 /* The line above the title, in plain text. */
@@ -733,6 +734,11 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
 
   .title {
     font-size: 4rem;
+  }
+
+  /* Two lines, down to the narrowest phones. */
+  .headline .titleLine {
+    font-size: min(1.28em, 13vw);
   }
 }
 

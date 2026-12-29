@@ -43,7 +43,7 @@
   margin: 2.4rem 0 0;
   font-size: 2.2rem;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.72);
+  color: color-mix(in srgb, var(--fg) 72%, transparent);
   animation: fadeUp 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards;
 }
 

@@ -185,21 +185,6 @@
   display: none;
 }
 
-/* "Apply" / "Watch": sits beside the link, centred on its height. */
-.tag {
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  transform: translateY(-50%);
-  margin-left: 1.2rem;
-  white-space: nowrap;
-  font-family: var(--f-body);
-  font-size: 1.8rem;
-  line-height: 1.6;
-  color: var(--fg);
-  opacity: 0.8;
-}
-
 .contact {
   position: absolute;
   left: 0;
@@ -244,9 +229,6 @@
 }
 
 @media (max-width: 1440px) and (min-width: 991px) {
-  .tag {
-    font-size: 2rem;
-  }
   .contactLabel {
     font-size: 1.6rem;
   }
@@ -332,13 +314,6 @@
 
   .link::after {
     display: none;
-  }
-
-  .tag {
-    position: static;
-    transform: none;
-    margin-left: 0.8rem;
-    font-size: 1.6rem;
   }
 
   .contact {
@@ -437,10 +412,6 @@
 
   .link {
     font-size: 2rem;
-  }
-
-  .tag {
-    font-size: 1.2rem;
   }
 
   .contact {

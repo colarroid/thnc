@@ -144,11 +144,11 @@ export default function Hero() {
     };
   }, [playing]);
 
-  // ---------- bottom centre: scroll on, to the introduction ----------
+  // ---------- bottom centre: scroll on, to the next section ----------
   const scrollOn = () => {
-    const intro = document.getElementById("discover");
-    if (!intro) return;
-    glideRef.current?.to(intro.getBoundingClientRect().top + window.scrollY);
+    const next = document.getElementById("discover");
+    if (!next) return;
+    glideRef.current?.to(next.getBoundingClientRect().top + window.scrollY);
   };
 
   return (
@@ -256,7 +256,7 @@ export default function Hero() {
 
       {/* ---------------- hero ---------------- */}
       {/* The opening holds still and fades as the visitor scrolls, while the
-          introduction (Intro.tsx) comes up over it. */}
+          next section (Gather.tsx) comes up over it. */}
       <section ref={sectionRef} className={s.hero} aria-labelledby="hero-title">
         <div className={s.stage} inert={heroGone}>
           <div className={s.backdrop} aria-hidden="true">
@@ -280,18 +280,15 @@ export default function Hero() {
           <div className={`${s.titleBlock} ${loaded ? s.in : ""}`}>
             <p className={s.tagline}>
               <span className={s.titleLine}>
-                <span>A church for all,</span>
-              </span>
-              <span className={s.titleLine}>
-                <span>where no one is left behind.</span>
+                <span>Redefining the Worship Experience</span>
               </span>
             </p>
-            <p className={`${s.title} ${playfair.className}`}>
+            <p className={`${s.title} ${s.headline} ${playfair.className}`}>
               <span className={s.titleLine}>
-                <span>Redefining the</span>
+                <span>No one is </span>
               </span>
               <span className={s.titleLine}>
-                <span>Worship Experience.</span>
+                <span>left behind.</span>
               </span>
             </p>
             <div className={s.buttons}>
@@ -303,14 +300,9 @@ export default function Hero() {
               >
                 Join in Person <Chevron />
               </a>
-              <a
-                className={`ink ${s.button}`}
-                href={site.joinOnline}
-                target="_blank"
-                rel="noopener"
-              >
+              <Link className={`ink ${s.button}`} href={site.joinOnline}>
                 Watch Now <Chevron />
-              </a>
+              </Link>
             </div>
           </div>
 

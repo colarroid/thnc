@@ -2,6 +2,9 @@
 .gather {
   position: relative;
   z-index: 3;
+  /* Comes up over the last screen of the hero (see Hero.module.css). */
+  margin-top: -100vh;
+  margin-top: -100svh;
   padding: 20rem var(--edge);
   /* Ruled off from its neighbours, right across the screen. */
   border-block: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
@@ -188,6 +191,15 @@
   .button {
     padding: 1.6rem 1.4rem;
     font-size: 1.6rem;
+  }
+}
+
+/* Tablets: the longest countdown still fits its narrow column. */
+@media (max-width: 991px) and (min-width: 768px) {
+  .button.timer {
+    padding-inline: 0.8rem;
+    font-size: 1.4rem;
+    line-height: 1.37; /* as tall as its neighbours */
   }
 }
 

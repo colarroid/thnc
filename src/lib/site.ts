@@ -15,7 +15,9 @@ export function currentFor(href: string, pathname: string) {
 
 export const site = {
   name: "The Hope Nation Church",
-  joinOnline: `${CHURCH}/stream`,
+  joinOnline: "/watch",
+  /** YouTube opens the service here while one is on; otherwise, the channel. */
+  live: "https://www.youtube.com/@thehopenationchurch/live",
   socials: [
     { label: "YouTube", href: "https://www.youtube.com/@thehopenationchurch" },
     { label: "Instagram", href: "https://www.instagram.com/thehopenationchurch" },
@@ -32,9 +34,10 @@ export const site = {
     { label: "Home", href: "/" },
     { label: "About Hope Nation", href: `${CHURCH}/about-us` },
     { label: "Leadership", href: "/leadership" },
+    { label: "Plan Your Visit", href: "/plan-your-visit" },
     { label: "Events", href: `${CHURCH}/events/` },
     { label: "Get Involved", href: `${CHURCH}/get-involved` },
-    { label: "Live Stream", href: `${CHURCH}/stream/`, tag: "Watch" },
+    { label: "Watch", href: "/watch" },
     { label: "Promise of the Year", href: "/promise-of-the-year" },
     { label: "Scholarship", href: "/scholarship" },
     { label: "Give", href: "/give" },

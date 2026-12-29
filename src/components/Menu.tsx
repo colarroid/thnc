@@ -272,7 +272,6 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
                     draggable={false}
                   >
                     {item.label}
-                    {"tag" in item && !off && <span className={s.tag}>{item.tag}</span>}
                   </a>
                 </li>
               );
@@ -283,7 +282,7 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
         <div className={s.contact}>
           <div className={s.contactItem}>
             <span className={s.contactLabel}>Join us online</span>
-            <a href={site.joinOnline} target="_blank" rel="noopener" className={s.contactLink}>
+            <a href={site.live} target="_blank" rel="noopener" className={s.contactLink}>
               Watch the live stream
             </a>
           </div>
@@ -302,7 +301,7 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
         {/* Tablets and phones: the Join Online button (and, on phones,
             the ©) close the menu, as the header has no room for them. */}
         <div className={s.foot}>
-          <JoinOnline className={`ink ${s.footBtn}`} timerClassName={s.footTimer} />
+          <JoinOnline className={`ink ${s.footBtn}`} timerClassName={s.footTimer} onClick={onClose} />
           <p className={s.footCopy}>
             © {year ?? ""} {site.name}.
           </p>

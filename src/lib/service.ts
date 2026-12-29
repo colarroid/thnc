@@ -2,7 +2,7 @@
 // 8AM to 12PM, and the special services listed here.
 const special = [
   {
-    name: "Watch Night",
+    name: "Crossover Service",
     when: "Thursday 31 December at 8PM",
     opens: Date.parse("2026-12-31T20:00:00+01:00"),
     closes: Date.parse("2027-01-01T01:00:00+01:00"),
@@ -44,4 +44,12 @@ export function timeLeft(seconds: number) {
   const days = Math.floor(minutes / 1440);
   if (days) return days === 1 ? "1 day" : `${days} days`;
   return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
+}
+
+/** "2d 9h 05m"; within the last day, without the days. */
+export function fullTimeLeft(seconds: number) {
+  const minutes = Math.ceil(seconds / 60);
+  const days = Math.floor(minutes / 1440);
+  const rest = `${Math.floor(minutes / 60) % 24}h ${String(minutes % 60).padStart(2, "0")}m`;
+  return days ? `${days}d ${rest}` : rest;
 }

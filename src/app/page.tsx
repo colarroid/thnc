@@ -3,7 +3,6 @@ import Footer from "@/components/Footer";
 import Gather from "@/components/Gather";
 import Hero from "@/components/Hero";
 import Intro from "@/components/Intro";
-import Sermons from "@/components/Sermons";
 
 export const viewport: Viewport = { themeColor: "#f6f2ee" };
 
@@ -13,9 +12,8 @@ export default function Home() {
     <>
       <main data-theme="light">
         <Hero />
-        <Intro />
         <Gather />
-        <Sermons />
+        <Intro />
       </main>
       <Footer />
     </>

@@ -8,8 +8,9 @@ import HarvestMark from "./HarvestMark";
 import IntroFilm from "./IntroFilm";
 import s from "./Intro.module.css";
 
-const TITLE =
-  "A people sent to impact lives, transform nations, and redefine what it means to worship.";
+// *Starred* words are set in bold.
+const STATEMENT =
+  "An apostolic church that equips and disciples every believer to be *sent*; with a *call*, a *voice*, and a *gift* into all spheres of influence, building homes and shaping nations so that no one is left behind.";
 
 const BODY = [
   "Our mission is to equip, disciple, and send believers into every sphere of influence, transforming lives and shaping nations with the message of Hope, Love, and Christ.",
@@ -25,9 +26,16 @@ const learnMore =
   site.menu.find((m) => m.label === "About Hope Nation")?.href ?? "/";
 
 // The title, letter by letter (words kept whole so lines never break mid-word).
-const words = TITLE.split(" ");
+const TITLE = STATEMENT.replaceAll("*", "");
 let n = 0;
-const letters = words.map((w) => [...w].map((ch) => ({ ch, i: n++ })));
+let bold = false;
+const letters = STATEMENT.split(" ").map((w) =>
+  [...w].flatMap((ch) => {
+    if (ch !== "*") return { ch, bold, i: n++ };
+    bold = !bold;
+    return [];
+  }),
+);
 const COUNT = n;
 
 // Each letter takes this many letters' worth of scrolling to light up.
@@ -43,7 +51,7 @@ const FILM_HOLD = 0.35;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
- * "/ We are a movement": a large serif statement whose letters light up, one
+ * "/ Who we are": a large serif statement whose letters light up, one
  * after another, as it scrolls through the screen; the church's mission and a
  * link; then the theme of the year, which the film
  * covers as it opens from a small frame to the full width (on small screens
@@ -148,26 +156,22 @@ export default function Intro() {
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      id="discover"
-      className={s.intro}
-      aria-labelledby="intro-title"
-    >
+    <section ref={sectionRef} className={s.intro} aria-labelledby="intro-title">
       <div className={s.grid}>
         <div className={s.main}>
           <div ref={holdRef} className={s.hold}>
             <div ref={headRef} className={s.head}>
               <p className={s.label} data-reveal="fade">
-                / We are a movement
+                / Who we are
               </p>
               <h2 id="intro-title" className={s.title} aria-label={TITLE}>
                 {letters.map((word, w) => (
                   <Fragment key={w}>
                     <span className={s.word} aria-hidden="true">
-                      {word.map(({ ch, i }) => (
+                      {word.map(({ ch, bold, i }) => (
                         <span
                           key={i}
+                          className={bold ? s.bold : undefined}
                           style={{ "--i": i } as React.CSSProperties}
                         >
                           {ch}
