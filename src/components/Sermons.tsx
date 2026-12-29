@@ -53,7 +53,7 @@ const Items = ({ sermons }: { sermons: Sermon[] }) => (
             src={image}
             alt=""
             fill
-            sizes="(max-width: 767px) 85vw, (max-width: 991px) 45vw, 30vw"
+            sizes="(max-width: 767px) 92vw, (max-width: 991px) 45vw, 30vw"
           />
           <span className={s.veil} />
           {/* Three moments from the video, which YouTube picks. The browser

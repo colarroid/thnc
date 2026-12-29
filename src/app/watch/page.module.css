@@ -111,11 +111,10 @@
   list-style: none;
 }
 
-.how {
-  margin: 1.8rem 0 0;
-  font-size: max(2rem, 16px);
-  line-height: 1.5;
-  color: var(--txt-body);
+/* The title is as large as "Join us" on the home page (Gather.module.css). */
+.ways .title {
+  font-size: 7.2rem;
+  letter-spacing: normal;
 }
 
 /* The picture is the whole card, with the words at its foot. */
@@ -299,6 +298,10 @@
     padding-block: 10rem;
   }
 
+  .ways .title {
+    font-size: 4.2rem;
+  }
+
   .ways ul,
   .series ul {
     margin-top: 4.4rem;
@@ -380,6 +383,11 @@
   .ways,
   .series {
     padding-block: 8rem;
+  }
+
+  .ways .title {
+    font-size: 3rem;
+    line-height: 1.15;
   }
 
   .ways ul {

@@ -33,7 +33,7 @@ const thumbnail = (video: string) =>
 const ways = [
   {
     title: "Virtual Church",
-    text: "Worship with us as it happens, from 8:20AM on YouTube.",
+    text: "Worship with us online, from 8:20AM on YouTube.",
     action: "Go to the livestream",
     href: site.live,
     image: "/images/watch/online.jpg",
@@ -151,12 +151,9 @@ export default async function Watch() {
           </section>
 
           <section id="ways" className={s.ways} aria-labelledby="ways-title">
-            <div data-reveal="">
-              <h2 id="ways-title" className={s.title}>
-                Stay connected with us
-              </h2>
-              <p className={s.how}>Here’s how:</p>
-            </div>
+            <h2 id="ways-title" className={s.title} data-reveal="">
+              Stay connected with us
+            </h2>
             <ul data-reveal-each="">
               {ways.map(({ title, text, action, href, image, alt }) => (
                 <li key={title}>
