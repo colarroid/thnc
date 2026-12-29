@@ -15,7 +15,7 @@ export default function Footer() {
     <footer className={s.footer}>
       <div className={s.main}>
         <div className={s.invite} data-reveal-each="">
-          <h2 className={s.title}>There is a place for you here.</h2>
+          <h2 className={s.title}>Sign Up for Our Newsletter</h2>
           <p>
             A church for all, where no one is left behind. Get news, events and
             encouragement from us in your inbox.
