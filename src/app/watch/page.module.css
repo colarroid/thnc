@@ -92,7 +92,6 @@
 /* ---------- three ways to join ---------- */
 .ways {
   padding: 14rem var(--edge) 16rem;
-  border-top: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
 }
 
 .ways ul {
@@ -111,8 +110,7 @@
 }
 
 /* The picture is the whole card, with the words at its foot. */
-.ways li a,
-.series li a {
+.ways li a {
   position: relative;
   isolation: isolate;
   display: flex;
@@ -125,9 +123,12 @@
   color: #fff;
 }
 
+.ways li img {
+  z-index: -2;
+}
+
 .ways li img,
 .series li img {
-  z-index: -2;
   object-fit: cover;
   transition: scale 1.2s cubic-bezier(0.19, 1, 0.22, 1);
 }
@@ -137,8 +138,7 @@
   scale: 1.04;
 }
 
-.ways li a::before,
-.series li a::before {
+.ways li a::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -237,23 +237,23 @@
   list-style: none;
 }
 
+/* The whole thumbnail, its series named underneath. */
 .series li a {
-  aspect-ratio: 1;
-  padding: 3rem;
+  display: block;
 }
 
-.series li a::before {
-  background: linear-gradient(
-    to top,
-    rgba(9, 9, 9, 0.88),
-    rgba(9, 9, 9, 0.12) 85%
-  );
+.series li div {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 1.6rem;
+  overflow: hidden;
+  background: #1a1410;
 }
 
 .series h3 {
-  margin: 0;
+  margin: 2.4rem 0 0;
   font-family: var(--f-serif);
-  font-size: 3.6rem;
+  font-size: 3.2rem;
   font-weight: 400;
   font-variant-numeric: lining-nums;
   line-height: 1.1;
@@ -324,8 +324,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .series li a {
-    aspect-ratio: 4 / 3;
+  .series ul {
+    row-gap: 4.4rem;
   }
 }
 
@@ -406,18 +406,17 @@
   }
 
   .series ul {
-    gap: 1.2rem;
+    gap: 3.2rem 1.4rem;
     margin-top: 3.6rem;
   }
 
-  .series li a {
-    aspect-ratio: 5 / 6;
-    padding: 1.8rem;
-    border-radius: 1.2rem;
+  .series li div {
+    border-radius: 1rem;
   }
 
   .series h3 {
-    font-size: 2.4rem;
+    margin-top: 1.4rem;
+    font-size: 2.1rem;
   }
 
   .series li span {

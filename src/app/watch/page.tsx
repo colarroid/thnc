@@ -23,6 +23,8 @@ const social = (label: string) =>
   site.socials.find((l) => l.label === label)!.href;
 const youtube = social("YouTube");
 const playlist = (id: string) => `https://www.youtube.com/playlist?list=${id}`;
+const thumbnail = (video: string) =>
+  `https://i.ytimg.com/vi/${video}/maxresdefault.jpg`;
 
 // The pictures are moments from the home page's film.
 const ways = [
@@ -52,27 +54,28 @@ const ways = [
   },
 ];
 
-// Playlists on the church's YouTube channel.
+// Playlists on the church's YouTube channel, each with the thumbnail of one of
+// its latest videos.
 const series = [
   {
     title: "FEED",
     href: playlist("PLqmrNcbZJf5YGm-DtuvTws4hMHzCzmV2s"),
-    image: "/images/watch/feed.jpg",
+    image: thumbnail("36ApUFC8oLQ"),
   },
   {
     title: "Relationships",
     href: playlist("PLqmrNcbZJf5Zn54xoi5HUup4VboZ0dKNw"),
-    image: "/images/watch/relationships.jpg",
+    image: thumbnail("ll2C2tZwr3Y"),
   },
   {
     title: "Recalibrate Retreat 2026",
     href: playlist("PLLy4fB1VoM68"),
-    image: "/images/watch/retreat.jpg",
+    image: thumbnail("zcwu1Daf0cI"),
   },
   {
     title: "Foundational Doctrine",
     href: playlist("PLqmrNcbZJf5YElk5Ac0qhcI5dOvzm6OZ1"),
-    image: "/images/watch/doctrine.jpg",
+    image: thumbnail("cS3fXQgd1Mw"),
   },
 ];
 
@@ -83,8 +86,8 @@ export default async function Watch() {
   const parts = [
     ...(latest ? [{ id: "latest", name: "Latest message" }] : []),
     ...(others.length ? [{ id: "sermons", name: "Recent sermons" }] : []),
-    { id: "ways", name: "Ways to join" },
     { id: "series", name: "Series" },
+    { id: "ways", name: "Ways to join" },
   ];
 
   return (
@@ -103,34 +106,6 @@ export default async function Watch() {
           {latest && <Latest sermon={latest} />}
           <NextLive />
           {others.length > 0 && <Sermons sermons={others} />}
-
-          <section id="ways" className={s.ways} aria-labelledby="ways-title">
-            <div data-reveal="">
-              <p className={s.label}>Ways to join us</p>
-              <h2 id="ways-title" className={s.title}>
-                Live. Any time. On the go.
-              </h2>
-            </div>
-            <ul data-reveal-each="">
-              {ways.map(({ title, text, action, href, image, alt }) => (
-                <li key={title}>
-                  <a href={href} {...newTab}>
-                    <Image
-                      src={image}
-                      alt={alt}
-                      fill
-                      sizes="(max-width: 767px) 160vw, 45vw"
-                    />
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                    <span>
-                      {action} <Chevron />
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
 
           <section
             id="series"
@@ -156,15 +131,45 @@ export default async function Watch() {
               {series.map(({ title, href, image }) => (
                 <li key={title}>
                   <a href={href} {...newTab}>
-                    <Image
-                      src={image}
-                      alt=""
-                      fill
-                      sizes="(max-width: 767px) 46vw, (max-width: 991px) 46vw, 23vw"
-                    />
+                    <div>
+                      <Image
+                        src={image}
+                        alt=""
+                        fill
+                        sizes="(max-width: 991px) 46vw, 23vw"
+                      />
+                    </div>
                     <h3>{title}</h3>
                     <span>
                       Watch series <Chevron />
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="ways" className={s.ways} aria-labelledby="ways-title">
+            <div data-reveal="">
+              <p className={s.label}>Ways to join us</p>
+              <h2 id="ways-title" className={s.title}>
+                Live. Any time. On the go.
+              </h2>
+            </div>
+            <ul data-reveal-each="">
+              {ways.map(({ title, text, action, href, image, alt }) => (
+                <li key={title}>
+                  <a href={href} {...newTab}>
+                    <Image
+                      src={image}
+                      alt={alt}
+                      fill
+                      sizes="(max-width: 767px) 160vw, 45vw"
+                    />
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                    <span>
+                      {action} <Chevron />
                     </span>
                   </a>
                 </li>
