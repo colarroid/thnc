@@ -36,11 +36,11 @@ const HANDS = [
 ];
 const ways = [
   {
-    icon: CHURCH,
-    title: "Sunday Service",
-    text: "Experience life-changing teachings, vibrant worship and a community rooted in Christ.\nJoin us this Sunday for Sunday School at 7:30 AM and Church Service at 8:20 AM.",
-    href: map,
-    action: "Get Directions",
+    icon: HANDS,
+    title: "Daily Prayers",
+    text: "Start your day with purpose, join us for Daily prayers every Monday to Friday from 5:30 AM to 6:00 AM.",
+    href: site.zoom,
+    action: "Join on Zoom",
   },
   {
     icon: MARK,
@@ -50,11 +50,11 @@ const ways = [
     action: "Join on Zoom",
   },
   {
-    icon: HANDS,
-    title: "Daily Prayers",
-    text: "Start your day with purpose, join us for Daily prayers every Monday to Friday from 5:30 AM to 6:00 AM.",
-    href: site.zoom,
-    action: "Join on Zoom",
+    icon: CHURCH,
+    title: "Sunday Service",
+    text: "Experience life-changing teachings, vibrant worship and a community rooted in Christ.\nJoin us this Sunday for Sunday School at 7:30 AM and Church Service at 8:20 AM.",
+    href: map,
+    action: "Get Directions",
   },
 ];
 
