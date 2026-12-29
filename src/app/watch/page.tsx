@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import GlowHero from "@/components/GlowHero";
 import h from "@/components/Hero.module.css";
 import { Chevron } from "@/components/heroButton";
+import LiveButton from "@/components/LiveButton";
 import NextLive from "@/components/NextLive";
 import Sermons from "@/components/Sermons";
 import SiteHeader from "@/components/SiteHeader";
@@ -94,16 +95,7 @@ export default async function Watch() {
           status={<Countdown />}
           lines={["Worship with", "us anywhere"]}
         >
-          <a
-            className={`ink ${h.button} ${h.solid}`}
-            href={site.live}
-            {...newTab}
-          >
-            Watch Live <Chevron />
-          </a>
-          <a className={`ink ${h.button}`} href={`#${parts[0].id}`}>
-            {latest ? "Latest Message" : "Ways to Join"} <Chevron />
-          </a>
+          <LiveButton className={`${h.button} ${h.solid}`} />
         </GlowHero>
 
         <div data-theme="light" className={s.page}>

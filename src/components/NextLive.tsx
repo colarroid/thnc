@@ -1,13 +1,9 @@
 "use client";
 
-import { site } from "@/lib/site";
 import { useNextService } from "@/lib/useNextService";
-import { Chevron } from "./heroButton";
 import dot from "./JoinOnline.module.css";
+import LiveButton from "./LiveButton";
 import s from "./NextLive.module.css";
-
-// YouTube asks to subscribe, which is what its reminders hang on.
-const subscribe = `${site.socials.find((l) => l.label === "YouTube")!.href}?sub_confirmation=1`;
 
 /** The service that is on now, or the days, hours and minutes until the next
     one. */
@@ -50,15 +46,7 @@ export default function NextLive() {
           ))}
         </dl>
       )}
-      <a
-        className={`ink ${s.button}`}
-        href={live ? site.live : subscribe}
-        target="_blank"
-        rel="noopener"
-      >
-        {live ? "Watch live on YouTube" : "Notify me"}
-        <Chevron />
-      </a>
+      <LiveButton className={s.button} label="Watch live on YouTube" />
     </section>
   );
 }
