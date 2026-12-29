@@ -52,6 +52,7 @@ const steps = [
   {
     title: "Say you’re coming",
     text: "Fill in the short form below, so we can look out for you.",
+    link: { href: "#coming", label: "Fill in the form" },
   },
   {
     title: "Meet your host",
@@ -93,13 +94,18 @@ export default function PlanYourVisit() {
               Your first Sunday with us
             </h2>
             <ol className={s.steps} data-reveal-each="">
-              {steps.map(({ title, text }, i) => (
+              {steps.map(({ title, text, link }, i) => (
                 <li key={title}>
                   <span className={s.number} aria-hidden="true">
                     {i + 1}
                   </span>
                   <h3>{title}</h3>
                   <p>{text}</p>
+                  {link && (
+                    <a className={`ink ${s.button}`} href={link.href}>
+                      {link.label} <Chevron />
+                    </a>
+                  )}
                 </li>
               ))}
             </ol>
@@ -108,7 +114,7 @@ export default function PlanYourVisit() {
           {/* The Give page's rows: the same width, swinging in as they do there. */}
           <section className={s.times} aria-labelledby="times-title">
             <h2 id="times-title" className={`${s.label} ${rows.accounts}`}>
-              Service times
+              What to expect
             </h2>
             <ul className={rows.accounts}>
               {times.map(({ name, text, day, time, link }) => (
@@ -134,6 +140,24 @@ export default function PlanYourVisit() {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section
+            id="coming"
+            className={s.coming}
+            aria-labelledby="coming-title"
+          >
+            <div>
+              <p className={s.label}>Say you’re coming</p>
+              <h2 id="coming-title" className={s.line}>
+                We’d love to worship with you.
+              </h2>
+              <p className={s.instead}>
+                Can’t make it in person?{" "}
+                <Link href="/watch">Watch online instead</Link>
+              </p>
+            </div>
+            <VisitForm />
           </section>
 
           <section className={s.where} aria-labelledby="where-title">
@@ -168,24 +192,6 @@ export default function PlanYourVisit() {
                 ))}
               </p>
             </div>
-          </section>
-
-          <section
-            id="coming"
-            className={s.coming}
-            aria-labelledby="coming-title"
-          >
-            <div>
-              <p className={s.label}>Say you’re coming</p>
-              <h2 id="coming-title" className={s.line}>
-                We’d love to worship with you.
-              </h2>
-              <p className={s.instead}>
-                Can’t make it in person?{" "}
-                <Link href="/watch">Watch online instead</Link>
-              </p>
-            </div>
-            <VisitForm />
           </section>
         </div>
       </main>

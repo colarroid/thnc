@@ -12,8 +12,8 @@ export default function Home() {
     <>
       <main data-theme="light">
         <Hero />
-        <Gather />
         <Intro />
+        <Gather />
       </main>
       <Footer />
     </>

@@ -122,7 +122,12 @@ export default function Intro() {
   }, []);
 
   return (
-    <section ref={sectionRef} className={s.intro} aria-labelledby="intro-title">
+    <section
+      id="discover"
+      ref={sectionRef}
+      className={s.intro}
+      aria-labelledby="intro-title"
+    >
       <div className={s.grid}>
         <div className={s.main}>
           <div ref={holdRef} className={s.hold}>

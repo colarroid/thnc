@@ -241,11 +241,6 @@ export default function Hero() {
 
           {/* Rises into view as the loader clears. */}
           <div className={`${s.titleBlock} ${loaded ? s.in : ""}`}>
-            <p className={s.tagline}>
-              <span className={s.titleLine}>
-                <span>Redefining the Worship Experience</span>
-              </span>
-            </p>
             <p className={`${s.title} ${s.headline} ${playfair.className}`}>
               <span className={s.titleLine}>
                 <span>No one is </span>
@@ -259,10 +254,10 @@ export default function Hero() {
                 className={`ink ${s.button} ${s.solid}`}
                 href="/plan-your-visit"
               >
-                Join in Person <Chevron />
+                Join in person <Chevron />
               </Link>
               <Link className={`ink ${s.button}`} href={site.joinOnline}>
-                Watch Now <Chevron />
+                Join online <Chevron />
               </Link>
             </div>
           </div>

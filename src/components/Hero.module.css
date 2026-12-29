@@ -109,27 +109,13 @@
   transform: none;
 }
 
-/* Staggered: the tagline, then the title's two lines. */
+/* Staggered: the title's lines, one after the other. */
 .titleBlock.in .title .titleLine:first-child > span {
   transition-delay: 0.5s;
 }
 
 .titleBlock.in .title .titleLine + .titleLine > span {
   transition-delay: 0.65s;
-}
-
-.titleBlock.in .tagline .titleLine > span {
-  transition-delay: 0.3s;
-}
-
-/* The line above the title, in plain text. */
-.tagline {
-  margin: 0 0 2.4rem;
-  font-family: var(--f-body);
-  font-weight: 400;
-  font-size: 3.2rem;
-  line-height: 1.35;
-  color: var(--fg);
 }
 
 /* ---------- buttons: one solid, one outlined ---------- */
@@ -648,11 +634,6 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   .title {
     font-size: 5.4rem;
   }
-
-  .tagline {
-    margin-bottom: 1.6rem;
-    font-size: 2.4rem;
-  }
 }
 
 @media (min-width: 768px) and (max-width: 991px) {
@@ -689,11 +670,6 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
 
   .title {
     font-size: 3.8rem;
-  }
-
-  .tagline {
-    margin-bottom: 1.4rem;
-    font-size: 2rem;
   }
 }
 
@@ -732,11 +708,6 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
 
   .titleBlock {
     bottom: calc(var(--bar) + 6vh);
-  }
-
-  .tagline {
-    margin-bottom: 2vh;
-    font-size: 4.6vh;
   }
 
   .title {

@@ -48,7 +48,7 @@
   font-variant-numeric: lining-nums;
 }
 
-/* Whether applications are open, where the home hero has its tagline. */
+/* A line above the title: the countdown, or whether applications are open. */
 .status {
   display: flex;
   align-items: center;

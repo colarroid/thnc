@@ -64,7 +64,7 @@ const ways = [
     and at both ends. */
 export default function Gather() {
   return (
-    <section id="discover" className={s.gather} aria-labelledby="gather-title">
+    <section className={s.gather} aria-labelledby="gather-title">
       <div className={s.head}>
         <div>
           <p className={s.label}>Join Us</p>

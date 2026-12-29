@@ -123,6 +123,10 @@
   color: var(--txt-body);
 }
 
+.steps .button {
+  margin-top: 3rem;
+}
+
 /* ---------- where ---------- */
 .where {
   display: grid;
@@ -316,6 +320,12 @@
 
   .steps p {
     font-size: 1.5rem;
+  }
+
+  .steps .button {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 2rem;
   }
 
   .name {
