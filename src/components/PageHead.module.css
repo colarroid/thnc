@@ -1,8 +1,4 @@
-/* Above the Leadership page's team bar, whose backing for the header
-   would cover it. */
 .hero {
-  position: relative;
-  z-index: 2;
   padding: 17rem var(--edge) 8rem;
   background: var(--bg);
   color: var(--fg);

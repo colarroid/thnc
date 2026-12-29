@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
-import PageHead from "@/components/PageHead";
+import GlowHero from "@/components/GlowHero";
+import h from "@/components/Hero.module.css";
+import { Chevron } from "@/components/heroButton";
 import SiteHeader from "@/components/SiteHeader";
 import TeamNav from "@/components/TeamNav";
 import TeamRow from "@/components/TeamRow";
@@ -18,10 +20,20 @@ export default function Leadership() {
     <>
       <SiteHeader />
       <main className={s.page}>
-        <PageHead
-          title="Leadership"
-          intro={`Meet the pastors who lead and serve ${site.name}.`}
-        />
+        <GlowHero
+          status="Meet the pastors who lead and serve"
+          lines={["Leadership"]}
+        >
+          {teams.map(({ id, name }, i) => (
+            <a
+              key={id}
+              className={`ink ${h.button} ${i === 0 ? h.solid : ""}`}
+              href={`#${id}`}
+            >
+              {name} <Chevron />
+            </a>
+          ))}
+        </GlowHero>
         <TeamNav teams={teams.map(({ id, name }) => ({ id, name }))} />
         {teams.map((team) => (
           <TeamRow key={team.id} team={team} />
