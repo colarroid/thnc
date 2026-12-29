@@ -1,0 +1,29 @@
+/* Figures of one width, so the text stays still as it counts. */
+.timer {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.timer[data-waiting] {
+  visibility: hidden;
+}
+
+/* The service is on. (--dot: for a button that is itself red.) */
+.dot {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: 0.55em;
+  border-radius: 50%;
+  vertical-align: 0.08em;
+  background: var(--dot, #ff1f3d);
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.15;
+  }
+}

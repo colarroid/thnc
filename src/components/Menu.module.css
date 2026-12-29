@@ -368,7 +368,17 @@
     padding-bottom: 13rem;
   }
 
+  .footTimer {
+    padding: 1.6rem 3rem;
+    border: 1px solid var(--line);
+    border-radius: 9rem;
+    font-family: var(--f-serif);
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+
   .footBtn {
+    --dot: #fff;
     display: inline-flex;
     align-items: center;
     justify-content: center;

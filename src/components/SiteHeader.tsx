@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { useNavBar } from "@/lib/useNavBar";
+import JoinOnline from "./JoinOnline";
 import Menu from "./Menu";
 import s from "./Hero.module.css";
 
@@ -63,14 +64,10 @@ export default function SiteHeader({
           <div className={s.actions}>
             <div className={s.join}>
               {action ?? (
-                <a
+                <JoinOnline
                   className={s.edgeLink}
-                  href={site.joinOnline}
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Join Online
-                </a>
+                  timerClassName={s.edgeText}
+                />
               )}
             </div>
             <button

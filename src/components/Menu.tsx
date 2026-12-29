@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { currentFor, isOff, site } from "@/lib/site";
+import JoinOnline from "./JoinOnline";
 import s from "./Menu.module.css";
 
 const BibleScene = dynamic(() => import("./BibleScene"), { ssr: false });
@@ -301,9 +302,7 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
         {/* Tablets and phones: the Join Online button (and, on phones,
             the ©) close the menu, as the header has no room for them. */}
         <div className={s.foot}>
-          <a href={site.joinOnline} target="_blank" rel="noopener" className={`ink ${s.footBtn}`}>
-            Join Online
-          </a>
+          <JoinOnline className={`ink ${s.footBtn}`} timerClassName={s.footTimer} />
           <p className={s.footCopy}>
             © {year ?? ""} {site.name}.
           </p>

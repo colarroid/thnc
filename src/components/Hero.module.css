@@ -205,7 +205,8 @@
 /* ============================== EDGES ============================== */
 
 /* Plain Inter text, underlined from the left on hover. */
-.edgeLink {
+.edgeLink,
+.edgeText {
   font-family: var(--f-body);
   font-size: var(--txt-edge);
   line-height: 1.2;

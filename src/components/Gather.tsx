@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import JoinOnline from "./JoinOnline";
 import LitTitle from "./LitTitle";
 import s from "./Gather.module.css";
 
@@ -49,8 +50,7 @@ const ways = [
     icon: PLAYER,
     title: "Join Online",
     text: "Can’t make it in person? No worries! Join us online and experience the presence of God.",
-    href: site.joinOnline,
-    action: "Watch",
+    live: true,
   },
   {
     icon: HANDS,
@@ -70,7 +70,7 @@ export default function Gather() {
         text="Sundays, Online and Daily Prayers are three ways to join Hope Nation"
       />
       <div className={s.ways} data-reveal-each="">
-        {ways.map(({ icon, title, text, href, action }) => (
+        {ways.map(({ icon, title, text, live, href, action }) => (
           <article key={title} className={s.way}>
             <svg className={s.icon} viewBox="0 0 64 64" aria-hidden="true">
               {icon.map((d) => (
@@ -79,14 +79,21 @@ export default function Gather() {
             </svg>
             <h3>{title}</h3>
             <p>{text}</p>
-            <a
-              className={`ink ${s.button}`}
-              href={href}
-              target="_blank"
-              rel="noopener"
-            >
-              {action}
-            </a>
+            {live ? (
+              <JoinOnline
+                className={`ink ${s.button}`}
+                timerClassName={`${s.button} ${s.timer}`}
+              />
+            ) : (
+              <a
+                className={`ink ${s.button}`}
+                href={href}
+                target="_blank"
+                rel="noopener"
+              >
+                {action}
+              </a>
+            )}
           </article>
         ))}
       </div>

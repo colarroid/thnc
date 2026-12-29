@@ -117,6 +117,15 @@
   white-space: nowrap;
 }
 
+/* Until the service, a countdown in the button's place. */
+.button.timer {
+  border-color: color-mix(in srgb, var(--fg) 25%, transparent);
+}
+
+.button:hover {
+  --dot: #fff;
+}
+
 /* Small laptops, where the scale stops shrinking. */
 @media (max-width: 1200px) and (min-width: 992px) {
   .way p {

@@ -9,6 +9,7 @@ import { startGlide, type Glide } from "@/lib/glide";
 import { trackLoading } from "@/lib/siteProgress";
 import { useNavBar } from "@/lib/useNavBar";
 import { Chevron } from "./heroButton";
+import JoinOnline from "./JoinOnline";
 import Menu from "./Menu";
 import s from "./Hero.module.css";
 
@@ -215,16 +216,11 @@ export default function Hero() {
             />
           </Link>
 
-          {/* Right: Join Online (not on phones), then Menu. */}
+          {/* Right: Join Online or its countdown (not on phones), then Menu. */}
           <div className={s.actions}>
-            <a
-              className={`${s.edgeLink} ${s.join}`}
-              href={site.joinOnline}
-              target="_blank"
-              rel="noopener"
-            >
-              Join Online
-            </a>
+            <div className={s.join}>
+              <JoinOnline className={s.edgeLink} timerClassName={s.edgeText} />
+            </div>
 
             <button
               ref={menuButtonRef}
