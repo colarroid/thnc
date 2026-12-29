@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { site } from "@/lib/site";
+import { Chevron } from "./heroButton";
 import JoinOnline from "./JoinOnline";
 import LitTitle from "./LitTitle";
 import s from "./Gather.module.css";
@@ -61,14 +63,23 @@ const ways = [
   },
 ];
 
-/** The three ways to join the church, side by side with a line between. */
+/** The three ways to join the church, side by side with a line between them
+    and at both ends. */
 export default function Gather() {
   return (
     <section className={s.gather} aria-labelledby="gather-title">
-      <LitTitle
-        id="gather-title"
-        text="Sundays, Online and Daily Prayers are three ways to join Hope Nation"
-      />
+      <div className={s.head}>
+        <div>
+          <p className={s.label}>Join Us</p>
+          <LitTitle
+            id="gather-title"
+            text="Sunday services and online wherever you are."
+          />
+        </div>
+        <Link href="/contact-us" className={`ink ${s.visit}`}>
+          Plan your visit <Chevron />
+        </Link>
+      </div>
       <div className={s.ways} data-reveal-each="">
         {ways.map(({ icon, title, text, live, href, action }) => (
           <article key={title} className={s.way}>
@@ -82,7 +93,7 @@ export default function Gather() {
             {live ? (
               <JoinOnline
                 className={`ink ${s.button}`}
-                timerClassName={`${s.button} ${s.timer}`}
+                timerClassName={s.timer}
               />
             ) : (
               <a

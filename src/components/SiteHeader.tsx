@@ -63,12 +63,7 @@ export default function SiteHeader({
           </Link>
           <div className={s.actions}>
             <div className={s.join}>
-              {action ?? (
-                <JoinOnline
-                  className={s.edgeLink}
-                  timerClassName={s.edgeText}
-                />
-              )}
+              {action ?? <JoinOnline className={s.edgeLink} />}
             </div>
             <button
               ref={buttonRef}

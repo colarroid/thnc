@@ -368,15 +368,6 @@
     padding-bottom: 13rem;
   }
 
-  .footTimer {
-    padding: 1.6rem 3rem;
-    border: 1px solid var(--line);
-    border-radius: 9rem;
-    font-family: var(--f-serif);
-    font-size: 1.6rem;
-    line-height: 1.2;
-  }
-
   .footBtn {
     --dot: #fff;
     display: inline-flex;
@@ -390,6 +381,16 @@
     font-size: 1.6rem;
     line-height: 1.2;
     color: #fff;
+  }
+
+  /* Until the service, a quieter button that counts down. */
+  .footBtn.footTimer {
+    --fill: var(--red);
+    --on-fill: #fff;
+    padding-inline: 3rem;
+    border-color: var(--line);
+    background: none;
+    color: var(--fg);
   }
 
   .footCopy {

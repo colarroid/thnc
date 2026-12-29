@@ -2,21 +2,59 @@
 .gather {
   position: relative;
   z-index: 3;
-  padding: 20rem var(--edge) 9rem; /* the columns add 11rem below */
+  padding: 20rem var(--edge);
   /* Ruled off from its neighbours, right across the screen. */
   border-block: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
 }
 
-/* ---------- heading: each letter lights up ---------- */
+/* ---------- heading, with the button across from it ---------- */
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4rem;
+  margin-bottom: 9rem;
+}
+
+.label {
+  margin: 0 0 2.8rem;
+  font-size: max(1.5rem, 12px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a5a22;
+}
+
+.visit {
+  --fill: #d40027;
+  --on-fill: #fff;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.8em;
+  padding: 1.05em 1.7em;
+  background: #1a1410;
+  color: #fff;
+  font-size: max(1.8rem, 13px);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.visit svg {
+  height: 0.72em;
+}
+
+/* Each letter lights up. */
 .title {
   --lit: 1;
-  max-width: 85.6rem;
-  margin: 0 auto 3.2rem;
+  max-width: 96rem; /* two lines */
+  margin: 0;
   font-family: var(--f-serif);
   font-size: 7.2rem;
   font-weight: 400;
   line-height: 1.05;
-  text-align: center;
   text-wrap: balance;
 }
 
@@ -31,40 +69,32 @@
 
 /* ---------- the three ways ---------- */
 .ways {
-  --col: 44.9rem;
-  /* The reference's gap, or what three columns leave of the screen. */
-  --gap: clamp(
-    8rem,
-    (100vw - var(--edge) * 2 - 1.6rem - var(--col) * 3) / 2,
-    16.8rem
-  );
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, var(--col)));
-  justify-content: center;
-  column-gap: var(--gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .way {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding: 11rem 0;
-  text-align: center;
+  align-items: flex-start;
+  padding: 6rem 5rem;
 }
 
-.way + .way::before {
+.way::before,
+.way:last-child::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(var(--gap) / -2);
+  left: 0;
   width: 1px;
-  background: linear-gradient(
-    transparent,
-    color-mix(in srgb, var(--fg) 25%, transparent),
-    transparent
-  );
+  background: color-mix(in srgb, var(--fg) 20%, transparent);
+}
+
+.way:last-child::after {
+  left: auto;
+  right: 0;
 }
 
 .icon {
@@ -135,12 +165,16 @@
 
 @media (max-width: 991px) {
   .title {
-    max-width: 57rem;
-    font-size: 4.8rem;
+    max-width: 58rem;
+    font-size: 4.2rem;
   }
 
-  .ways {
-    --gap: 4.8rem;
+  .head {
+    margin-bottom: 6rem;
+  }
+
+  .way {
+    padding: 4rem 2rem;
   }
 
   .way h3 {
@@ -152,42 +186,55 @@
   }
 
   .button {
-    padding-inline: 3rem;
+    padding: 1.6rem 1.4rem;
+    font-size: 1.6rem;
   }
 }
 
-/* Phones: one after another, the lines lying between them. */
+/* Phones: one after another, the lines lying between them and at both ends. */
 @media (max-width: 767px) {
   .gather {
     padding: 14rem 2rem;
   }
 
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.8rem;
+    margin-bottom: 6rem;
+  }
+
+  .label {
+    margin-bottom: 2rem;
+  }
+
   .title {
     max-width: none;
-    margin-bottom: 8rem;
-    font-size: 3.2rem;
-    line-height: 1.25;
+    font-size: 3rem;
+    line-height: 1.15;
+  }
+
+  .visit {
+    font-size: 1.7rem;
   }
 
   .ways {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 8rem;
   }
 
   .way {
-    padding: 0;
+    padding: 4rem 0;
   }
 
-  .way + .way::before {
-    inset: -4rem 0 auto;
+  .way::before,
+  .way:last-child::after {
+    inset: 0 0 auto;
     width: auto;
     height: 1px;
-    background: linear-gradient(
-      to right,
-      transparent,
-      color-mix(in srgb, var(--fg) 25%, transparent),
-      transparent
-    );
+  }
+
+  .way:last-child::after {
+    inset: auto 0 0;
   }
 
   .icon {

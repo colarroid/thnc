@@ -219,7 +219,7 @@ export default function Hero() {
           {/* Right: Join Online or its countdown (not on phones), then Menu. */}
           <div className={s.actions}>
             <div className={s.join}>
-              <JoinOnline className={s.edgeLink} timerClassName={s.edgeText} />
+              <JoinOnline className={s.edgeLink} />
             </div>
 
             <button
