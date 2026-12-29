@@ -39,6 +39,13 @@ const times = [
     time: "5:30AM",
     link: { href: "/contact-us", label: "Ask how to join" },
   },
+  {
+    name: "FEED",
+    text: "Our Friday evening teaching, online on Zoom.",
+    day: "Fridays",
+    time: "7PM",
+    link: { href: "/contact-us", label: "Ask how to join" },
+  },
 ];
 
 const steps = [
