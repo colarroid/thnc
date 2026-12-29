@@ -42,21 +42,22 @@ const ways = [
   {
     icon: CHURCH,
     title: "Sunday Service",
-    text: "Powerful teachings and vibrant worship at 8:00AM. Sunday School starts at 7:30AM.",
+    text: "Experience life-changing teachings, vibrant worship and a community rooted in Christ.\nJoin us this Sunday for Sunday School at 7:30 AM and Church Service at 8:20 AM.",
     href: map,
     action: "Get Directions",
   },
   {
     icon: PLAYER,
     title: "Join Online",
-    text: "Can’t make it in person? No worries! Join us online and experience the presence of God.",
+    text: "Can’t make it in person? No worries!\nJoin us online and experience the presence of God.",
     live: true,
   },
   {
     icon: HANDS,
     title: "Daily Prayers",
-    text: "Start your day with purpose, join us for Daily Prayers every Monday to Friday from 5:30 AM to 6:00 AM.",
-    action: "Ask How to Join",
+    text: "Start your day with purpose, join us for Daily prayers every Monday to Friday from 5:30 AM to 6:00 AM.",
+    href: site.zoom,
+    action: "Join on Zoom",
   },
 ];
 
@@ -69,7 +70,7 @@ export default function Gather() {
         <div>
           <p className={s.label}>Join Us</p>
           <h2 id="gather-title" className={s.title}>
-            Sunday services and online wherever you are.
+            There’s a place for you at Hope&nbsp;Nation, in person or online.
           </h2>
         </div>
         <Link href="/plan-your-visit" className={`ink ${s.visit}`}>
@@ -92,11 +93,8 @@ export default function Gather() {
             <h3>{title}</h3>
             <p>{text}</p>
             {live ? (
-              <JoinOnline
-                className={`ink ${s.button}`}
-                timerClassName={s.timer}
-              />
-            ) : href ? (
+              <JoinOnline className={`ink ${s.button}`} />
+            ) : (
               <a
                 className={`ink ${s.button}`}
                 href={href}
@@ -105,10 +103,6 @@ export default function Gather() {
               >
                 {action}
               </a>
-            ) : (
-              <Link className={`ink ${s.button}`} href="/contact-us">
-                {action}
-              </Link>
             )}
           </article>
         ))}

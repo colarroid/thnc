@@ -110,6 +110,12 @@
   line-height: 1.2;
 }
 
+/* Browsers paint their own ground behind filled-in details: held back. */
+.input:-webkit-autofill {
+  -webkit-text-fill-color: #1a1410;
+  transition: background-color 99999s;
+}
+
 .input[aria-invalid="true"] {
   border-color: var(--red);
 }

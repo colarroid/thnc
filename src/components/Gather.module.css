@@ -47,7 +47,7 @@
 }
 
 .title {
-  max-width: 96rem; /* two lines */
+  max-width: 120rem; /* two lines */
   margin: 0;
   font-family: var(--f-serif);
   font-size: 7.2rem;
@@ -120,6 +120,7 @@
   font-size: 1.8rem;
   line-height: 1.625;
   text-wrap: pretty;
+  white-space: pre-line; /* keeps a text's own line breaks */
   color: var(--txt-body);
 }
 
@@ -136,11 +137,6 @@
   white-space: nowrap;
 }
 
-/* Until the service, a countdown in the button's place. */
-.button.timer {
-  border-color: color-mix(in srgb, var(--fg) 25%, transparent);
-}
-
 .button:hover {
   --dot: #fff;
 }
@@ -154,7 +150,7 @@
 
 @media (max-width: 991px) {
   .title {
-    max-width: 58rem;
+    max-width: 70rem;
     font-size: 4.2rem;
   }
 
@@ -180,12 +176,11 @@
   }
 }
 
-/* Tablets: the longest countdown still fits its narrow column. */
+/* Tablets: small enough for the longest countdown to fit its narrow column. */
 @media (max-width: 991px) and (min-width: 768px) {
-  .button.timer {
+  .button {
     padding-inline: 0.8rem;
     font-size: 1.4rem;
-    line-height: 1.37; /* as tall as its neighbours */
   }
 }
 

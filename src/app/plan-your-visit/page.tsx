@@ -37,14 +37,14 @@ const times = [
     text: "Online, until 6AM.",
     day: "Monday to Friday",
     time: "5:30AM",
-    link: { href: "/contact-us", label: "Ask how to join" },
+    link: { href: site.zoom, label: "Join on Zoom" },
   },
   {
     name: "FEED",
-    text: "Our Friday evening teaching, online on Zoom.",
+    text: "Our Friday evening teaching, online.",
     day: "Fridays",
     time: "7:00PM",
-    link: { href: "/contact-us", label: "Ask how to join" },
+    link: { href: site.zoom, label: "Join on Zoom" },
   },
 ];
 
@@ -127,7 +127,9 @@ export default function PlanYourVisit() {
                         {link && (
                           <>
                             {" "}
-                            <Link href={link.href}>{link.label}</Link>
+                            <a href={link.href} target="_blank" rel="noopener">
+                              {link.label}
+                            </a>
                           </>
                         )}
                       </p>

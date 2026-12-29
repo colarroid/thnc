@@ -32,7 +32,7 @@ const thumbnail = (video: string) =>
 // The pictures are moments from the home page's film.
 const ways = [
   {
-    title: "Online on Sunday",
+    title: "Virtual Church",
     text: "Worship with us as it happens, from 8AM on YouTube.",
     action: "Go to the livestream",
     href: site.live,
@@ -40,20 +40,20 @@ const ways = [
     alt: "A camera operator filming a service",
   },
   {
-    title: "Join in person",
-    text: "Worship with us in Yaba, Lagos, every Sunday at 8AM.",
-    action: "Plan your visit",
-    href: "/plan-your-visit",
-    image: "/images/watch/in-person.jpg",
-    alt: "The church gathered in front of the stage",
-  },
-  {
-    title: "On the go",
+    title: "Listen on the go",
     text: "Take us with you, and listen wherever you are.",
     action: "Listen on Spotify",
     href: social("Spotify"),
     image: "/images/watch/listen.jpg",
     alt: "A saxophonist playing during worship",
+  },
+  {
+    title: "Join us in person",
+    text: "We meet in Yaba, Lagos, every Sunday at 8AM.",
+    action: "Plan your visit",
+    href: "/plan-your-visit",
+    image: "/images/watch/in-person.jpg",
+    alt: "The church gathered in front of the stage",
   },
 ];
 
@@ -91,7 +91,7 @@ export default async function Watch() {
     ...(latest ? [{ id: "latest", name: "Latest message" }] : []),
     ...(others.length ? [{ id: "sermons", name: "Recent sermons" }] : []),
     { id: "series", name: "Series" },
-    { id: "ways", name: "Ways to join" },
+    { id: "ways", name: "Stay connected" },
   ];
 
   return (
@@ -152,10 +152,10 @@ export default async function Watch() {
 
           <section id="ways" className={s.ways} aria-labelledby="ways-title">
             <div data-reveal="">
-              <p className={s.label}>Ways to join us</p>
               <h2 id="ways-title" className={s.title}>
-                Online. In person. On the go.
+                Stay connected with us
               </h2>
+              <p className={s.how}>Here’s how:</p>
             </div>
             <ul data-reveal-each="">
               {ways.map(({ title, text, action, href, image, alt }) => (

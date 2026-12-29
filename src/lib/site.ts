@@ -18,6 +18,8 @@ export const site = {
   joinOnline: "/watch",
   /** YouTube opens the service here while one is on; otherwise, the channel. */
   live: "https://www.youtube.com/@thehopenationchurch/live",
+  /** The Zoom meeting for Daily Prayers and FEED. */
+  zoom: "https://us05web.zoom.us/j/83856100047?pwd=AqkaLrmcjDAfOue4kIBN21bT5zDVwE.1",
   socials: [
     { label: "YouTube", href: "https://www.youtube.com/@thehopenationchurch" },
     { label: "Instagram", href: "https://www.instagram.com/thehopenationchurch" },

@@ -18,6 +18,14 @@
   letter-spacing: -0.02em;
 }
 
+/* As large and as wide as the title beside the recent sermons (.line in
+   Sermons.module.css). */
+.series .title {
+  max-width: 13em;
+  font-size: 4.6rem;
+  line-height: 1.1;
+}
+
 /* ---------- the newest sermon ---------- */
 .latest {
   --bg: #090909;
@@ -103,10 +111,11 @@
   list-style: none;
 }
 
-/* Gold, dark enough to read on paper. */
-.ways .label {
-  margin-bottom: 1.8rem;
-  color: #8a5a1c;
+.how {
+  margin: 1.8rem 0 0;
+  font-size: max(2rem, 16px);
+  line-height: 1.5;
+  color: var(--txt-body);
 }
 
 /* The picture is the whole card, with the words at its foot. */
@@ -268,6 +277,10 @@
     font-size: 5.2rem;
   }
 
+  .series .title {
+    font-size: 3.4rem;
+  }
+
   .latest {
     min-height: 60rem;
     padding-block: 8rem;
@@ -325,6 +338,10 @@
 @media (max-width: 767px) {
   .title {
     font-size: 4.2rem;
+  }
+
+  .series .title {
+    font-size: 3.6rem;
   }
 
   /* The words go under the preacher. */
