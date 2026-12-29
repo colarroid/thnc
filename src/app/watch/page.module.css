@@ -206,13 +206,6 @@
   column-gap: 4rem;
 }
 
-.head p {
-  margin: 1.8rem 0 0;
-  font-size: max(2rem, 14px);
-  line-height: 1.5;
-  color: var(--txt-body);
-}
-
 .all {
   --fill: #d40027;
   --on-fill: #fff;
@@ -392,10 +385,6 @@
   }
 
   .ways li p,
-  .head p {
-    font-size: 1.6rem;
-  }
-
   .head {
     display: block;
   }

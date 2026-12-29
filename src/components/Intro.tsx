@@ -5,7 +5,7 @@ import { Montserrat } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import HarvestMark, { regrow } from "./HarvestMark";
+import HarvestMark, { REGROW_MS, regrow } from "./HarvestMark";
 import { Chevron } from "./heroButton";
 import IntroFilm from "./IntroFilm";
 import h from "./Hero.module.css";
@@ -48,9 +48,6 @@ const FILM_HOLD = 0.35;
 // Hidden until this section has its own film: the year's theme then stands
 // alone. Set to true to bring the film, and its opening on scroll, back.
 const SHOW_FILM: boolean = false;
-
-// While it is on the screen, the theme's lettering grows again this often.
-const REGROW_MS = 5000;
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 

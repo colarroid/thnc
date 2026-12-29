@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Countdown from "@/components/Countdown";
 import Footer from "@/components/Footer";
 import GlowHero from "@/components/GlowHero";
@@ -23,26 +24,28 @@ const social = (label: string) =>
   site.socials.find((l) => l.label === label)!.href;
 const youtube = social("YouTube");
 const playlist = (id: string) => `https://www.youtube.com/playlist?list=${id}`;
+const search = (words: string) =>
+  `${youtube}/search?query=${encodeURIComponent(words)}`;
 const thumbnail = (video: string) =>
   `https://i.ytimg.com/vi/${video}/maxresdefault.jpg`;
 
 // The pictures are moments from the home page's film.
 const ways = [
   {
-    title: "Live on Sunday",
+    title: "Online on Sunday",
     text: "Worship with us as it happens, from 8AM on YouTube.",
     action: "Go to the livestream",
     href: site.live,
-    image: "/images/watch/live.jpg",
-    alt: "The church gathered in front of the stage",
+    image: "/images/watch/online.jpg",
+    alt: "A camera operator filming a service",
   },
   {
-    title: "Any time",
-    text: "Missed a Sunday? Watch past services in full.",
-    action: "Browse past services",
-    href: `${youtube}/streams`,
-    image: "/images/watch/anytime.jpg",
-    alt: "A camera operator filming a service",
+    title: "Join in person",
+    text: "Worship with us in Yaba, Lagos, every Sunday at 8AM.",
+    action: "Plan your visit",
+    href: "/plan-your-visit",
+    image: "/images/watch/in-person.jpg",
+    alt: "The church gathered in front of the stage",
   },
   {
     title: "On the go",
@@ -54,8 +57,9 @@ const ways = [
   },
 ];
 
-// Playlists on the church's YouTube channel, each with the thumbnail of one of
-// its latest videos.
+// On the church's YouTube channel, each with the thumbnail of one of its
+// videos. Worship has no playlist, and Recalibrate has one for each year, so
+// those two open a search of the channel.
 const series = [
   {
     title: "FEED",
@@ -68,14 +72,14 @@ const series = [
     image: thumbnail("ll2C2tZwr3Y"),
   },
   {
-    title: "Recalibrate Retreat 2026",
-    href: playlist("PLLy4fB1VoM68"),
-    image: thumbnail("zcwu1Daf0cI"),
+    title: "Worship",
+    href: search("worship session"),
+    image: thumbnail("fQsWV0OMd10"),
   },
   {
-    title: "Foundational Doctrine",
-    href: playlist("PLqmrNcbZJf5YElk5Ac0qhcI5dOvzm6OZ1"),
-    image: thumbnail("cS3fXQgd1Mw"),
+    title: "Recalibrate",
+    href: search("recalibrate"),
+    image: thumbnail("Bzfsb_QaLRo"),
   },
 ];
 
@@ -113,12 +117,9 @@ export default async function Watch() {
             aria-labelledby="series-title"
           >
             <div className={s.head} data-reveal="">
-              <div>
-                <h2 id="series-title" className={s.title}>
-                  Go deeper
-                </h2>
-                <p>Teaching series to help you grow in your faith.</p>
-              </div>
+              <h2 id="series-title" className={s.title}>
+                Teaching series to help you grow in your faith.
+              </h2>
               <a
                 className={`ink ${s.all}`}
                 href={`${youtube}/playlists`}
@@ -153,13 +154,13 @@ export default async function Watch() {
             <div data-reveal="">
               <p className={s.label}>Ways to join us</p>
               <h2 id="ways-title" className={s.title}>
-                Live. Any time. On the go.
+                Online. In person. On the go.
               </h2>
             </div>
             <ul data-reveal-each="">
               {ways.map(({ title, text, action, href, image, alt }) => (
                 <li key={title}>
-                  <a href={href} {...newTab}>
+                  <Link href={href} {...(href.startsWith("/") ? {} : newTab)}>
                     <Image
                       src={image}
                       alt={alt}
@@ -171,7 +172,7 @@ export default async function Watch() {
                     <span>
                       {action} <Chevron />
                     </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
