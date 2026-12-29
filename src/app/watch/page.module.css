@@ -18,8 +18,7 @@
   letter-spacing: -0.02em;
 }
 
-/* As large and as wide as the title beside the recent sermons (.line in
-   Sermons.module.css). */
+/* Smaller than the page's other titles, on two lines. */
 .series .title {
   max-width: 13em;
   font-size: 4.6rem;

@@ -5,8 +5,8 @@ import RowArrows from "./RowArrows";
 import SermonPointer from "./SermonPointer";
 import s from "./Sermons.module.css";
 
-/** The sermons in a row that slides sideways, with the text and link
-    (`children`) and the arrows above it. */
+/** The sermons in a row that slides sideways, with the link (`children`)
+    and the arrows above it. */
 export default function SermonRow({
   items,
   children,

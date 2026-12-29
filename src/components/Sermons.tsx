@@ -30,7 +30,6 @@ export default function Sermons({ sermons }: { sermons: Sermon[] }) {
       </Drift>
 
       <SermonRow items={<Items sermons={sermons} />}>
-        <p className={s.line}>There’s a word for you in what God is saying.</p>
         <a
           href={`${youtube}/videos`}
           target="_blank"

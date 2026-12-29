@@ -60,10 +60,10 @@
 .head {
   display: flex;
   column-gap: 0.8rem;
-  margin: 9rem 0 6rem;
+  margin: 7rem 0 4.8rem;
 }
 
-/* The link and the arrows, together at the right and level at the foot. */
+/* The link at the left, the arrows at the right. */
 .head > a,
 .head > div {
   align-self: flex-end;
@@ -73,18 +73,9 @@
 
 .head > a {
   flex: none;
+  margin-right: auto;
   min-height: 5.6rem;
   padding: 0 1.7em;
-}
-
-.line {
-  max-width: 13em;
-  margin: 0 auto 0 0;
-  font-family: var(--f-serif);
-  font-size: 4.6rem;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 
 /* A little over three show, so it is clear there are more. */
@@ -337,11 +328,7 @@
   }
 
   .head {
-    margin: 6rem 0 4.4rem;
-  }
-
-  .line {
-    font-size: 3.4rem;
+    margin: 5rem 0 4rem;
   }
 
   .sermon {
@@ -355,14 +342,12 @@
     padding-block: 8rem;
   }
 
-  .title {
-    display: none;
+  .title > div {
+    font-size: 4.4rem;
   }
 
   .head {
-    flex-wrap: wrap;
-    row-gap: 2.8rem;
-    margin: 0 0 3.6rem;
+    margin: 3.6rem 0;
   }
 
   .head > a {
@@ -373,11 +358,6 @@
   /* The arrows: here the sermons are stacked. */
   .head > div {
     display: none;
-  }
-
-  .line {
-    flex: 1 0 100%;
-    font-size: 3.6rem;
   }
 
   .list {
