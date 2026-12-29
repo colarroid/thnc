@@ -81,6 +81,35 @@
   opacity: 1;
 }
 
+/* The boxes for a name, once the address is in. */
+.names .pill {
+  min-height: 6.3rem;
+  margin-top: 1rem;
+  animation: ask 0.7s cubic-bezier(0.19, 1, 0.22, 1) backwards;
+}
+
+.names .pill + .pill {
+  animation-delay: 0.08s;
+}
+
+.newsletter .names p {
+  margin: 0 0 1.6rem;
+  color: #fff;
+}
+
+@keyframes ask {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .names .pill {
+    animation: none;
+  }
+}
+
 .join {
   --fill: #d40027;
   --on-fill: #fff;
@@ -97,8 +126,7 @@
   opacity: 0.7;
 }
 
-.newsletter .problem,
-.newsletter .joined {
+.newsletter .problem {
   margin: 0;
 }
 
@@ -108,10 +136,13 @@
 }
 
 /* As tall as the pill it replaces, so the page doesn't jump. */
-.newsletter .joined {
+.invite .joined {
   display: flex;
   align-items: center;
+  max-width: 42rem;
   min-height: 6.3rem;
+  margin-top: 3.2rem;
+  outline: none;
   color: #fff;
 }
 
@@ -371,7 +402,8 @@
   }
 
   /* 16px, or iPhones zoom in on the box. */
-  .newsletter {
+  .newsletter,
+  .invite .joined {
     margin-top: 2.4rem;
   }
 

@@ -41,8 +41,8 @@ const PLAYER = [
 const ways = [
   {
     icon: CHURCH,
-    title: "Sundays | 8AM",
-    text: "Experience powerful teachings, vibrant worship, and a community rooted in hope, love, and faith in Christ.",
+    title: "Sunday Service",
+    text: "Powerful teachings and vibrant worship at 8:00AM. Sunday School starts at 7:30AM.",
     href: map,
     action: "Get Directions",
   },

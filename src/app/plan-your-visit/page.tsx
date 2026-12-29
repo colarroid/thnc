@@ -30,7 +30,7 @@ const times = [
     name: "Sunday Service",
     text: "Powerful teachings, vibrant worship, and a community rooted in hope, love, and faith in Christ.",
     day: "Sundays",
-    time: "8AM",
+    time: "8:00AM",
   },
   {
     name: "Daily Prayers",
@@ -43,7 +43,7 @@ const times = [
     name: "FEED",
     text: "Our Friday evening teaching, online on Zoom.",
     day: "Fridays",
-    time: "7PM",
+    time: "7:00PM",
     link: { href: "/contact-us", label: "Ask how to join" },
   },
 ];
