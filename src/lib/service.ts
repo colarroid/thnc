@@ -38,6 +38,42 @@ export function nextService(now: number) {
   };
 }
 
+// (Newer versions put a comma after the weekday; older ones don't.)
+const day = (at: number, weekday: "long" | "short") =>
+  new Date(at)
+    .toLocaleDateString("en-GB", {
+      weekday,
+      day: "numeric",
+      month: weekday,
+      timeZone: "Africa/Lagos",
+    })
+    .replace(",", "");
+
+/** The days a visitor can say they are coming: the special services and the
+    next four Sundays, soonest first. */
+export function visitDays(now: number) {
+  const weeks = Math.floor((now - FIRST_SUNDAY) / WEEK);
+  const sundays = [0, 1, 2, 3, 4].map((n) => {
+    const opens = FIRST_SUNDAY + (weeks + n) * WEEK;
+    return { opens, closes: opens + 4 * HOUR, label: day(opens, "long") };
+  });
+  return [
+    ...special.map(({ name, opens, closes }) => ({
+      opens,
+      closes,
+      label: `${day(opens, "short")}, ${name}`,
+    })),
+    ...sundays.filter(({ closes }) => closes > now).slice(0, 4),
+  ]
+    .filter(({ closes }) => closes > now)
+    .sort((a, b) => a.opens - b.opens)
+    .map(({ opens, label }) => ({
+      label,
+      // The date in Lagos, an hour ahead of UTC.
+      date: new Date(opens + HOUR).toISOString().slice(0, 10),
+    }));
+}
+
 /** "2 days"; within the last day, "9h 05m". */
 export function timeLeft(seconds: number) {
   const minutes = Math.ceil(seconds / 60);

@@ -7,6 +7,7 @@ import GlowHero from "@/components/GlowHero";
 import h from "@/components/Hero.module.css";
 import { Chevron } from "@/components/heroButton";
 import SiteHeader from "@/components/SiteHeader";
+import VisitForm from "@/components/VisitForm";
 import { site } from "@/lib/site";
 import rows from "../give/page.module.css";
 import s from "./page.module.css";
@@ -43,7 +44,7 @@ const times = [
 const steps = [
   {
     title: "Say you’re coming",
-    text: "Send us a short message, so we can look out for you.",
+    text: "Fill in the short form below, so we can look out for you.",
   },
   {
     title: "Meet your host",
@@ -73,9 +74,9 @@ export default function PlanYourVisit() {
           >
             Get Directions <Chevron />
           </a>
-          <Link className={`ink ${h.button}`} href="/contact-us">
+          <a className={`ink ${h.button}`} href="#coming">
             Say you’re coming <Chevron />
-          </Link>
+          </a>
         </GlowHero>
 
         <div data-theme="light" className={s.page}>
@@ -163,21 +164,21 @@ export default function PlanYourVisit() {
           </section>
 
           <section
-            className={s.hello}
-            aria-labelledby="hello-title"
-            data-reveal-each=""
+            id="coming"
+            className={s.coming}
+            aria-labelledby="coming-title"
           >
-            <h2 id="hello-title" className={s.line}>
-              We’d love to worship with you this Sunday.
-            </h2>
-            <div className={s.actions}>
-              <Link className={`ink ${s.button}`} href="/contact-us">
-                Say you’re coming <Chevron />
-              </Link>
-              <Link className={`ink ${s.button} ${s.quiet}`} href="/watch">
-                Watch online instead <Chevron />
-              </Link>
+            <div>
+              <p className={s.label}>Say you’re coming</p>
+              <h2 id="coming-title" className={s.line}>
+                We’d love to worship with you.
+              </h2>
+              <p className={s.instead}>
+                Can’t make it in person?{" "}
+                <Link href="/watch">Watch online instead</Link>
+              </p>
             </div>
+            <VisitForm />
           </section>
         </div>
       </main>

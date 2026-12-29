@@ -99,8 +99,24 @@
 
 /* ---------- the form ---------- */
 .form {
+  --ink: #fff;
   --rest: #aaa2a2; /* labels at rest */
   --rule: rgba(255, 255, 255, 0.2);
+  --wrong: #ffb4a8;
+  --option: #8c8585;
+  --option-at: #d6d0d0;
+  --note: #cfc8c8;
+}
+
+/* On light paper (the Plan Your Visit page). */
+.form.light {
+  --ink: #1a1410;
+  --rest: #655a52;
+  --rule: rgba(26, 20, 16, 0.28);
+  --wrong: #b3151f;
+  --option: #655a52;
+  --option-at: #1a1410;
+  --note: #4a413b;
 }
 
 .form h2 {
@@ -163,7 +179,7 @@
   border-radius: 0;
   outline: none;
   background: none;
-  color: #fff;
+  color: var(--ink);
   font: inherit;
   text-align: left;
 }
@@ -175,7 +191,7 @@
 
 /* Browsers paint their own ground behind filled-in details. */
 .field > input:-webkit-autofill {
-  -webkit-text-fill-color: #fff;
+  -webkit-text-fill-color: var(--ink);
   transition: background-color 99999s;
 }
 
@@ -191,7 +207,7 @@
   content: "";
   display: block;
   height: 1px;
-  background: #fff;
+  background: var(--ink);
   opacity: 0;
   transform: scaleX(0);
   transform-origin: right;
@@ -217,7 +233,7 @@
 }
 
 .field.field:has([aria-invalid="true"]) .line::after {
-  background: #ffb4a8;
+  background: var(--wrong);
   opacity: 1;
   transform: none;
 }
@@ -246,7 +262,7 @@
 .failed p {
   font-size: max(1.7rem, 13px);
   line-height: 1.5;
-  color: #ffb4a8;
+  color: var(--wrong);
 }
 
 .error p::before {
@@ -276,7 +292,7 @@
 }
 
 .field:is(:hover, :focus-within) > button svg {
-  color: #fff;
+  color: var(--ink);
 }
 
 .field > button[aria-expanded="true"] svg {
@@ -293,7 +309,9 @@
   padding: 0.6em 1.2em;
   overflow-y: auto;
   border: 1px solid var(--rule);
-  background: var(--bg);
+  /* A hair short of solid, or Chrome and Edge leave a black patch in the
+     moving background behind it. */
+  background: color-mix(in srgb, var(--bg) 99.5%, transparent);
   opacity: 0;
   visibility: hidden;
   transition:
@@ -310,7 +328,7 @@
   display: block;
   padding: 0.7em 0;
   border-bottom: 1px solid var(--rule);
-  color: #8c8585;
+  color: var(--option);
   cursor: pointer;
   transition: color 0.3s;
 }
@@ -321,11 +339,11 @@
 
 /* The one under the pointer or the arrow keys, and the chosen one. */
 .list > .at {
-  color: #d6d0d0;
+  color: var(--option-at);
 }
 
 .list > [aria-selected="true"] {
-  color: #fff;
+  color: var(--ink);
 }
 
 /* ---------- sending ---------- */
@@ -337,7 +355,7 @@
   margin-top: 4rem;
   font-size: max(1.8rem, 13px);
   line-height: 1.4;
-  color: #cfc8c8;
+  color: var(--note);
 }
 
 /* Red, and a dark circle grows out of the pointer to fill it. */
@@ -365,7 +383,7 @@
 }
 
 .send:focus-visible {
-  outline-color: #fff;
+  outline-color: var(--ink);
 }
 
 /* ---------- sent ---------- */
@@ -373,12 +391,16 @@
   outline: none;
 }
 
-.thanks h2 {
+.thanks :is(h2, h3) {
   margin: 0;
   font-size: 7.6rem;
   font-weight: 400;
   line-height: 1.1;
   overflow-wrap: anywhere;
+}
+
+.thanks h3 {
+  font-family: var(--f-serif);
 }
 
 .thanks p {
@@ -409,7 +431,7 @@
     font-size: 2rem;
   }
 
-  .thanks h2 {
+  .thanks :is(h2, h3) {
     font-size: 6rem;
   }
 }
@@ -446,7 +468,7 @@
     width: 100%;
   }
 
-  .thanks h2 {
+  .thanks :is(h2, h3) {
     font-size: 4.2rem;
   }
 

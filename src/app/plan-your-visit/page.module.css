@@ -42,13 +42,15 @@
 }
 
 .text a,
-.call a {
+.call a,
+.instead a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
 .text a:hover,
-.call a:hover {
+.call a:hover,
+.instead a:hover {
   color: var(--red-bright);
 }
 
@@ -182,19 +184,24 @@
   height: 0.72em;
 }
 
-.quiet {
-  background: none;
-  color: var(--fg);
+/* ---------- say you are coming: the form ---------- */
+.coming {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 8rem;
+  padding: 14rem var(--edge) 16rem;
+  border-top: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
 }
 
-/* ---------- say hello ---------- */
-.hello {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 4rem;
-  padding: 12rem var(--edge);
-  border-top: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+.coming .line {
+  margin-top: 2.8rem;
+}
+
+.instead {
+  margin: 3.2rem 0 0;
+  font-size: max(1.9rem, 14px);
+  line-height: 1.55;
+  color: var(--txt-body);
 }
 
 .line {
@@ -205,13 +212,6 @@
   font-weight: 400;
   line-height: 1.05;
   text-wrap: balance;
-}
-
-.actions {
-  flex: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.6rem;
 }
 
 @media (max-width: 991px) {
@@ -265,10 +265,10 @@
     font-size: 3.4rem;
   }
 
-  .hello {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-block: 9rem;
+  .coming {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4rem;
+    padding-block: 10rem;
   }
 
   .line {
@@ -355,9 +355,18 @@
     font-size: 1.6rem;
   }
 
-  .hello {
-    gap: 3.2rem;
+  .coming {
+    row-gap: 2.4rem;
     padding-block: 8rem;
+  }
+
+  .coming .line {
+    margin-top: 2rem;
+  }
+
+  .instead {
+    margin-top: 2rem;
+    font-size: 1.6rem;
   }
 
   .line {
