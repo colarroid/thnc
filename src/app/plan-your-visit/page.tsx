@@ -80,6 +80,24 @@ export default function PlanYourVisit() {
         </GlowHero>
 
         <div data-theme="light" className={s.page}>
+          <section className={s.first} aria-labelledby="first-title">
+            <p className={s.label}>New here?</p>
+            <h2 id="first-title" className={s.line}>
+              Your first Sunday with us
+            </h2>
+            <ol className={s.steps} data-reveal-each="">
+              {steps.map(({ title, text }, i) => (
+                <li key={title}>
+                  <span className={s.number} aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
           {/* The Give page's rows: the same width, swinging in as they do there. */}
           <section className={s.times} aria-labelledby="times-title">
             <h2 id="times-title" className={`${s.label} ${rows.accounts}`}>
@@ -109,24 +127,6 @@ export default function PlanYourVisit() {
                 </li>
               ))}
             </ul>
-          </section>
-
-          <section className={s.first} aria-labelledby="first-title">
-            <p className={s.label}>New here?</p>
-            <h2 id="first-title" className={s.line}>
-              Your first Sunday with us
-            </h2>
-            <ol className={s.steps} data-reveal-each="">
-              {steps.map(({ title, text }, i) => (
-                <li key={title}>
-                  <span className={s.number} aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </li>
-              ))}
-            </ol>
           </section>
 
           <section className={s.where} aria-labelledby="where-title">

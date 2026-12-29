@@ -18,7 +18,7 @@
 .times {
   max-width: 192rem;
   margin: 0 auto;
-  padding: 12rem var(--edge) 16rem;
+  padding: 0 var(--edge) 16rem;
 }
 
 .times ul {
@@ -78,7 +78,7 @@
 
 /* ---------- the first Sunday, step by step ---------- */
 .first {
-  padding: 0 var(--edge) 16rem;
+  padding: 12rem var(--edge) 16rem;
 }
 
 .first .line {
@@ -216,11 +216,11 @@
 
 @media (max-width: 991px) {
   .times {
-    padding: 9rem var(--edge) 10rem;
+    padding-bottom: 10rem;
   }
 
   .first {
-    padding-bottom: 10rem;
+    padding-block: 9rem 10rem;
   }
 
   .first .line {
@@ -278,11 +278,11 @@
 
 @media (max-width: 767px) {
   .times {
-    padding-block: 7rem 8rem;
+    padding-bottom: 8rem;
   }
 
   .first {
-    padding-bottom: 8rem;
+    padding-block: 7rem 8rem;
   }
 
   .first .line {
