@@ -15,49 +15,68 @@ export type PromiseState = {
   /** What was typed: whose promise it is, or put back in the box after an
       error. */
   email?: string;
+  /** The name typed for someone else. Only shown back, never kept. */
+  name?: string;
   /** Changes with every answer, so a repeat result still announces itself. */
   at?: number;
 };
 
 const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
-async function request(
-  formData: FormData,
-  emailNeeded: boolean,
-): Promise<PromiseState> {
-  const at = Date.now();
-  const raw = formData.get("email");
-  const typed = typeof raw === "string" ? raw.trim().slice(0, 300) : "";
+const typed = (formData: FormData, field: string) => {
+  const raw = formData.get(field);
+  return typeof raw === "string" ? raw.trim().slice(0, 300) : "";
+};
 
-  if (!typed && emailNeeded) return { at, error: "Enter your email address." };
-  if (typed && (typed.length > 254 || !EMAIL.test(typed)))
+/** The promise for this email, or any one if there is only a name. */
+async function request(email: string, name?: string): Promise<PromiseState> {
+  const at = Date.now();
+  if (email && (email.length > 254 || !EMAIL.test(email)))
     return {
       at,
-      email: typed,
+      email,
+      name,
       error: "Check the email address. It should look like name@example.com.",
     };
 
   try {
-    if (!typed) return { at, promise: anyPromise() };
+    if (!email) return { at, name, promise: anyPromise() };
     return {
       at,
-      email: typed,
-      ...(await promiseForEmail(typed.toLowerCase(), yearTheme.year)),
+      email,
+      name,
+      ...(await promiseForEmail(email.toLowerCase(), yearTheme.year)),
     };
   } catch (e) {
     console.error("Promise request failed:", e);
     return {
       at,
-      email: typed,
+      email,
+      name,
       error: "We couldn't get the promise just now. Please try again.",
     };
   }
 }
 
-export async function requestPromise(_: PromiseState, formData: FormData) {
-  return request(formData, true);
+export async function requestPromise(
+  _: PromiseState,
+  formData: FormData,
+): Promise<PromiseState> {
+  const email = typed(formData, "email");
+  if (!email) return { at: Date.now(), error: "Enter your email address." };
+  return request(email);
 }
 
-export async function requestForSomeone(_: PromiseState, formData: FormData) {
-  return request(formData, false);
+export async function requestForSomeone(
+  _: PromiseState,
+  formData: FormData,
+): Promise<PromiseState> {
+  const email = typed(formData, "email");
+  const name = typed(formData, "name").replace(/\s+/g, " ").slice(0, 80);
+  if (!email && !name)
+    return {
+      at: Date.now(),
+      error: "Enter their name or their email address.",
+    };
+  return request(email, name);
 }

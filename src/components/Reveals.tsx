@@ -3,7 +3,7 @@
 import { useLayoutEffect } from "react";
 
 const TARGETS = "[data-reveal], [data-reveal-each] > *";
-const STEP_MS = 90; // between neighbours that come up together
+const STEP_MS = 50; // between neighbours that come up together
 
 const shown = new WeakSet<Element>();
 let firstPage = true;
@@ -21,24 +21,21 @@ export default function Reveals() {
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const watch = new IntersectionObserver(
-      (entries) => {
-        const turns = new Map<Element | null, number>();
-        for (const { isIntersecting, target } of entries) {
-          if (!isIntersecting) continue;
-          const el = target as HTMLElement;
-          const turn = turns.get(el.parentElement) ?? 0;
-          turns.set(el.parentElement, turn + 1);
-          watch.unobserve(el);
-          shown.add(el);
-          el.style.setProperty("--reveal-wait", `${turn * STEP_MS}ms`);
-          el.dataset.revealing =
-            el.dataset.reveal ?? el.parentElement?.dataset.revealEach ?? "";
-          delete el.dataset.unseen;
-        }
-      },
-      { rootMargin: "0px 0px -7% 0px" },
-    );
+    const watch = new IntersectionObserver((entries) => {
+      const turns = new Map<Element | null, number>();
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue;
+        const el = target as HTMLElement;
+        const turn = turns.get(el.parentElement) ?? 0;
+        turns.set(el.parentElement, turn + 1);
+        watch.unobserve(el);
+        shown.add(el);
+        el.style.setProperty("--reveal-wait", `${turn * STEP_MS}ms`);
+        el.dataset.revealing =
+          el.dataset.reveal ?? el.parentElement?.dataset.revealEach ?? "";
+        delete el.dataset.unseen;
+      }
+    });
 
     // Measure them all before changing any. On the first page, what is on
     // screen has been seen already; later pages come in whole.

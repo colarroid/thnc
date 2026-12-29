@@ -141,7 +141,7 @@ export default function PlanYourVisit() {
               <h2 id="where-title" className={s.label}>
                 Where we meet
               </h2>
-              <address className={s.address}>{address}, Lagos</address>
+              <address className={s.address}>{address}</address>
               <a
                 className={`ink ${s.button}`}
                 href={map}

@@ -149,7 +149,7 @@ export const scholarship = {
     },
     {
       q: "Is this real, or is it a scam?",
-      a: "Yes, this is a genuine programme run by The Hope Nation Church, located at Tripple C Event Center, 8/9 Commercial Avenue, Sabo, Yaba, Lagos. The Hope Nation Church will never ask you to pay any money to apply for or receive any part of this scholarship.",
+      a: "Yes, this is a genuine programme run by The Hope Nation Church, located at Tripple C Event Center, 8/9 Commercial Avenue, Sabo, Yaba, Lagos, Nigeria. The Hope Nation Church will never ask you to pay any money to apply for or receive any part of this scholarship.",
     },
     {
       q: "How many places are available?",

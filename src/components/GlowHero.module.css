@@ -1,7 +1,6 @@
 /* One screen, less the bar below it (Teams.module.css). Above that bar's
    black backing. */
 .hero {
-  --h: 0;
   position: relative;
   z-index: 2;
   height: calc(100vh - 8rem);

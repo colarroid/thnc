@@ -49,7 +49,8 @@ void main() {
 }`;
 
 const FRAME_MS = 1000 / 30; // slow drift: thirty frames a second is plenty
-const MAX_PIXELS = 1_600_000; // large screens draw a little under full size
+const REST_MS = 160; // still for this long after the page last moved
+const MAX_PIXELS = 1_000_000; // large screens draw a little under full size
 
 /** The hero's moving background. Without WebGL the CSS behind it shows. */
 export default function HeroGlow({
@@ -105,6 +106,7 @@ export default function HeroGlow({
     let raf = 0;
     let last = 0;
     let time = 20;
+    let moved = -REST_MS;
     const draw = () => {
       gl.uniform1f(uTime, time);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -122,7 +124,8 @@ export default function HeroGlow({
     };
     const step = (now: number) => {
       raf = requestAnimationFrame(step);
-      if (now - last < FRAME_MS - 4) return;
+      // Hold while the page scrolls, so all the work goes into scrolling.
+      if (now - last < FRAME_MS - 4 || now - moved < REST_MS) return;
       time += Math.min(0.1, (now - last) / 1000);
       last = now;
       draw();
@@ -139,6 +142,8 @@ export default function HeroGlow({
     };
     syncRef.current = sync;
 
+    const onScroll = () => (moved = performance.now());
+    window.addEventListener("scroll", onScroll, { passive: true });
     const ro = new ResizeObserver(fit);
     ro.observe(canvas);
     document.addEventListener("visibilitychange", sync);
@@ -148,6 +153,7 @@ export default function HeroGlow({
     sync();
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
       ro.disconnect();
       lock.disconnect();
       document.removeEventListener("visibilitychange", sync);

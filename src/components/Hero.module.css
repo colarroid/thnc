@@ -1,13 +1,7 @@
 /* ============================== HERO ============================== */
 
-/* As on the reference site: the section is two and a half screens tall, its
-   opening pinned, and the next section overlaps the last screen of it.
-   The title lifts and fades as --h runs 0 to 1 (set from Hero.tsx). */
 .hero {
-  --h: 0;
   position: relative;
-  height: 250vh;
-  height: 250svh;
   background: var(--bg);
 }
 
@@ -16,8 +10,7 @@
    bar: what sits at the bottom stays above it. */
 .stage {
   --bar: 0px;
-  position: sticky;
-  top: 0;
+  position: relative;
   height: 100vh;
   overflow: hidden;
 }
@@ -29,13 +22,11 @@
   }
 }
 
-/* The worship film, dimmed so the white text over it always reads. It fades
-   into the light page as the hero is scrolled away. */
+/* The worship film, dimmed so the white text over it always reads. */
 .backdrop {
   position: absolute;
   inset: 0;
   background: #0c0908 url("/video/hero-poster.jpg") center / cover;
-  opacity: calc(1 - var(--h));
 }
 
 @media (max-width: 767px) and (orientation: portrait) {
@@ -83,9 +74,6 @@
   bottom: calc(var(--bar) + 11rem); /* clear of the scroll prompt */
   left: calc((100% - var(--w)) / 2 + 10rem + (var(--w) - 56rem) / 12);
   right: var(--edge);
-  transform: translateY(calc(var(--h) * -150%));
-  opacity: calc(1 - var(--h));
-  will-change: opacity, transform;
   text-align: left;
   pointer-events: none;
 }
@@ -287,23 +275,20 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   transition:
     padding 0.55s cubic-bezier(0.22, 0.8, 0.24, 1),
     background-color 0.4s,
-    border-color 0.4s,
-    backdrop-filter 0.4s,
-    -webkit-backdrop-filter 0.4s;
+    border-color 0.4s;
 }
 
 .frame > * {
   pointer-events: auto;
 }
 
-/* Scrolled: translucent glass with a hairline edge. */
+/* Scrolled: a light bar with a hairline edge. (No blur behind it: that is
+   redrawn on every frame of scrolling.) */
 .scrolled .frame {
   /* More room inside, left and right: the logo and links ease inward. */
   padding-inline: var(--fx);
   background-color: var(--glass);
   border-color: color-mix(in srgb, var(--fg) 10%, transparent);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
 }
 
 .top.in {
@@ -414,10 +399,6 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
 
 .scrollWrap.in {
   opacity: 1;
-}
-
-.scrollWrap .scroll {
-  opacity: clamp(0, 1 - var(--h) * 4, 1);
 }
 
 .scroll {

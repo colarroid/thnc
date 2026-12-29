@@ -80,7 +80,8 @@ export function RequestButton({ className }: { className?: string }) {
 
 /**
  * Request a promise with an email address (each email keeps its own promise
- * for the year), then request one for someone else, with or without theirs.
+ * for the year), then request one for someone else, by their name or their
+ * email address.
  */
 function Request({ year }: { year: number }) {
   const [mine, askMine, minePending] = useActionState(requestPromise, EMPTY);
@@ -152,7 +153,7 @@ function ForSomeone({
 }) {
   const [state, ask, pending] = useActionState(requestForSomeone, EMPTY);
   if (state.promise) {
-    const who = state.email || "them";
+    const who = state.name || state.email;
     return (
       <div className={s.someone}>
         <Card
@@ -172,18 +173,87 @@ function ForSomeone({
   return (
     <div className={s.someone}>
       <h3 className={s.subtitle}>Request for someone</h3>
-      <EmailForm
-        id="their-email"
-        action={ask}
-        pending={pending}
-        state={state}
-        label="Their email address (optional)"
-        hint="With their email, this promise becomes theirs for the year. We won’t send them anything, so copy it and share it yourself."
-        autoComplete="off"
-        submit="Request for them"
-        focus
-      />
+      <TheirForm action={ask} pending={pending} state={state} />
     </div>
+  );
+}
+
+/** Their name or their email address: either will do. */
+function TheirForm({
+  action,
+  pending,
+  state,
+}: {
+  action: (formData: FormData) => void;
+  pending: boolean;
+  state: PromiseState;
+}) {
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  // Something was typed for the email, so that is what an error is about.
+  const badEmail = Boolean(state.error && state.email);
+  const neither = Boolean(state.error && !state.email && !state.name);
+  useEffect(() => {
+    (badEmail ? emailRef : nameRef).current?.focus();
+  }, [badEmail, state]);
+
+  return (
+    <form action={action} className={s.form} noValidate>
+      <div className={s.pair}>
+        <div>
+          <label htmlFor="their-name" className={s.fieldLabel}>
+            Their name
+          </label>
+          <input
+            ref={nameRef}
+            id="their-name"
+            name="name"
+            type="text"
+            autoComplete="off"
+            maxLength={80}
+            defaultValue={state.name}
+            aria-invalid={neither}
+            aria-describedby="their-help"
+            className={s.input}
+          />
+        </div>
+        <div>
+          <label htmlFor="their-email" className={s.fieldLabel}>
+            Or their email address
+          </label>
+          <input
+            ref={emailRef}
+            id="their-email"
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="off"
+            autoCapitalize="none"
+            spellCheck={false}
+            maxLength={254}
+            defaultValue={state.email}
+            aria-invalid={badEmail || neither}
+            aria-describedby="their-help"
+            className={s.input}
+          />
+        </div>
+      </div>
+      <p
+        id="their-help"
+        role={state.error ? "alert" : undefined}
+        className={state.error ? s.error : s.hint}
+      >
+        {state.error ??
+          "Fill in at least one. With their email, this promise becomes theirs for the year. We won’t send them anything, so copy it and share it yourself."}
+      </p>
+      <button
+        type="submit"
+        className={`ink ${s.button} ${s.send}`}
+        disabled={pending}
+      >
+        {pending ? "Requesting…" : "Request for them"}
+      </button>
+    </form>
   );
 }
 
@@ -193,28 +263,24 @@ function EmailForm({
   pending,
   state,
   label,
-  hint,
   autoComplete,
   submit,
   required = false,
-  focus = false,
 }: {
   id: string;
   action: (formData: FormData) => void;
   pending: boolean;
   state: PromiseState;
   label: string;
-  hint?: string;
   autoComplete: string;
   submit: string;
   required?: boolean;
-  focus?: boolean;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
-  // Into the box when the form opens on request, and back to it on an error.
+  // Back into the box on an error.
   useEffect(() => {
-    if (focus || state.error) inputRef.current?.focus();
-  }, [focus, state]);
+    if (state.error) inputRef.current?.focus();
+  }, [state]);
 
   return (
     <form action={action} className={s.form} noValidate>
@@ -243,7 +309,7 @@ function EmailForm({
         </button>
       </div>
       <p id={`${id}-help`} className={state.error ? s.error : s.hint}>
-        {state.error ?? hint}
+        {state.error}
       </p>
     </form>
   );

@@ -38,12 +38,6 @@ const letters = STATEMENT.split(" ").map((w) =>
 );
 const COUNT = n;
 
-// Each letter takes this many letters' worth of scrolling to light up.
-const SOFT = 5;
-
-// The letters and the film trail the scroll, catching up over this long.
-const TRAIL_MS = 600;
-
 // Once open, the film stays pinned for this much more scrolling (in screens)
 // before the next section comes up.
 const FILM_HOLD = 0.35;
@@ -55,18 +49,14 @@ const SHOW_FILM: boolean = false;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
- * "/ Who we are": a large serif statement whose letters light up, one
- * after another, as it scrolls through the screen; the church's mission and a
- * link; then the theme of the year, which the film
- * covers as it opens from a small frame to the full width (on small screens
- * the film comes up below it instead).
- * Sizes, spacing and scroll timing follow the reference site.
+ * "/ Who we are": a large serif statement whose letters light up, one after
+ * another, as it is scrolled up the screen; the church's mission, a link and a
+ * picture; then the theme of the year, which the film (when there is one)
+ * covers as it opens from a small frame to the full width.
  */
 export default function Intro() {
   const sectionRef = useRef<HTMLElement>(null);
   const holdRef = useRef<HTMLDivElement>(null);
-  const headRef = useRef<HTMLDivElement>(null);
-  const figureRef = useRef<HTMLElement>(null);
   const reelRef = useRef<HTMLDivElement>(null);
   const themeRef = useRef<HTMLParagraphElement>(null);
 
@@ -74,82 +64,44 @@ export default function Intro() {
   useEffect(() => {
     const section = sectionRef.current;
     const hold = holdRef.current;
-    const head = headRef.current;
-    const figure = figureRef.current;
     const reel = reelRef.current;
     const theme = themeRef.current;
-    if (!section || !hold || !head || !figure || !reel || !theme) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      section.style.setProperty("--lit", String(COUNT - 1 + SOFT));
-      return;
-    }
+    if (!section || !hold || !reel || !theme) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const wide = window.matchMedia("(min-width: 992px)");
-    const trail = {
-      lit: { now: 0, from: 0, goal: 0, since: 0 },
-      film: { now: 0, from: 0, goal: 0, since: 0 },
-    };
+    const letters = hold.querySelectorAll<HTMLElement>("[data-letter]");
+    let lit = 0;
     let raf = 0;
-    let last = 0;
-    const set = (name: string, value: number, digits = 4) =>
-      section.style.setProperty(name, value.toFixed(digits));
 
-    // The year's theme comes up once it is this far up the screen, and again
-    // after it has gone back below it.
-    const grow = (top: number, at: number) => {
-      const vh = window.innerHeight;
-      if (top < vh * at) theme.dataset.grown = "";
-      else if (top > vh) delete theme.dataset.grown;
-    };
-
-    const frame = (now: number) => {
+    const frame = () => {
       raf = 0;
-      // While the page keeps moving, the goal changes on every frame. Each new
-      // chase counts from the frame before, so it always gains some ground.
-      const before = now - last < 100 ? last : now - 16;
-      last = now;
+      // Read everything first, then change what has changed.
       const vh = window.innerHeight;
       const h = hold.getBoundingClientRect();
-      const goal = {
-        // From the block's top reaching mid-screen until its bottom does.
-        lit: clamp((vh * 0.5 - h.top) / h.height),
-        film: 1,
-      };
-      let filmFloor = 0;
-      if (wide.matches) {
-        // The title drifts down its block, so it lingers on screen.
-        const drift = clamp((vh - h.top) / (h.height + vh * 0.5));
-        set("--drift", drift * (h.height - head.offsetHeight), 1);
+      const top = (
+        SHOW_FILM && wide.matches ? reel : theme
+      ).getBoundingClientRect().top;
+
+      // From the statement coming well into the screen until it is mid-screen.
+      const seen = clamp((vh * 0.8 - h.top) / (h.height + vh * 0.25));
+      const goal = Math.round(seen * COUNT);
+      for (; lit < goal; lit++) letters[lit].dataset.lit = "";
+      for (; lit > goal; lit--) delete letters[lit - 1].dataset.lit;
+
+      // The year's theme comes up once it is this far up the screen, and again
+      // after it has gone back below it.
+      if (top < vh * (SHOW_FILM && wide.matches ? 0.55 : 0.8))
+        theme.dataset.grown = "";
+      else if (top > vh) delete theme.dataset.grown;
+
+      if (SHOW_FILM && wide.matches) {
+        const opening = reel.offsetHeight - vh * (0.64 + FILM_HOLD);
+        const film = clamp((vh * 0.24 - top) / opening);
+        section.style.setProperty("--film", film.toFixed(4));
       }
-      if (wide.matches && SHOW_FILM) {
-        const f = reel.getBoundingClientRect();
-        const past = vh * 0.24 - f.top;
-        const opening = f.height - vh * (0.64 + FILM_HOLD);
-        grow(f.top, 0.55);
-        goal.film = clamp(past / opening);
-        // However fast the scroll, it is fully open by the end of the hold.
-        filmFloor = clamp((past - opening) / (vh * FILM_HOLD));
-      } else {
-        grow(theme.getBoundingClientRect().top, 0.8);
-      }
-      // The picture opens up from the bottom: from its top entering the screen
-      // until nearly all of it is showing.
-      const b = figure.getBoundingClientRect();
-      set("--open", clamp((vh - b.top) / (b.height * 0.95)));
-      let moving = false;
-      for (const key of ["lit", "film"] as const) {
-        const v = trail[key];
-        if (v.goal !== goal[key])
-          Object.assign(v, { from: v.now, goal: goal[key], since: before });
-        const t = clamp((now - v.since) / TRAIL_MS);
-        v.now = v.from + (v.goal - v.from) * (1 - (1 - t) ** 4);
-        if (t < 1) moving = true;
-      }
-      set("--lit", trail.lit.now * (COUNT - 1 + SOFT), 2);
-      set("--film", Math.max(trail.film.now, filmFloor));
-      if (moving) raf = requestAnimationFrame(frame);
     };
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(frame);
+      raf ||= requestAnimationFrame(frame);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -166,7 +118,7 @@ export default function Intro() {
       <div className={s.grid}>
         <div className={s.main}>
           <div ref={holdRef} className={s.hold}>
-            <div ref={headRef} className={s.head}>
+            <div>
               <p className={s.label} data-reveal="fade">
                 / Who we are
               </p>
@@ -178,7 +130,7 @@ export default function Intro() {
                         <span
                           key={i}
                           className={bold ? s.bold : undefined}
-                          style={{ "--i": i } as React.CSSProperties}
+                          data-letter=""
                         >
                           {ch}
                         </span>
@@ -208,7 +160,7 @@ export default function Intro() {
               </a>
             </div>
 
-            <figure ref={figureRef} className={s.figure}>
+            <figure className={s.figure} data-reveal="image">
               <Image
                 src="/images/woman-praying.jpg"
                 alt="A woman worshipping with her hands open during a service"

@@ -1,14 +1,8 @@
 /* ============================== INTRODUCTION ============================== */
 
-/* Sizes and spacing are the reference site's. Set from Intro.tsx:
-   --lit    how many letters of the title are lit
-   --drift  how far the title has moved down its block, in px
-   --open   0 to 1, the picture opening up
-   --film   0 to 1, the film opening */
+/* Sizes and spacing are the reference site's. --film (Intro.tsx) runs 0 to 1
+   as the film opens. */
 .intro {
-  --lit: 0;
-  --drift: 0;
-  --open: 0;
   --film: 0;
   position: relative;
   z-index: 3;
@@ -37,12 +31,6 @@
 .hold {
   /* The statement runs across 80% of the screen. */
   width: min(80vw, 160rem);
-  height: 60vh;
-}
-
-.head {
-  transform: translateY(calc(var(--drift) * 1px));
-  will-change: transform;
 }
 
 .label {
@@ -70,15 +58,14 @@
   font-weight: 700;
 }
 
-/* Each letter lights up over five letters' scrolling,
-   quickly at first and then settling (--u is what is left to go). */
+/* Each letter lights up in its turn (data-lit, from Intro.tsx). */
 .word > span {
-  --u: calc(1 - clamp(0, (var(--lit) - var(--i)) / 5, 1));
-  color: color-mix(
-    in srgb,
-    var(--fg) calc((1 - var(--u) * var(--u)) * 100%),
-    var(--unlit)
-  );
+  color: var(--unlit);
+  transition: color 0.25s;
+}
+
+.word > [data-lit] {
+  color: var(--fg);
 }
 
 /* ---------- description ---------- */
@@ -138,20 +125,16 @@
   transform-origin: left;
 }
 
-/* ---------- picture: opens from the bottom, settling out of a slight zoom ---------- */
+/* ---------- picture ---------- */
 .figure {
   margin: 0;
   overflow: hidden;
-  clip-path: inset(calc((1 - var(--open)) * 100%) 0 0 0);
 }
 
 .figure img {
   display: block;
   width: 100%;
   height: auto;
-  transform: scale(calc(1.18 - var(--open) * 0.18));
-  transform-origin: 50% 100%;
-  filter: brightness(calc(0.45 + var(--open) * 0.55));
 }
 
 /* Side by side on wide screens, the picture is cropped to end level with the
@@ -327,11 +310,6 @@
 
   .hold {
     width: auto;
-    height: auto;
-  }
-
-  .head {
-    transform: none;
   }
 
   .label {
@@ -438,8 +416,11 @@
 /* Less motion: everything already in place. */
 @media (prefers-reduced-motion: reduce) {
   .intro {
-    --open: 1;
     --film: 1;
+  }
+
+  .word > span {
+    color: var(--fg);
   }
 
   /* The theme above the film, neither of them pinned. */

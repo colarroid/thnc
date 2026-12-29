@@ -5,7 +5,6 @@ import { Playfair_Display } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { startGlide, type Glide } from "@/lib/glide";
 import { trackLoading } from "@/lib/siteProgress";
 import { useNavBar } from "@/lib/useNavBar";
 import { Chevron } from "./heroButton";
@@ -65,33 +64,15 @@ export default function Hero() {
     };
   }, []);
 
-  // ---------- scrolling on: the opening fades ----------
-  // --h runs 0 to 1 over the first screen scrolled, holding for a sixth of it
-  // and then gathering pace; CSS lifts and fades the title with it.
+  // ---------- whether any of the hero is on screen ----------
   const [heroGone, setHeroGone] = useState(false);
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const top = -el.getBoundingClientRect().top;
-      const p = (top / window.innerHeight) * 1.2 - 0.2;
-      const h = Math.min(1, Math.max(0, p)) ** 2;
-      el.style.setProperty("--h", h.toFixed(4));
-      setHeroGone(h >= 1);
-    };
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    raf = requestAnimationFrame(update);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(raf);
-    };
+    if (!sectionRef.current) return;
+    const watch = new IntersectionObserver(([e]) =>
+      setHeroGone(!e.isIntersecting),
+    );
+    watch.observe(sectionRef.current);
+    return () => watch.disconnect();
   }, []);
 
   // ---------- top left: menu ----------
@@ -105,18 +86,6 @@ export default function Hero() {
     setMenuOpen(false);
     menuButtonRef.current?.focus();
   }, []);
-
-  // ---------- the page glides after the wheel, except under the menu ----------
-  const glideRef = useRef<Glide>(null);
-  useEffect(() => {
-    if (!loaded || menuOpen) return;
-    const glide = startGlide(() => !!document.querySelector("dialog[open]"));
-    glideRef.current = glide;
-    return () => {
-      glide.stop();
-      glideRef.current = null;
-    };
-  }, [loaded, menuOpen]);
 
   // ---------- behind the title: worship film, played while it shows ----------
   // (Visitors who ask for less motion see its first picture instead.)
@@ -145,11 +114,7 @@ export default function Hero() {
   }, [playing]);
 
   // ---------- bottom centre: scroll on, to the next section ----------
-  const scrollOn = () => {
-    const next = document.getElementById("discover");
-    if (!next) return;
-    glideRef.current?.to(next.getBoundingClientRect().top + window.scrollY);
-  };
+  const scrollOn = () => document.getElementById("discover")?.scrollIntoView();
 
   return (
     <>
@@ -255,10 +220,8 @@ export default function Hero() {
       />
 
       {/* ---------------- hero ---------------- */}
-      {/* The opening holds still and fades as the visitor scrolls, while the
-          next section (Gather.tsx) comes up over it. */}
       <section ref={sectionRef} className={s.hero} aria-labelledby="hero-title">
-        <div className={s.stage} inert={heroGone}>
+        <div className={s.stage}>
           <div className={s.backdrop} aria-hidden="true">
             {/* Its first picture is behind it, in the CSS. Upright phones get
                 their own cut, framed on the people in each shot. */}

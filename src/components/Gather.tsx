@@ -2,12 +2,11 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { Chevron } from "./heroButton";
 import JoinOnline from "./JoinOnline";
-import LitTitle from "./LitTitle";
 import s from "./Gather.module.css";
 
 const { map } = site.contact;
 
-// Drawn on a 64 by 64 grid; each line draws itself in as its card appears.
+// Drawn on a 64 by 64 grid.
 const CHURCH = [
   "M4 58h56",
   "M32 4v11M28.5 8h7",
@@ -69,21 +68,20 @@ export default function Gather() {
       <div className={s.head}>
         <div>
           <p className={s.label}>Join Us</p>
-          <LitTitle
-            id="gather-title"
-            text="Sunday services and online wherever you are."
-          />
+          <h2 id="gather-title" className={s.title}>
+            Sunday services and online wherever you are.
+          </h2>
         </div>
         <Link href="/plan-your-visit" className={`ink ${s.visit}`}>
           Plan your visit <Chevron />
         </Link>
       </div>
-      <div className={s.ways} data-reveal-each="">
+      <div className={s.ways}>
         {ways.map(({ icon, title, text, live, href, action }) => (
           <article key={title} className={s.way}>
             <svg className={s.icon} viewBox="0 0 64 64" aria-hidden="true">
               {icon.map((d) => (
-                <path key={d} d={d} pathLength={1} />
+                <path key={d} d={d} />
               ))}
             </svg>
             <h3>{title}</h3>

@@ -8,7 +8,7 @@
   --unlit: #212121; /* a heading's letters before they light up */
   --unlit-soft: #9d9d9d;
   --label: #4f4f4f;
-  --glass: rgba(23, 23, 23, 0.7); /* the top bar, once scrolled */
+  --glass: rgba(23, 23, 23, 0.96); /* the top bar, once scrolled */
   --red: #b93a36;
   --red-bright: #e0504a;
   --f-serif: var(--font-reckless), Georgia, serif;
@@ -31,7 +31,7 @@
   --unlit: #b3a699;
   --unlit-soft: #94877b;
   --label: #4f453d;
-  --glass: rgba(246, 242, 238, 0.9);
+  --glass: rgba(246, 242, 238, 0.97);
   --shape: 0.55; /* the menu's faint cross */
   --fade: 0.14; /* how much each step from the menu's middle item fades */
   --mask: 16%; /* and where the list's ends start to */
@@ -251,7 +251,7 @@ html:has(main[data-theme="light"])::-webkit-scrollbar-thumb {
 }
 
 [data-revealing] {
-  animation: reveal-rise 1.1s cubic-bezier(0.19, 1, 0.22, 1)
+  animation: reveal-rise 0.6s cubic-bezier(0.19, 1, 0.22, 1)
     var(--reveal-wait, 0ms) backwards;
 }
 
@@ -261,19 +261,19 @@ html:has(main[data-theme="light"])::-webkit-scrollbar-thumb {
 
 [data-revealing="image"] {
   animation-name: reveal-image;
-  animation-duration: 1.4s;
+  animation-duration: 0.9s;
 }
 
 [data-revealing="grow"] {
   transform-origin: left;
   animation-name: reveal-grow;
-  animation-duration: 1.4s;
+  animation-duration: 0.8s;
 }
 
 @keyframes reveal-rise {
   from {
     opacity: 0;
-    translate: 0 4rem;
+    translate: 0 1.6rem;
   }
 }
 
