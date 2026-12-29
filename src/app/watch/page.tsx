@@ -105,24 +105,27 @@ export default async function Watch() {
           {others.length > 0 && <Sermons sermons={others} />}
 
           <section id="ways" className={s.ways} aria-labelledby="ways-title">
-            <h2 id="ways-title" className={s.title} data-reveal="">
-              Ways to join us
-            </h2>
+            <div data-reveal="">
+              <p className={s.label}>Ways to join us</p>
+              <h2 id="ways-title" className={s.title}>
+                Live. Any time. On the go.
+              </h2>
+            </div>
             <ul data-reveal-each="">
               {ways.map(({ title, text, action, href, image, alt }) => (
-                <li key={title} className={s.way}>
-                  <div className={s.photo}>
+                <li key={title}>
+                  <a href={href} {...newTab}>
                     <Image
                       src={image}
                       alt={alt}
                       fill
-                      sizes="(max-width: 767px) 92vw, 30vw"
+                      sizes="(max-width: 767px) 160vw, 45vw"
                     />
-                  </div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                  <a href={href} {...newTab}>
-                    {action} <Chevron />
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                    <span>
+                      {action} <Chevron />
+                    </span>
                   </a>
                 </li>
               ))}

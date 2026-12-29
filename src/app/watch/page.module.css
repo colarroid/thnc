@@ -9,6 +9,7 @@
 }
 
 .title {
+  text-wrap: balance;
   margin: 0;
   font-family: var(--f-serif);
   font-size: 6.4rem;
@@ -98,76 +99,98 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: 2.4rem;
-  margin: 6rem 0 0;
+  margin: 5rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-.way {
-  position: relative;
+/* Gold, dark enough to read on paper. */
+.ways .label {
+  margin-bottom: 1.8rem;
+  color: #8a5a1c;
 }
 
-.photo {
+/* The picture is the whole card, with the words at its foot. */
+.ways li a,
+.series li a {
   position: relative;
-  aspect-ratio: 8 / 9;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
   border-radius: 2.4rem;
   overflow: hidden;
-  background: #d8cec4;
+  background: #1a1410;
+  color: #fff;
 }
 
-.photo img,
-.series img {
+.ways li img,
+.series li img {
+  z-index: -2;
   object-fit: cover;
   transition: scale 1.2s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.way:hover .photo img,
+.ways li a:hover img,
 .series li a:hover img {
   scale: 1.04;
 }
 
-.way h3 {
-  margin: 2.8rem 0 1.2rem;
+.ways li a::before,
+.series li a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.ways svg,
+.series svg {
+  flex: none;
+  height: 0.7em;
+}
+
+.ways li a {
+  aspect-ratio: 4 / 5;
+  padding: 4rem;
+}
+
+.ways li a::before {
+  background: linear-gradient(
+    to top,
+    rgba(9, 9, 9, 0.9) 12%,
+    rgba(9, 9, 9, 0.62) 38%,
+    rgba(9, 9, 9, 0.05) 75%
+  );
+}
+
+.ways h3 {
+  margin: 0;
   font-family: var(--f-serif);
-  font-size: 3.8rem;
+  font-size: 4.8rem;
   font-weight: 400;
   line-height: 1.1;
 }
 
-.way p {
-  margin: 0;
-  font-size: max(1.9rem, 13px);
-  line-height: 1.55;
-  color: var(--txt-body);
+.ways li p {
+  max-width: 24em;
+  margin: 1.2rem 0 0;
+  font-size: max(1.8rem, 13px);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.85);
 }
 
-.way a {
-  display: inline-flex;
+.ways li span {
+  display: flex;
   align-items: center;
   column-gap: 0.7em;
-  margin-top: 1.4rem;
-  padding: 0.8rem 0;
-  font-size: max(1.8rem, 13px);
-  font-weight: 500;
+  margin-top: 2rem;
+  font-size: max(1.5rem, 12px);
+  font-weight: 600;
   line-height: 1.3;
-}
-
-/* The whole card is the link. */
-.way a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 2.4rem;
-}
-
-.way:hover a {
-  color: var(--red-bright);
-}
-
-.way svg,
-.series svg {
-  flex: none;
-  height: 0.7em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 /* ---------- series ---------- */
@@ -215,29 +238,11 @@
 }
 
 .series li a {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  height: 100%;
   aspect-ratio: 1;
   padding: 3rem;
-  border-radius: 2.4rem;
-  overflow: hidden;
-  background: #1a1410;
-  color: #fff;
-}
-
-.series li img {
-  z-index: -2;
 }
 
 .series li a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
   background: linear-gradient(
     to top,
     rgba(9, 9, 9, 0.88),
@@ -293,8 +298,26 @@
     margin-top: 4.4rem;
   }
 
-  .way h3 {
-    font-size: 3rem;
+  .ways ul {
+    column-gap: 1.6rem;
+  }
+
+  .ways li a {
+    aspect-ratio: 3 / 5;
+    padding: 2.4rem;
+  }
+
+  .ways h3 {
+    font-size: 3.2rem;
+  }
+
+  .ways li p {
+    font-size: 1.5rem;
+  }
+
+  .ways li span {
+    font-size: 1.2rem;
+    letter-spacing: 0.06em;
   }
 
   .series ul {
@@ -351,21 +374,24 @@
 
   .ways ul {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 4.4rem;
+    row-gap: 1.6rem;
     margin-top: 3.6rem;
   }
 
-  .photo {
-    aspect-ratio: 5 / 4;
+  .ways li a {
+    aspect-ratio: 4 / 5;
     border-radius: 1.2rem;
   }
 
-  .way h3 {
-    margin-block: 2rem 0.8rem;
+  .ways h3 {
+    font-size: 3.4rem;
   }
 
-  .way p,
-  .way a,
+  .ways li span {
+    font-size: 1.3rem;
+  }
+
+  .ways li p,
   .head p {
     font-size: 1.6rem;
   }
@@ -400,8 +426,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo img,
-  .series img {
+  .ways li img,
+  .series li img {
     transition: none;
   }
 }

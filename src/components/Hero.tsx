@@ -292,14 +292,12 @@ export default function Hero() {
               </span>
             </p>
             <div className={s.buttons}>
-              <a
+              <Link
                 className={`ink ${s.button} ${s.solid}`}
-                href={site.contact.map}
-                target="_blank"
-                rel="noopener"
+                href="/plan-your-visit"
               >
                 Join in Person <Chevron />
-              </a>
+              </Link>
               <Link className={`ink ${s.button}`} href={site.joinOnline}>
                 Watch Now <Chevron />
               </Link>
