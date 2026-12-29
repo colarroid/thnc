@@ -55,7 +55,7 @@ const REGROW_MS = 5000;
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
- * "/ Who we are": a large serif statement whose letters light up, one after
+ * "Who we are": a large serif statement whose letters light up, one after
  * another, as it is scrolled up the screen; the church's mission, a link and a
  * picture; then the theme of the year, which the film (when there is one)
  * covers as it opens from a small frame to the full width.
@@ -139,7 +139,7 @@ export default function Intro() {
           <div ref={holdRef} className={s.hold}>
             <div>
               <p className={s.label} data-reveal="fade">
-                / Who we are
+                Who we are
               </p>
               <h2 id="intro-title" className={s.title} aria-label={TITLE}>
                 {letters.map((word, w) => (

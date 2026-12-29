@@ -38,7 +38,7 @@ export default function PromiseOfTheYear() {
 
         <section className={s.word} aria-labelledby="word-title">
           <h2 id="word-title" className={s.label} data-reveal="">
-            / The word for {year}
+            The word for {year}
           </h2>
           <div className={s.verses} data-reveal-each="">
             {scriptures.map((v) => (
