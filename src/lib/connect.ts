@@ -28,4 +28,20 @@ export const teams = [
     name: "Hope Ops",
     text: "Works behind the scenes, so that everything runs well.",
   },
+  {
+    name: "Media",
+    text: "Captures our services in photos and video, for everyone who joins us online.",
+  },
+  {
+    name: "Sound & Technical",
+    text: "Runs the sound, screens and equipment, so that everyone can hear and take part.",
+  },
+  {
+    name: "Events",
+    text: "Plans and hosts the church’s events, from the first idea to the day itself.",
+  },
+  {
+    name: "Social Media",
+    text: "Shares the life and message of the church online through the week.",
+  },
 ] as const;

@@ -30,6 +30,20 @@
   margin-top: 0.8rem;
 }
 
+/* As "Tell us about you", beside or over it (the page's .label). */
+.kind legend {
+  font-size: max(1.5rem, 12px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a5a22;
+}
+
+.kind > div {
+  margin-top: 2rem;
+}
+
 .choice label {
   position: relative;
   cursor: pointer;

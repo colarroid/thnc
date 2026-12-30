@@ -126,10 +126,15 @@ export default async function GetInvolved() {
                 Use your gifts on a team.
               </h2>
               <ul className={s.list} data-reveal-each="">
-                {teams.map(({ name, text }) => (
+                {/* One name between them: opening one closes the last. */}
+                {teams.map(({ name, text }, i) => (
                   <li key={name}>
-                    <h3>{name}</h3>
-                    <p className={s.text}>{text}</p>
+                    <details name="team" open={i === 0}>
+                      <summary>
+                        <h3>{name}</h3>
+                      </summary>
+                      <p className={s.text}>{text}</p>
+                    </details>
                   </li>
                 ))}
               </ul>

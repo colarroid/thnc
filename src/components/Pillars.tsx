@@ -57,6 +57,8 @@ export default function Pillars() {
               } as CSSProperties
             }
           >
+            {/* In the first row, so the columns above still meet its line. */}
+            {i === 0 && <p className={s.expect}>What to expect</p>}
             <Link href={href} className={s.name}>
               {name}
             </Link>

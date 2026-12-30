@@ -144,12 +144,84 @@
 }
 
 .list li {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: baseline;
-  column-gap: 3rem;
-  padding: 2.2rem 0;
   border-top: 1px solid var(--line);
+}
+
+/* Each row opens on what the team does. */
+.list details {
+  interpolate-size: allow-keywords;
+}
+
+.list summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.2rem 0;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.list summary::-webkit-details-marker {
+  display: none;
+}
+
+.list summary:hover {
+  color: #d40027;
+}
+
+.list summary:focus-visible {
+  outline: 2px solid #a14a12;
+  outline-offset: 3px;
+}
+
+/* A plus; its upright turns down flat when open. */
+.list summary::after {
+  content: "";
+  flex: none;
+  width: max(1.8rem, 14px);
+  height: max(1.8rem, 14px);
+  background:
+    linear-gradient(currentcolor, currentcolor) center / 100% 1.5px no-repeat,
+    linear-gradient(currentcolor, currentcolor) center / 1.5px 100% no-repeat;
+  transition:
+    background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    rotate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.list details[open] summary::after {
+  background-size:
+    100% 1.5px,
+    1.5px 0;
+  rotate: 180deg;
+}
+
+.list details::details-content {
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    height 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s,
+    content-visibility 0.5s allow-discrete;
+}
+
+.list details[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+
+.list details p {
+  max-width: 34em;
+  padding: 0 5rem 2.8rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list details::details-content,
+  .list summary::after {
+    transition: none;
+  }
 }
 
 .list h3 {
@@ -251,11 +323,6 @@
 
   .picture {
     min-height: 0;
-  }
-
-  .list li {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.6rem;
   }
 
   .list h3 {
