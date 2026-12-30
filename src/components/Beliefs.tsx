@@ -7,7 +7,7 @@ import s from "./Beliefs.module.css";
 
 // A picture for each belief, in their order. `at` keeps the people in sight.
 const pictures = [
-  { image: "beliefs/embrace", at: "55% 50%" },
+  { image: "beliefs/conversation", at: "12% 80%" },
   { image: "connect/praise", at: "78% 50%" },
   { image: "beliefs/teaching", at: "25% 50%" },
   { image: "beliefs/worship", at: "58% 50%" },

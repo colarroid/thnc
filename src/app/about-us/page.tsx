@@ -34,8 +34,8 @@ const parts = [
   { id: "story", name: "Story" },
   { id: "how", name: "How" },
   { id: "beliefs", name: "Beliefs" },
-  { id: "cornerstones", name: "Cornerstones" },
   { id: "values", name: "Core values" },
+  { id: "cornerstones", name: "Cornerstones" },
   { id: "leaders", name: "Leaders" },
 ];
 
@@ -77,11 +77,11 @@ export default function About() {
             </p>
             <div className={s.photo} data-reveal="image">
               <Image
-                src="/images/about.webp"
-                alt="Pastor ImisiOluwa Owolabi preaching to a full hall at Hope Nation"
+                src="/images/about-panel.webp"
+                alt="Six people laughing together in a conversation on stage at Hope Nation"
                 fill
                 quality={90}
-                sizes="(max-width: 767px) 160vw, 100vw"
+                sizes="100vw"
               />
             </div>
             <div className={s.pair} data-reveal-each="">
@@ -166,8 +166,32 @@ export default function About() {
           </section>
 
           <section
-            id="cornerstones"
+            id="values"
             className={`${s.section} ${s.ruled}`}
+            aria-labelledby="values-title"
+          >
+            <div className={s.values}>
+              {/* The title takes the first places, so the thirteen values
+                  fill the rest without a gap. */}
+              <div className={s.valuesHead}>
+                <p className={g.label}>Core values</p>
+                <h2 id="values-title" className={g.title}>
+                  What matters to us.
+                </h2>
+              </div>
+              {values.map(({ title, text, verse }) => (
+                <div key={title} className={s.value} data-reveal="fade">
+                  <h3>{title}</h3>
+                  <p className={g.text}>{text}</p>
+                  <p className={s.verse}>{whole(verse)}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section
+            id="cornerstones"
+            className={`${s.section} ${s.sand}`}
             aria-labelledby="cornerstones-title"
           >
             <div className={s.narrow}>
@@ -187,30 +211,6 @@ export default function About() {
                   </li>
                 ))}
               </ol>
-            </div>
-          </section>
-
-          <section
-            id="values"
-            className={`${s.section} ${s.sand}`}
-            aria-labelledby="values-title"
-          >
-            <div className={s.values}>
-              {/* The title takes the first places, so the thirteen values
-                  fill the rest without a gap. */}
-              <div className={s.valuesHead}>
-                <p className={g.label}>Core values</p>
-                <h2 id="values-title" className={g.title}>
-                  What matters to us.
-                </h2>
-              </div>
-              {values.map(({ title, text, verse }) => (
-                <div key={title} className={s.value} data-reveal="fade">
-                  <h3>{title}</h3>
-                  <p className={g.text}>{text}</p>
-                  <p className={s.verse}>{whole(verse)}</p>
-                </div>
-              ))}
             </div>
           </section>
 

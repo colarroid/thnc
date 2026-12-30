@@ -48,7 +48,7 @@
 
 .photo img {
   object-fit: cover;
-  object-position: 42% 0;
+  object-position: 50% 0;
 }
 
 .pair {
@@ -556,8 +556,9 @@
     font-size: 4rem;
   }
 
+  /* The whole photo, so that no one at the ends is cut off. */
   .photo {
-    aspect-ratio: 5 / 4;
+    aspect-ratio: 3 / 2;
   }
 
   .pair,
