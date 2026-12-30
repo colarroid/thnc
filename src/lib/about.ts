@@ -238,7 +238,7 @@ export const values: { name: string; values: Verse[] }[] = [
         verse: "Psalm 68:6, Ephesians 5:21–33",
       },
       {
-        title: "Honor",
+        title: "Honour",
         text: "We value every person, gift, and grace with Christlike humility and respect.",
         verse: "Romans 12:10, 1 Peter 2:17",
       },
