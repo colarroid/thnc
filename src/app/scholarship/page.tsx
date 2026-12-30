@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Anton, Manrope } from "next/font/google";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import Words from "@/components/Words";
 import Footer from "@/components/Footer";
 import SchIcon, { type IconName } from "@/components/SchIcon";
 import ScholarshipChecker, {
@@ -547,8 +548,8 @@ export default function Scholarship() {
             <div className="sch-wrap">
               <div className="sch-faq-head" data-reveal-each="">
                 <p className="sch-pill">FAQ</p>
-                <h2 className="sch-h2" id="faq-title">
-                  Frequently asked questions
+                <h2 className="sch-h2" id="faq-title" data-reveal="lines">
+                  <Words>Frequently asked questions</Words>
                 </h2>
                 <p className="sch-faq-head__lead">
                   Everything students ask before applying. Can’t find your
@@ -618,9 +619,11 @@ function Title({
       <h2
         className="sch-h2"
         id={`${id}-title`}
-        data-reveal={reveal ? "" : undefined}
+        data-reveal={
+          typeof children === "string" ? "lines" : reveal ? "" : undefined
+        }
       >
-        {children}
+        {typeof children === "string" ? <Words>{children}</Words> : children}
       </h2>
     </>
   );

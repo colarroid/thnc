@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Chevron } from "@/components/heroButton";
+import Words from "@/components/Words";
 import { serving } from "@/lib/connect";
 import s from "./page.module.css";
 
@@ -15,25 +16,67 @@ const everyone: Photo = {
   at: "57% 40%",
 };
 
-const photos: Record<string, Photo | undefined> = {
-  Childcare: {
-    src: "/images/connect/child-care.webp",
-    alt: "A teacher with the children at Hope Nation, one of them with his arms in the air",
-    at: "62% 50%",
-  },
-  "Creative and Media": {
-    src: "/images/connect/media.webp",
-    alt: "A member of the media team filming a service at Hope Nation",
-    at: "48% 30%",
-  },
+const photos: Record<string, Photo[] | undefined> = {
+  Hospitality: [
+    {
+      src: "/images/connect/hospitality.webp",
+      alt: "Four members of the hospitality team at Hope Nation, in black jackets and pink",
+      at: "50% 40%",
+    },
+  ],
+  "Creative and Media": [
+    {
+      src: "/images/connect/sound-desk.webp",
+      alt: "The media team at the sound desk during a service at Hope Nation",
+      at: "24% 50%",
+    },
+    {
+      src: "/images/connect/social-media.webp",
+      alt: "A member of the social media team filming a service on her phone",
+      at: "36% 50%",
+    },
+  ],
+  Discipleship: [
+    {
+      src: "/images/connect/discipleship.webp",
+      alt: "Members of Hope Nation talking together in a small group",
+      at: "85% 50%",
+    },
+  ],
+  Childcare: [
+    {
+      src: "/images/connect/child-care.webp",
+      alt: "A teacher with the children at Hope Nation, one of them with his arms in the air",
+      at: "62% 50%",
+    },
+  ],
+  Administration: [
+    {
+      src: "/images/connect/administration.webp",
+      alt: "A member of the administration team helping a woman sign in at Hope Nation",
+      at: "42% 50%",
+    },
+  ],
 };
-const shown = [everyone, ...Object.values(photos).filter((p) => p != null)];
+const shown = [everyone, ...Object.values(photos).flatMap((own) => own ?? [])];
+
+/** How long each photo stays, in a department with more than one. */
+const EACH_MS = 5000;
 
 /** The departments, each opening on what it does and its teams, beside a photo of the one that
-    is open. On phones a department's own photo opens with it instead. */
+    is open. On phones a department's own photos open with it instead. */
 export default function TeamList() {
   const [open, setOpen] = useState(serving[0].name);
-  const photo = photos[open] ?? everyone;
+  const own = photos[open] ?? [everyone];
+  const [turn, setTurn] = useState(0);
+  const photo = own[turn % own.length];
+
+  useEffect(() => {
+    if (own.length < 2) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => setTurn((n) => n + 1), EACH_MS);
+    return () => clearInterval(timer);
+  }, [own.length]);
 
   return (
     <section className={s.teams} aria-labelledby="teams-title">
@@ -56,20 +99,25 @@ export default function TeamList() {
         ))}
       </div>
       <div>
-        <p className={s.label}>Serve</p>
-        <h2 id="teams-title" className={s.title}>
-          Use your gifts in a team.
+        <p className={s.label} data-reveal="">
+          Serve
+        </p>
+        <h2 id="teams-title" className={s.title} data-reveal="lines">
+          <Words>{"Use your gifts in a team."}</Words>
         </h2>
         <ul className={s.list} data-reveal-each="">
           {/* One name between them: opening one closes the last. */}
           {serving.map(({ name, teams, text }, i) => {
-            const own = photos[name];
             return (
               <li key={name}>
                 <details
                   name="team"
                   open={i === 0}
-                  onToggle={(e) => e.currentTarget.open && setOpen(name)}
+                  onToggle={(e) => {
+                    if (!e.currentTarget.open) return;
+                    setOpen(name);
+                    setTurn(0);
+                  }}
                 >
                   <summary>
                     <h3>{name}</h3>
@@ -82,11 +130,17 @@ export default function TeamList() {
                       ))}
                     </ul>
                   )}
-                  {own && (
-                    <div className={s.own}>
-                      <Image src={own.src} alt={own.alt} fill sizes="92vw" />
+                  {photos[name]?.map(({ src, alt, at }) => (
+                    <div key={src} className={s.own}>
+                      <Image
+                        src={src}
+                        alt={alt}
+                        fill
+                        sizes="130vw"
+                        style={{ objectPosition: at }}
+                      />
                     </div>
-                  )}
+                  ))}
                 </details>
               </li>
             );

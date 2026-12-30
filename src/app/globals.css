@@ -276,6 +276,33 @@ html:has(main[data-theme="light"])::-webkit-scrollbar-thumb {
   animation-duration: 0.8s;
 }
 
+/* Large text: each line rises from behind the edge under it, its words (see
+   Words.tsx) moving together. Boxes only until it is in. */
+:is([data-unseen], [data-revealing]) > [data-word] {
+  display: inline-block;
+}
+
+[data-revealing="lines"] {
+  animation: none;
+}
+
+[data-revealing="lines"] > [data-word] {
+  animation: reveal-line 1s cubic-bezier(0.19, 1, 0.22, 1) var(--line-wait, 0ms)
+    backwards;
+}
+
+/* The edge stays where it is, a little under the letters, as they rise. */
+@keyframes reveal-line {
+  from {
+    translate: 0 120%;
+    clip-path: inset(-20% -20% 100%);
+  }
+  to {
+    translate: 0;
+    clip-path: inset(-20% -20% -20%);
+  }
+}
+
 @keyframes reveal-rise {
   from {
     opacity: 0;

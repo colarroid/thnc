@@ -1,304 +1,491 @@
-/* ---------- full-screen request: warm paper over the whole page ---------- */
-.locked {
-  overflow: hidden;
-}
-
 .modal {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  max-width: none;
-  height: 100%;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  background: #f6f2ee;
-  color: #1a1410;
+  --wide: 116rem;
 }
 
-.modal[open] {
-  animation: open 0.6s cubic-bezier(0.22, 0.8, 0.24, 1);
+/* The year's picture on one side, the step on the other. */
+.inner {
+  display: grid;
+  grid-template-columns: 6fr 7fr;
+  min-height: min(72rem, 100dvh - 4rem);
 }
 
-@keyframes open {
+.art {
+  position: relative;
+  overflow: hidden;
+  background: #35608a;
+}
+
+.art img {
+  object-fit: cover;
+  /* Large enough to leave the flyer's verses, at its foot, out of view. */
+  scale: 1.1;
+  transform-origin: 50% 0;
+  animation: settle 1.6s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+@keyframes settle {
   from {
-    translate: 0 100%;
+    scale: 1.24;
   }
 }
 
-.close {
-  position: fixed;
-  top: 2.4rem;
-  right: var(--edge);
-  z-index: 1;
-  padding: 1.2rem 0 1.2rem 2rem;
-  background: #f6f2ee;
-  font-size: 1.8rem;
-  line-height: 1.2;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.inner {
-  display: grid;
-  grid-template-columns: minmax(0, 96rem);
-  justify-content: center;
-  row-gap: 5.6rem;
-  min-height: 100%;
-  align-content: safe center;
-  margin: 0 auto;
-  padding: 12rem var(--edge) 10rem;
-}
-
-/* The hero title, in the same face and sizes. */
-.title {
-  margin: 0;
-  font-family: var(--font-schabo), "Arial Narrow", sans-serif;
-  font-size: 14rem;
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.note {
-  margin: 2.4rem 0 0;
-  font-size: 2rem;
-  line-height: 1.6;
-  color: #5b514a;
-}
-
-.fieldLabel {
-  display: block;
-  font-size: 1.8rem;
-  line-height: 1.4;
-}
-
-.row {
+.step {
   display: flex;
-  margin-top: 1.4rem;
-}
-
-/* Two boxes side by side, for someone else. */
-.pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.4rem;
-}
-
-.pair .input {
-  width: 100%;
-  margin-top: 1.4rem;
-}
-
-.send {
-  margin-top: 2.4rem;
-}
-
-.input {
-  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   min-width: 0;
-  padding: 1.8rem 2rem;
-  border: 1px solid #8c7f75;
-  border-radius: 0;
-  background: #fff;
-  color: inherit;
-  font: inherit;
-  font-size: 2rem;
-  line-height: 1.2;
+  padding: 9rem 7rem 7rem;
+  animation: rise 0.6s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-/* Browsers paint their own ground behind filled-in details: held back. */
-.input:-webkit-autofill {
-  -webkit-text-fill-color: #1a1410;
-  transition: background-color 99999s;
-}
-
-.input[aria-invalid="true"] {
-  border-color: var(--red);
-}
-
-.button {
-  --fill: #d40027;
-  --on-fill: #fff;
-  flex: 0 0 auto;
-  padding: 1.9rem 3rem;
-  background: #1a1410;
-  color: #fff;
-  font-size: 1.8rem;
-  line-height: 1.2;
-}
-
-.button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.modal :focus-visible {
-  outline-color: #a14a12;
-}
-
-.hint,
-.error {
-  min-height: 1.5em;
-  margin: 1.4rem 0 0;
-  max-width: 60rem;
-  font-size: 1.7rem;
-  line-height: 1.5;
-  color: #5b514a;
-}
-
-.error {
-  color: #a32a26;
-}
-
-/* ---------- a promise ---------- */
-.card {
-  margin-bottom: 2.4rem;
-  padding: 4rem;
-  background: #f6c66b;
-  animation: rise 0.8s cubic-bezier(0.22, 0.8, 0.24, 1);
-}
-
-.card:focus {
+.step:focus {
   outline: none;
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    translate: 0 2.4rem;
+    translate: 0 1.6rem;
   }
 }
 
-.cardHead {
+.title {
   margin: 0;
-  font-size: 1.8rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere; /* long email addresses */
-}
-
-.card blockquote {
-  margin: 3.2rem 0 4rem;
   font-family: var(--f-serif);
-  font-size: 4rem;
-  line-height: 1.25;
+  font-size: 5.8rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
-.card blockquote:first-child {
-  margin-top: 0;
+.note {
+  max-width: 22em;
+  margin: 2rem 0 0;
+  font-size: max(2rem, 15px);
+  line-height: 1.5;
+  color: #5b514a;
 }
 
-.card blockquote.long {
-  font-size: 2.8rem;
-  line-height: 1.35;
-}
-
-.cardFoot {
+/* ---------- the forms ---------- */
+.form {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  column-gap: 2rem;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 4.8rem;
 }
 
-.cardFoot p {
-  margin: 0;
-  font-family: var(--f-serif);
-  font-size: 2.6rem;
+.form label {
+  margin-bottom: 1rem;
+  font-size: max(1.7rem, 14px);
+  font-weight: 500;
+  line-height: 1.4;
 }
 
-.copy {
-  padding: 0.8rem 0;
-  font-size: 1.8rem;
+.form input + label {
+  margin-top: 2.4rem;
+}
+
+.form input {
+  width: 100%;
+  padding: 1.9rem 2rem;
+  border: 1px solid #b3a69b;
+  border-radius: 1rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  /* Under 16px, iPhones zoom in on the box. */
+  font-size: max(2rem, 16px);
+  line-height: 1.2;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: #1a1410;
+  box-shadow: 0 0 0 1px #1a1410;
+}
+
+.form input[aria-invalid="true"] {
+  border-color: #d40027;
+}
+
+.form input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 1px #d40027;
+}
+
+/* Browsers paint their own ground behind filled-in details: held back. */
+.form input:-webkit-autofill {
+  -webkit-text-fill-color: #1a1410;
+  transition: background-color 99999s;
+}
+
+.hint,
+.error {
+  margin: 1.2rem 0 0;
+  font-size: max(1.6rem, 13px);
+  line-height: 1.5;
+  color: #5b514a;
+  text-wrap: pretty;
+}
+
+.error {
+  color: #a3001e;
+}
+
+.button {
+  --fill: #d40027;
+  --on-fill: #fff;
+  padding: 2rem 3rem;
+  border: 1px solid #1a1410;
+  background: #1a1410;
+  color: #fff;
+  font-size: max(1.8rem, 15px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.form .button {
+  width: 100%;
+  margin-top: 2.8rem;
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+/* While it is asked for. */
+.button[data-pending] {
+  animation: breathe 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.55;
+  }
+}
+
+.outline {
+  background: transparent;
+  color: #1a1410;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.7em;
+  padding: 1rem 0;
+  font-size: max(1.8rem, 15px);
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.link:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
-.someone {
-  margin-top: 6rem;
-  padding-top: 5rem;
+.link svg {
+  flex: none;
+  height: 0.72em;
+}
+
+.back svg {
+  rotate: 180deg;
+}
+
+.step > .back {
+  margin: -2rem 0 1.6rem;
+}
+
+.title:focus {
+  outline: none;
+}
+
+/* ---------- all of them ---------- */
+.all {
+  width: 100%;
+  max-height: 44dvh;
+  margin: 3.2rem 0 2.8rem;
+  padding: 0;
+  overflow-y: auto;
+  border-bottom: 1px solid #d3c9c0;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.all li {
   border-top: 1px solid #d3c9c0;
 }
 
-.subtitle {
-  margin: 0 0 2.4rem;
-  font-family: var(--f-serif);
-  font-size: 3.6rem;
+.all button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 2rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 1.6rem 1rem 1.6rem 0;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    padding-left 0.3s;
+}
+
+.all button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .all button:hover {
+    padding-left: 1rem;
+    background: rgb(246 198 107 / 0.35);
+  }
+}
+
+.who {
+  font-size: max(1.7rem, 14px);
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.who small {
+  display: block;
+  font-size: max(1.5rem, 12px);
   font-weight: 400;
-  line-height: 1.1;
+  color: #5b514a;
+}
+
+.which {
+  font-family: var(--f-serif);
+  font-size: max(1.9rem, 15px);
+  line-height: 1.3;
+  font-variant-numeric: lining-nums;
+}
+
+/* How it begins. */
+.start {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  font-size: max(1.6rem, 13px);
+  line-height: 1.5;
+  color: #5b514a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- a promise ---------- */
+.given {
+  background: #f6c66b;
+}
+
+.cardHead {
+  max-width: 20em;
+  margin: 0 5rem 0 0;
+  font: inherit;
+  font-size: max(1.8rem, 15px);
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere; /* long email addresses */
+}
+
+.given blockquote {
+  margin: 2.8rem 0;
+  font-family: var(--f-serif);
+  font-size: 4.4rem;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+/* The longer the verse, the smaller. */
+.given blockquote[data-long="1"] {
+  font-size: 3.4rem;
+  line-height: 1.24;
+}
+
+.given blockquote[data-long="2"] {
+  font-size: 2.8rem;
+  line-height: 1.3;
+}
+
+.given blockquote[data-long="3"] {
+  font-size: 2.3rem;
+  line-height: 1.4;
+}
+
+.given blockquote span span {
+  animation: word 0.7s calc(0.25s + var(--wait)) both;
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+  }
+}
+
+.reference {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 2.8rem;
+  line-height: 1.3;
+  font-variant-numeric: lining-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 4.4rem;
+}
+
+.onward {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 3rem;
+  width: 100%;
+  margin-top: 3.2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgb(26 20 16 / 0.22);
 }
 
 @media (max-width: 991px) {
   .inner {
-    grid-template-columns: minmax(0, 1fr);
-    align-content: start;
-    row-gap: 5rem;
-    min-height: 0;
-    padding-block: 11rem 8rem;
+    grid-template-columns: 4fr 7fr;
+    min-height: 60rem;
+  }
+
+  .step {
+    padding: 8rem 4rem 5rem;
   }
 
   .title {
-    font-size: 8rem;
+    font-size: 4.8rem;
   }
 
-  .note {
-    margin-top: 1.6rem;
+  .form {
+    margin-top: 3.6rem;
+  }
+
+  .given blockquote {
+    font-size: 3.4rem;
+  }
+
+  .given blockquote[data-long="1"] {
+    font-size: 2.8rem;
+  }
+
+  .given blockquote[data-long="2"] {
+    font-size: 2.4rem;
+  }
+
+  .given blockquote[data-long="3"] {
+    font-size: 2rem;
   }
 }
 
+/* Phones: a strip of the picture over the step. */
 @media (max-width: 767px) {
-  .title {
-    font-size: 5.2rem;
-  }
-
-  .note,
-  .close,
-  .input,
-  .button,
-  .fieldLabel,
-  .copy,
-  .cardHead {
-    font-size: 1.7rem;
-  }
-
-  .hint,
-  .error {
-    font-size: 1.6rem;
-  }
-
-  .row {
-    flex-direction: column;
-    row-gap: 1.2rem;
-  }
-
-  .pair {
+  .inner {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 16rem auto;
+    min-height: 0;
   }
 
-  .button {
+  .art img {
+    object-position: 50% 17%;
+    scale: 1;
+  }
+
+  .step {
+    justify-content: flex-start;
+    padding: 2.8rem var(--edge) 3.2rem;
+  }
+
+  .step > .back {
+    margin: -1.2rem 0 0.8rem;
+  }
+
+  .title {
+    font-size: 3.6rem;
+  }
+
+  /* The sheet itself scrolls. */
+  .all {
+    max-height: none;
+    margin: 2rem 0;
+  }
+
+  .step > .button {
     width: 100%;
   }
 
-  .card {
-    padding: 2.6rem 2.2rem;
+  .note {
+    margin-top: 1.2rem;
+    font-size: 1.6rem;
   }
 
-  .card blockquote {
-    margin: 2.4rem 0 2.8rem;
+  .form {
+    margin-top: 2.6rem;
+  }
+
+  .form .button {
+    margin-top: 2rem;
+  }
+
+  .cardHead {
+    margin-right: 0;
+  }
+
+  .given blockquote {
+    margin: 1.8rem 0;
     font-size: 2.8rem;
   }
 
-  .card blockquote.long {
-    font-size: 2.2rem;
+  .given blockquote[data-long="1"] {
+    font-size: 2.4rem;
   }
 
-  .cardFoot p {
+  .given blockquote[data-long="2"] {
     font-size: 2.1rem;
   }
 
-  .subtitle {
-    font-size: 2.8rem;
+  .given blockquote[data-long="3"] {
+    font-size: 1.8rem;
+  }
+
+  .reference {
+    font-size: 2.2rem;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-top: 2.8rem;
+  }
+
+  .actions .button {
+    padding-inline: 1rem;
+  }
+
+  .onward {
+    margin-top: 2.4rem;
+    padding-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art img,
+  .step,
+  .button[data-pending],
+  .given blockquote span span {
+    animation: none;
   }
 }

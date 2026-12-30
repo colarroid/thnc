@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { Chevron } from "./heroButton";
 import Pillars from "./Pillars";
+import Words from "./Words";
 import s from "./Gather.module.css";
 
 const { map } = site.contact;
@@ -66,9 +67,15 @@ export default function Gather() {
     <section className={s.gather} aria-labelledby="gather-title">
       <div className={s.head}>
         <div>
-          <p className={s.label}>Join Us</p>
-          <h2 id="gather-title" className={s.title}>
-            There’s a place for you at Hope&nbsp;Nation, in person or online.
+          <p className={s.label} data-reveal="">
+            Join Us
+          </p>
+          <h2 id="gather-title" className={s.title} data-reveal="lines">
+            <Words>
+              {
+                "There’s a place for you at Hope\u00a0Nation, in person or online."
+              }
+            </Words>
           </h2>
         </div>
         <Link href="/plan-your-visit" className={`ink ${s.visit}`}>

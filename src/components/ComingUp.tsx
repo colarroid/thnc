@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getComing } from "@/lib/eventStore";
 import EventCards from "./EventCard";
 import { Chevron } from "./heroButton";
+import Words from "./Words";
 import s from "./ComingUp.module.css";
 
 /** The home page's next events; nothing while there are none. */
@@ -12,9 +13,11 @@ export default async function ComingUp() {
     <section className={s.coming} aria-labelledby="coming-up-title">
       <div className={s.head}>
         <div>
-          <p className={s.label}>Events</p>
-          <h2 id="coming-up-title" className={s.title}>
-            What’s Coming Up
+          <p className={s.label} data-reveal="">
+            Events
+          </p>
+          <h2 id="coming-up-title" className={s.title} data-reveal="lines">
+            <Words>{"What’s Coming Up"}</Words>
           </h2>
         </div>
         <Link href="/events" className={`ink ${s.all}`}>

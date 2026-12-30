@@ -13,6 +13,7 @@ import {
 import AddToCalendar from "./AddToCalendar";
 import { EventPicture } from "./EventCard";
 import { Chevron } from "./heroButton";
+import Modal from "./Modal";
 import s from "./EventDialog.module.css";
 
 /** One event, over the page, while there is one. */
@@ -28,7 +29,6 @@ export default function EventDialog({
   onClose: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const close = () => dialogRef.current?.close();
 
   useEffect(() => {
     if (picked && !dialogRef.current?.open) dialogRef.current?.showModal();
@@ -44,14 +44,11 @@ export default function EventDialog({
         label.includes(picked.title),
     );
 
-  // showModal keeps the keyboard inside, closes on Escape, and hands the focus
-  // back. A click outside the card closes it too.
   return (
-    <dialog
+    <Modal
       ref={dialogRef}
+      title="event-title"
       className={s.modal}
-      aria-labelledby="event-title"
-      onClick={(e) => e.target === e.currentTarget && close()}
       onClose={onClose}
     >
       {picked && (
@@ -70,21 +67,26 @@ export default function EventDialog({
             sizes="(max-width: 767px) 90vw, 32vw"
           />
           <div className={s.details}>
-            <div className={s.top}>
-              <p>
-                <i />
-                {departments[picked.department].name}
-              </p>
-              <button type="button" onClick={close}>
-                Close
-              </button>
-            </div>
-            <h2 id="event-title">{picked.title}</h2>
-            <p className={s.when}>
-              {sayWhen(picked)}
-              {picked.until && ` to ${sayTime(picked.until)}`}
+            <p className={s.top}>
+              <i />
+              {departments[picked.department].name}
             </p>
-            {picked.place && <p>{picked.place}</p>}
+            <h2 id="event-title">{picked.title}</h2>
+            <dl>
+              <div>
+                <dt>When</dt>
+                <dd>
+                  {sayWhen(picked)}
+                  {picked.until && ` to ${sayTime(picked.until)}`}
+                </dd>
+              </div>
+              {picked.place && (
+                <div>
+                  <dt>Where</dt>
+                  <dd>{picked.place}</dd>
+                </div>
+              )}
+            </dl>
             {picked.note && <p>{picked.note}</p>}
             {picked.leaders && <p>For leaders and workers.</p>}
             {picked.tentative && !picked.note && (
@@ -120,6 +122,6 @@ export default function EventDialog({
           </div>
         </div>
       )}
-    </dialog>
+    </Modal>
   );
 }

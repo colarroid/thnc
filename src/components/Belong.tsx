@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Chevron } from "./heroButton";
+import Words from "./Words";
 import s from "./Belong.module.css";
 
 // The church at worship, most of it at the seventh anniversary. `at` keeps the
@@ -72,10 +73,12 @@ export default function Belong() {
 
       <div className={s.card} data-reveal-each="">
         <p className={s.label}>Get connected</p>
-        <h2 id="belong-title">You were never meant to do life alone.</h2>
+        <h2 id="belong-title" data-reveal="lines">
+          <Words>You were never meant to do life alone.</Words>
+        </h2>
         <p>
-          Find your people in one of our groups, or use your gifts on a serving
-          team.
+          Find your people in one of our groups, or use your gifts in serving on
+          a team.
         </p>
         <div className={s.buttons}>
           <Link

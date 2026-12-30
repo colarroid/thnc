@@ -3,17 +3,18 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import Words from "./Words";
 import s from "./Beliefs.module.css";
 
 // A picture for each belief, in their order. `at` keeps the people in sight.
 const pictures = [
   { image: "beliefs/conversation", at: "12% 80%" },
-  { image: "connect/praise", at: "78% 50%" },
-  { image: "beliefs/teaching", at: "25% 50%" },
-  { image: "beliefs/worship", at: "58% 50%" },
-  { image: "beliefs/praying", at: "48% 50%" },
+  { image: "beliefs/jesus-christ", at: "40% 16%" },
+  { image: "beliefs/the-bible", at: "40% 14%" },
+  { image: "beliefs/the-resurrection", at: "50% 14%" },
+  { image: "beliefs/sanctification", at: "30% 18%" },
   { image: "beliefs/baptism", at: "46% 50%" },
-  { image: "beliefs/sharing", at: "48% 50%" },
+  { image: "beliefs/gifts-of-the-spirit", at: "50% 50%" },
   { image: "beliefs/preaching", at: "48% 50%" },
 ];
 
@@ -94,7 +95,9 @@ export default function Beliefs({
 
       <div>
         <div className={s.head}>
-          <p className={s.label}>{label}</p>
+          <p className={s.label} data-reveal="">
+            {label}
+          </p>
           <button
             type="button"
             className={s.pause}
@@ -112,8 +115,8 @@ export default function Beliefs({
             </svg>
           </button>
         </div>
-        <h2 id="beliefs-title" className={s.title}>
-          {title}
+        <h2 id="beliefs-title" className={s.title} data-reveal="lines">
+          <Words>{title}</Words>
         </h2>
         <ul
           ref={listRef}

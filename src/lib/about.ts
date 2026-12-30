@@ -12,24 +12,29 @@ export const ministry =
 
 export const story = [
   {
-    year: "2019",
-    when: "13 January",
-    text: "Friends began meeting for afternoon fellowship, with a shared hunger for God and a vision for impact.",
+    when: "2019",
+    title: "A New Beginning",
+    text: "Pastors Olumide and ImisiOluwa were commissioned to lead TFOLC Hope Center, marking the beginning of a new chapter.",
   },
   {
-    year: "2019",
-    when: "2 March",
-    text: "The church moved into full morning services, a new season of growth and structure.",
+    when: "13 January 2019",
+    title: "First Gathering",
+    text: "Friends gathered for our first afternoon fellowship, united by a hunger for God and a vision for impact.",
   },
   {
-    year: "2023",
-    when: "Commissioned",
-    text: "Hope Nation was officially commissioned as a standalone church.",
+    when: "2 March 2019",
+    title: "Morning Services",
+    text: "We transitioned into full morning services, marking a new season of growth.",
   },
   {
-    year: "Today",
-    when: "Every Sunday",
-    text: "We gather in Yaba, Lagos, and online, so that no one is left behind.",
+    when: "2023",
+    title: "A Standalone Church",
+    text: "TFOLC Hope Center became The Hope Nation Church, establishing its identity as a standalone church.",
+  },
+  {
+    when: "Today",
+    title: "The Journey Continues",
+    text: "We gather every Sunday in Yaba, Lagos, and online, carrying forward our vision: that no one will be left behind.",
   },
 ];
 
@@ -79,7 +84,7 @@ export const strategy = [
   },
   {
     title: "Discipleship",
-    text: "Solid cell units, effective departments, and training for workers, members and visitors. No one inside must be left behind.",
+    text: "Solid cell units, effective departments, and training for workers, members and visitors.",
   },
 ];
 

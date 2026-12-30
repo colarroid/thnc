@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Words from "@/components/Words";
 import Footer from "@/components/Footer";
 import HarvestArt from "@/components/HarvestArt";
 import { PromiseRequest, RequestButton } from "@/components/PromiseRequest";
@@ -40,11 +41,13 @@ export default function PromiseOfTheYear() {
           <h2 id="word-title" className={s.label} data-reveal="">
             The word for {year}
           </h2>
-          <div className={s.verses} data-reveal-each="">
+          <div className={s.verses}>
             {scriptures.map((v) => (
               <figure key={v.reference} className={s.verse}>
-                <blockquote>{v.text}</blockquote>
-                <figcaption>{v.reference}</figcaption>
+                <blockquote data-reveal="lines">
+                  <Words>{v.text}</Words>
+                </blockquote>
+                <figcaption data-reveal="">{v.reference}</figcaption>
               </figure>
             ))}
           </div>

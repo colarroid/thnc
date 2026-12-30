@@ -1,0 +1,142 @@
+/* --wide: how wide it may be. */
+.modal {
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  width: min(var(--wide, 72rem), 100vw - 2 * var(--edge));
+  max-width: none;
+  max-height: calc(100dvh - 4rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 2rem;
+  overflow: hidden;
+  /* A hair short of solid: behind a solid box, Chrome and Edge leave a black
+     strip in the hero's moving background. */
+  background: rgb(246 242 238 / 0.995);
+  color: #1a1410;
+  font-family: var(--f-body);
+  /* A hero's text lets the pointer through. */
+  pointer-events: auto;
+  opacity: 0;
+  translate: 0 2.4rem;
+  transition:
+    opacity 0.4s var(--ease),
+    translate 0.5s var(--ease),
+    overlay 0.5s allow-discrete,
+    display 0.5s allow-discrete;
+}
+
+.modal[open] {
+  display: flex;
+  opacity: 1;
+  translate: 0 0;
+}
+
+.modal::backdrop {
+  background: rgb(20 12 16 / 0.72);
+  opacity: 0;
+  transition:
+    opacity 0.4s,
+    overlay 0.5s allow-discrete,
+    display 0.5s allow-discrete;
+}
+
+.modal[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    translate: 0 2.4rem;
+  }
+
+  .modal[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The page behind stays where it is. */
+html:has(.modal[open]) {
+  overflow: hidden;
+}
+
+.scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.close {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: max(4.8rem, 40px);
+  height: max(4.8rem, 40px);
+  border-radius: 50%;
+  background: #fff;
+  color: #1a1410;
+  box-shadow: 0 0 0 1px rgb(26 20 16 / 0.12);
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.close:hover {
+  background: #1a1410;
+  color: #fff;
+}
+
+.close svg {
+  width: 30%;
+  transition: rotate 0.5s var(--ease);
+}
+
+.close:hover svg {
+  rotate: 90deg;
+}
+
+.modal :focus-visible {
+  outline-color: #a14a12;
+}
+
+/* Phones: a sheet that comes up from the foot of the screen. */
+@media (max-width: 767px) {
+  .modal {
+    width: 100%;
+    max-height: calc(100dvh - 3rem);
+    margin: auto 0 0;
+    border-radius: 2rem 2rem 0 0;
+    opacity: 1;
+    translate: 0 100%;
+  }
+
+  .scroll {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .close {
+    top: 1.4rem;
+    right: 1.4rem;
+  }
+
+  @starting-style {
+    .modal[open] {
+      opacity: 1;
+      translate: 0 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal::backdrop,
+  .close,
+  .close svg {
+    transition: none;
+  }
+}

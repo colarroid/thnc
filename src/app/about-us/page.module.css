@@ -70,13 +70,13 @@
    the page is scrolled (all red where the browser cannot do that), and fades
    out past "Today". --at: how far down the line runs. */
 .story {
-  --at: 12.6rem;
+  --at: 7.6rem;
   --dot: max(1.8rem, 13px);
   --ink: #d40027;
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 8rem 0 0;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 6rem 0 0;
   padding: 0;
   list-style: none;
   view-timeline: --story block;
@@ -104,7 +104,7 @@
 .story li {
   position: relative;
   z-index: 1;
-  padding-right: 5rem;
+  padding-right: 3.2rem;
 }
 
 .story li::before {
@@ -138,15 +138,19 @@
     }
 
     .story li:nth-child(2) {
-      --from: 31%;
+      --from: 29%;
     }
 
     .story li:nth-child(3) {
-      --from: 40%;
+      --from: 36%;
     }
 
     .story li:nth-child(4) {
-      --from: 49%;
+      --from: 43%;
+    }
+
+    .story li:nth-child(5) {
+      --from: 50%;
     }
   }
 }
@@ -164,26 +168,23 @@
   }
 }
 
-.year {
+.when {
   display: block;
   font-family: var(--f-serif);
-  font-size: 8.8rem;
-  line-height: 1;
+  font-size: 4rem;
+  line-height: 1.1;
   letter-spacing: -0.02em;
+  white-space: nowrap;
   font-variant-numeric: lining-nums;
   color: #d40027;
 }
 
 .story h3 {
-  margin: 7.4rem 0 1.4rem;
-}
-
-.story h3 {
+  margin: 6.4rem 0 1.4rem;
   font-family: var(--f-serif);
-  font-size: 3.2rem;
+  font-size: 2.8rem;
   font-weight: 400;
   line-height: 1.2;
-  font-variant-numeric: lining-nums;
 }
 
 /* ---------- how, and the strategy under it ----------
@@ -406,6 +407,13 @@
   line-height: 1.15;
 }
 
+/* The long dates beside each other. */
+@media (max-width: 1239px) {
+  .when {
+    font-size: 3.2rem;
+  }
+}
+
 @media (max-width: 991px) {
   .section {
     padding-block: 9rem 10rem;
@@ -435,7 +443,7 @@
     --at: 3.2rem;
     grid-template-columns: minmax(0, 1fr);
     row-gap: 6rem;
-    margin-top: 6rem;
+    margin-top: 4rem;
   }
 
   .story::before,
@@ -453,24 +461,21 @@
 
   .story li {
     display: grid;
-    grid-template-columns: 22rem minmax(0, 1fr);
+    grid-template-columns: 28rem minmax(0, 1fr);
     column-gap: 4rem;
     padding: 0 0 0 5.6rem;
   }
 
-  .story .year {
+  .story .when {
     grid-row: span 2;
   }
 
-  .year {
-    font-size: 6.4rem;
+  .when {
+    font-size: 4rem;
   }
 
   .story h3 {
     font-size: 2.8rem;
-  }
-
-  .story h3 {
     margin: 1.6rem 0 0.8rem;
   }
 
@@ -575,7 +580,7 @@
   .story {
     --at: 2.4rem;
     row-gap: 4rem;
-    margin-top: 4rem;
+    margin-top: 3rem;
   }
 
   .story li {
@@ -583,8 +588,8 @@
     padding-left: 3.6rem;
   }
 
-  .year {
-    font-size: 4.8rem;
+  .when {
+    font-size: 3.6rem;
   }
 
   .story h3 {

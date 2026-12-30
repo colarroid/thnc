@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Countdown from "@/components/Countdown";
+import Words from "@/components/Words";
 import Footer from "@/components/Footer";
 import GlowHero from "@/components/GlowHero";
 import h from "@/components/Hero.module.css";
@@ -99,9 +100,11 @@ export default async function PlanYourVisit() {
 
         <div data-theme="light" className={s.page}>
           <section className={s.first} aria-labelledby="first-title">
-            <p className={s.label}>New here?</p>
-            <h2 id="first-title" className={s.line}>
-              Plan your first Sunday with us
+            <p className={s.label} data-reveal="">
+              New here?
+            </p>
+            <h2 id="first-title" className={s.line} data-reveal="lines">
+              <Words>{"Plan your first Sunday with us"}</Words>
             </h2>
             <ol className={s.steps} data-reveal-each="">
               {steps.map(({ title, text }, i) => (
@@ -118,7 +121,11 @@ export default async function PlanYourVisit() {
 
           {/* The Give page's rows: the same width, swinging in as they do there. */}
           <section className={s.times} aria-labelledby="times-title">
-            <h2 id="times-title" className={`${s.label} ${rows.accounts}`}>
+            <h2
+              id="times-title"
+              className={`${s.label} ${rows.accounts}`}
+              data-reveal=""
+            >
               What to expect
             </h2>
             <ul className={rows.accounts}>
@@ -155,11 +162,13 @@ export default async function PlanYourVisit() {
             aria-labelledby="coming-title"
           >
             <div>
-              <p className={s.label}>Say you’re coming</p>
-              <h2 id="coming-title" className={s.line}>
-                We’d love to worship with you.
+              <p className={s.label} data-reveal="">
+                Say you’re coming
+              </p>
+              <h2 id="coming-title" className={s.line} data-reveal="lines">
+                <Words>{"We’d love to worship with you."}</Words>
               </h2>
-              <p className={s.instead}>
+              <p className={s.instead} data-reveal="">
                 Can’t make it in person?{" "}
                 <Link href="/watch">Watch online instead</Link>
               </p>
@@ -180,7 +189,9 @@ export default async function PlanYourVisit() {
               <h2 id="where-title" className={s.label}>
                 Where we meet
               </h2>
-              <address className={s.address}>{address}</address>
+              <address className={s.address} data-reveal="lines">
+                <Words>{address}</Words>
+              </address>
               <a
                 className={`ink ${s.button}`}
                 href={map}

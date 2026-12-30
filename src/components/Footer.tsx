@@ -4,6 +4,7 @@ import { BackToTop, Drift, PageLink, Year } from "./FooterEnd";
 import Newsletter from "./Newsletter";
 import Reveals from "./Reveals";
 import SocialIcon from "./SocialIcon";
+import Words from "./Words";
 import s from "./Footer.module.css";
 
 const { email, phones, address } = site.contact;
@@ -15,7 +16,9 @@ export default function Footer() {
     <footer className={s.footer}>
       <div className={s.main}>
         <div className={s.invite} data-reveal-each="">
-          <h2 className={s.title}>Sign Up for Our Newsletter</h2>
+          <h2 className={s.title} data-reveal="lines">
+            <Words>Sign Up for Our Newsletter</Words>
+          </h2>
           <p>
             A church for all, where no one is left behind. Get news, events and
             encouragement from us in your inbox.

@@ -51,7 +51,7 @@ export default function Give() {
             className={s.give}
             aria-labelledby="accounts-title"
           >
-            <h2 id="accounts-title" className={s.label}>
+            <h2 id="accounts-title" className={s.label} data-reveal="">
               Bank accounts
             </h2>
 

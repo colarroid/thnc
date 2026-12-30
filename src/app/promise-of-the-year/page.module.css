@@ -99,6 +99,7 @@
   font-size: 1.8rem;
   font-weight: 500;
   color: #8a5200;
+  animation-delay: 0.7s; /* comes in after its verse */
 }
 
 /* ---------- tablets and phones: the flyer as drawn, text beneath ---------- */

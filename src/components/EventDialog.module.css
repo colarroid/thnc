@@ -1,33 +1,5 @@
 .modal {
-  width: min(104rem, 100vw - 2 * var(--edge));
-  max-width: none;
-  max-height: calc(100dvh - 4rem);
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 2rem;
-  background: #f6f2ee;
-  color: #1a1410;
-  font-family: var(--f-body);
-}
-
-.modal::backdrop {
-  background: rgb(26 20 16 / 0.55);
-}
-
-.modal[open] {
-  animation: rise 0.35s cubic-bezier(0.22, 0.8, 0.24, 1);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 1.6rem;
-  }
-}
-
-html:has(.modal[open]) {
-  overflow: hidden;
+  --wide: 108rem;
 }
 
 .card {
@@ -45,30 +17,18 @@ html:has(.modal[open]) {
   padding: 0.4rem 2rem 1rem 0;
 }
 
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: max(1.7rem, 13px);
-}
-
-.top p {
+.details > .top {
   display: flex;
   align-items: center;
   column-gap: 0.6em;
-  margin: 0;
+  /* Clear of the close button. */
+  margin: 1.2rem 5rem 0 0;
+  font-size: max(1.7rem, 13px);
   color: var(--txt-desc);
 }
 
-.top button {
-  margin-right: -1rem;
-  padding: 1rem;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
 .card h2 {
-  margin: 3.6rem 0 0;
+  margin: 3.2rem 0 0;
   font-family: var(--f-serif);
   font-size: 5.2rem;
   font-weight: 400;
@@ -83,10 +43,26 @@ html:has(.modal[open]) {
   color: var(--txt-body);
 }
 
-.details > .when {
-  margin-top: 2rem;
-  font-size: max(2.2rem, 16px);
-  color: var(--fg);
+.details dl {
+  margin: 2.8rem 0 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.details dl div {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--line);
+  font-size: max(1.8rem, 14px);
+  line-height: 1.5;
+}
+
+.details dt {
+  color: var(--txt-desc);
+}
+
+.details dd {
+  margin: 0;
 }
 
 .details > .actions {
@@ -162,26 +138,48 @@ html:has(.modal[open]) {
 
 @media (max-width: 767px) {
   .card {
+    position: relative;
     grid-template-columns: minmax(0, 1fr);
-    padding: 1.2rem;
+    padding: 7.4rem 1.2rem 0;
+  }
+
+  /* Beside the close button, over the picture. */
+  .details > .top {
+    position: absolute;
+    top: 1.4rem;
+    left: 2.4rem;
+    height: max(4.8rem, 40px);
+    margin: 0;
   }
 
   .details {
-    padding: 1.2rem 1.2rem 1.6rem;
+    padding: 1.2rem 1.2rem 0;
+  }
+
+  /* Always in reach, however long the details are. */
+  .details > .actions {
+    margin-inline: -2.4rem;
+    padding: 1.6rem 2.4rem calc(1.6rem + env(safe-area-inset-bottom));
+    background: #f6f2ee;
+  }
+
+  @media (min-height: 600px) {
+    .details > .actions {
+      position: sticky;
+      bottom: 0;
+    }
   }
 
   .card h2 {
-    margin-top: 2rem;
+    margin-top: 1.6rem;
     font-size: 3.4rem;
   }
 
   .button {
-    font-size: 1.6rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .modal[open] {
-    animation: none;
+    flex: 1 1 auto;
+    justify-content: center;
+    column-gap: 0.5em;
+    padding-inline: 0.5em;
+    font-size: max(1.5rem, 13px);
   }
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { scholarship } from "@/lib/scholarship";
+import Modal from "./Modal";
 
 const ID = "scholarship-checker";
 
@@ -48,100 +49,108 @@ const QUESTIONS = [
   },
 ];
 
-/** Four quick questions, answered on the spot. Nothing is saved or sent. */
+/** Four quick questions, one at a time, answered on the spot. Nothing is saved
+    or sent. */
 export default function ScholarshipChecker() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const result = useRef<HTMLDivElement>(null);
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [answers, setAnswers] = useState<string[]>([]);
+  const [at, setAt] = useState(0);
+  // Which way it moves, for the slide.
+  const [back, setBack] = useState(false);
 
-  const no = QUESTIONS.some((q, i) => answers[i] === q.ends);
-  const yes = !no && QUESTIONS.every((_, i) => answers[i]);
+  const no = at > 0 && answers[at - 1] === QUESTIONS[at - 1].ends;
+  const yes = !no && at === QUESTIONS.length;
+  const question = QUESTIONS[at];
 
+  const go = (to: number, chosen = answers) => {
+    setBack(to < at);
+    setAnswers(chosen);
+    setAt(to);
+  };
+  // To the new question, or the result.
   useEffect(() => {
-    if (no || yes) result.current?.scrollIntoView({ block: "nearest" });
-  }, [no, yes]);
+    if (dialog.current?.open) heading.current?.focus();
+  }, [at]);
 
   return (
-    <dialog
+    <Modal
       ref={dialog}
       id={ID}
+      title={`${ID}-title`}
       className="sch-checker"
-      aria-labelledby={`${ID}-title`}
-      onClose={() => setAnswers({})}
-      onClick={(e) => e.target === dialog.current && dialog.current.close()}
+      onClose={() => go(0, [])}
     >
       <div className="sch-checker__head">
         <h2 id={`${ID}-title`}>Check if you qualify</h2>
-        <button
-          type="button"
-          className="sch-checker__close"
-          aria-label="Close"
-          onClick={() => dialog.current?.close()}
-        >
-          ×
-        </button>
-      </div>
-      <div className="sch-checker__body">
         <p>Four quick questions. Nothing you tick here is saved or sent.</p>
-        {QUESTIONS.map((q, i) => (
-          <fieldset key={q.ask}>
-            <legend>{q.ask}</legend>
-            <div
-              className={`sch-choices ${q.options === YES_NO ? "sch-choices--inline" : ""}`}
-            >
-              {q.options.map((option, j) => (
-                <div key={option} className="sch-choice">
-                  <input
-                    type="radio"
-                    name={`check-${i}`}
-                    id={`check-${i}-${j}`}
-                    checked={answers[i] === option}
-                    onChange={() => setAnswers({ ...answers, [i]: option })}
-                  />
-                  <label htmlFor={`check-${i}-${j}`}>{option}</label>
-                </div>
-              ))}
-            </div>
-          </fieldset>
-        ))}
-        <div ref={result} aria-live="polite">
-          {no && (
-            <div className="sch-result sch-result--no">
-              <h3>Not this year</h3>
-              <p>
-                Thank you for your interest. Based on your answers, you are not
-                eligible for this year’s scholarship.
-              </p>
-            </div>
-          )}
-          {yes && (
-            <div className="sch-result sch-result--yes">
-              <h3>
-                {scholarship.open ? "You can apply" : "You meet the conditions"}
-              </h3>
-              {scholarship.open ? (
-                <>
-                  <p>
-                    Based on your answers, you can apply for The Hope Nation
-                    Church Scholarship.
-                  </p>
-                  <a
-                    className="ink sch-btn sch-btn--primary"
-                    href={scholarship.form}
-                  >
-                    Apply now
-                  </a>
-                </>
-              ) : (
-                <p>
-                  Based on your answers, you qualify for The Hope Nation Church
-                  Scholarship, but applications are now closed.
-                </p>
-              )}
-            </div>
-          )}
+        <div className="sch-checker__bar" aria-hidden="true">
+          {QUESTIONS.map((q, i) => (
+            <i key={q.ask} data-done={i < at || undefined} />
+          ))}
         </div>
       </div>
-    </dialog>
+      <div key={at} className="sch-checker__body" data-back={back || undefined}>
+        {no || yes ? (
+          <>
+            <h3 ref={heading} tabIndex={-1}>
+              {no
+                ? "Not this year"
+                : scholarship.open
+                  ? "You can apply"
+                  : "You meet the conditions"}
+            </h3>
+            <p>
+              {no
+                ? "Thank you for your interest. Based on your answers, you are not eligible for this year’s scholarship."
+                : scholarship.open
+                  ? "Based on your answers, you can apply for The Hope Nation Church Scholarship."
+                  : "Based on your answers, you qualify for The Hope Nation Church Scholarship, but applications are now closed."}
+            </p>
+            {yes && scholarship.open && (
+              <a
+                className="ink sch-btn sch-btn--primary"
+                href={scholarship.form}
+              >
+                Apply now
+              </a>
+            )}
+          </>
+        ) : (
+          <>
+            <p className="sch-checker__count">
+              Question {at + 1} of {QUESTIONS.length}
+            </p>
+            <h3 ref={heading} tabIndex={-1}>
+              {question.ask}
+            </h3>
+            <div
+              className={`sch-choices ${question.options === YES_NO ? "sch-choices--inline" : ""}`}
+            >
+              {question.options.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  className="sch-choice"
+                  aria-pressed={answers[at] === option}
+                  onClick={() => go(at + 1, [...answers.slice(0, at), option])}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {at > 0 && (
+          <button
+            type="button"
+            className="sch-checker__back"
+            onClick={() => go(at - 1)}
+          >
+            {no || yes ? "Change my answer" : "Back"}
+          </button>
+        )}
+      </div>
+    </Modal>
   );
 }

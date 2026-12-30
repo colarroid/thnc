@@ -40,6 +40,11 @@ export const serving: { name: string; text: string; teams?: string[] }[] = [
     text: "Looks after the children, so that families can worship.",
   },
   {
+    name: "Outreach",
+    text: "Takes the love of Christ beyond our walls, to the streets, campuses and homes around us.",
+    teams: ["Evangelism", "Campus", "Cloth and Medical Drive"],
+  },
+  {
     name: "Administration",
     text: "Works behind the scenes, so that everything runs well, and plans and hosts the church’s events, from the first idea to the day itself.",
     teams: ["Hope Ops", "Events"],

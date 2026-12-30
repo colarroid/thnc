@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Countdown from "@/components/Countdown";
+import Words from "@/components/Words";
 import Footer from "@/components/Footer";
 import GlowHero from "@/components/GlowHero";
 import h from "@/components/Hero.module.css";
@@ -116,12 +117,15 @@ export default async function Watch() {
             className={s.series}
             aria-labelledby="series-title"
           >
-            <div className={s.head} data-reveal="">
-              <h2 id="series-title" className={s.title}>
-                Teaching series to help you grow in your faith.
+            <div className={s.head}>
+              <h2 id="series-title" className={s.title} data-reveal="lines">
+                <Words>
+                  {"Teaching series to help you grow in your faith."}
+                </Words>
               </h2>
               <a
                 className={`ink ${s.all}`}
+                data-reveal=""
                 href={`${youtube}/playlists`}
                 {...newTab}
               >
@@ -151,8 +155,8 @@ export default async function Watch() {
           </section>
 
           <section id="ways" className={s.ways} aria-labelledby="ways-title">
-            <h2 id="ways-title" className={s.title} data-reveal="">
-              Stay connected with us
+            <h2 id="ways-title" className={s.title} data-reveal="lines">
+              <Words>Stay connected with us</Words>
             </h2>
             <ul data-reveal-each="">
               {ways.map(({ title, text, action, href, image, alt }) => (
@@ -187,7 +191,9 @@ const Latest = ({ sermon }: { sermon: Sermon }) => (
     <Image src={sermon.image} alt="" fill sizes="100vw" />
     <div data-reveal-each="">
       <p className={s.label}>Latest message</p>
-      <h2 id="latest-title">{sermon.title}</h2>
+      <h2 id="latest-title" data-reveal="lines">
+        <Words>{sermon.title}</Words>
+      </h2>
       <p className={s.by}>
         {[sermon.preacher, sermon.date].filter(Boolean).join(" · ")}
       </p>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Beliefs from "@/components/Beliefs";
+import Words from "@/components/Words";
 import Values from "@/components/Values";
 import Footer from "@/components/Footer";
 import GlowHero from "@/components/GlowHero";
@@ -71,11 +72,11 @@ export default function About() {
             className={s.section}
             aria-labelledby="vision-title"
           >
-            <h2 id="vision-title" className={g.label}>
+            <h2 id="vision-title" className={g.label} data-reveal="">
               Our vision
             </h2>
-            <p className={s.vision} data-reveal="">
-              {vision}
+            <p className={s.vision} data-reveal="lines">
+              <Words>{vision}</Words>
             </p>
             <div className={s.photo} data-reveal="image">
               <Image
@@ -86,14 +87,22 @@ export default function About() {
                 sizes="100vw"
               />
             </div>
-            <div className={s.pair} data-reveal-each="">
+            <div className={s.pair}>
               <div>
-                <h2 className={g.label}>Our mission</h2>
-                <p>{mission}</p>
+                <h2 className={g.label} data-reveal="">
+                  Our mission
+                </h2>
+                <p data-reveal="lines">
+                  <Words>{mission}</Words>
+                </p>
               </div>
               <div>
-                <h2 className={g.label}>Our ministry</h2>
-                <p>{ministry}</p>
+                <h2 className={g.label} data-reveal="">
+                  Our ministry
+                </h2>
+                <p data-reveal="lines">
+                  <Words>{ministry}</Words>
+                </p>
               </div>
             </div>
           </section>
@@ -103,15 +112,14 @@ export default function About() {
             className={`${s.section} ${s.ruled}`}
             aria-labelledby="story-title"
           >
-            <p className={g.label}>Our story</p>
-            <h2 id="story-title" className={g.title}>
-              It began with friends, hungry for God.
+            <h2 id="story-title" className={g.label} data-reveal="">
+              Our story
             </h2>
             <ol className={s.story} data-reveal-each="">
-              {story.map(({ year, when, text }) => (
+              {story.map(({ when, title, text }) => (
                 <li key={when}>
-                  <span className={s.year}>{year}</span>
-                  <h3>{when}</h3>
+                  <span className={s.when}>{when}</span>
+                  <h3>{title}</h3>
                   <p className={g.text}>{text}</p>
                 </li>
               ))}
@@ -125,15 +133,19 @@ export default function About() {
           >
             <div className={s.how}>
               <div>
-                <p className={g.label}>Our how</p>
-                <h2 id="how-title" className={g.title}>
-                  How we live out the vision.
+                <p className={g.label} data-reveal="">
+                  Our how
+                </p>
+                <h2 id="how-title" className={g.title} data-reveal="lines">
+                  <Words>{"How we live out the vision."}</Words>
                 </h2>
               </div>
               <Rows name="how" items={how} />
             </div>
             <div className={s.how}>
-              <h2 className={g.title}>Our strategy.</h2>
+              <h2 className={g.title} data-reveal="lines">
+                <Words>Our strategy.</Words>
+              </h2>
               <Rows name="strategy" items={strategy} />
             </div>
           </section>
@@ -145,7 +157,7 @@ export default function About() {
           >
             <Beliefs
               label="Our beliefs"
-              title="What we believe."
+              title="We believe in"
               items={beliefs.map((b) => ({ ...b, verse: whole(b.verse) }))}
             />
           </section>
@@ -156,9 +168,11 @@ export default function About() {
             aria-labelledby="values-title"
           >
             <div className={s.narrow}>
-              <p className={g.label}>Core values</p>
-              <h2 id="values-title" className={g.title}>
-                What matters to us.
+              <p className={g.label} data-reveal="">
+                Core values
+              </p>
+              <h2 id="values-title" className={g.title} data-reveal="lines">
+                <Words>{"What matters to us."}</Words>
               </h2>
             </div>
             <Values
@@ -175,9 +189,15 @@ export default function About() {
             aria-labelledby="cornerstones-title"
           >
             <div className={s.narrow}>
-              <p className={g.label}>Our cornerstones</p>
-              <h2 id="cornerstones-title" className={g.title}>
-                The truths we stand on.
+              <p className={g.label} data-reveal="">
+                Our cornerstones
+              </p>
+              <h2
+                id="cornerstones-title"
+                className={g.title}
+                data-reveal="lines"
+              >
+                <Words>{"The truths we stand on."}</Words>
               </h2>
             </div>
             <ol
@@ -217,15 +237,17 @@ export default function About() {
             aria-labelledby="leaders-title"
           >
             <div>
-              <p className={g.label}>Our leaders</p>
-              <h2 id="leaders-title" className={g.title}>
-                Meet our senior pastors.
+              <p className={g.label} data-reveal="">
+                Our leaders
+              </p>
+              <h2 id="leaders-title" className={g.title} data-reveal="lines">
+                <Words>{"Meet our senior pastors."}</Words>
               </h2>
-              <p className={`${g.text} ${s.lead}`}>
+              <p className={`${g.text} ${s.lead}`} data-reveal="">
                 Pastors Olumide and ImisiOluwa Owolabi lead The Hope Nation
                 Church together.
               </p>
-              <div className={s.buttons}>
+              <div className={s.buttons} data-reveal="">
                 <Link className={`ink ${g.button}`} href="/leadership">
                   Meet the Team <Chevron />
                 </Link>

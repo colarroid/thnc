@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ConnectForm from "@/components/ConnectForm";
+import Words from "@/components/Words";
 import Footer from "@/components/Footer";
 import GlowHero from "@/components/GlowHero";
 import h from "@/components/Hero.module.css";
@@ -97,9 +98,11 @@ export default async function GetInvolved() {
           <section className={s.groups} aria-labelledby="groups-title">
             <div className={s.head}>
               <div>
-                <p className={s.label}>Connect</p>
-                <h2 id="groups-title" className={s.title}>
-                  Find your people in a group.
+                <p className={s.label} data-reveal="">
+                  Connect
+                </p>
+                <h2 id="groups-title" className={s.title} data-reveal="lines">
+                  <Words>{"Find your people in a group."}</Words>
                 </h2>
               </div>
               <a className={`ink ${s.button}`} href="#connect">
@@ -135,11 +138,13 @@ export default async function GetInvolved() {
             {/* The same place, with "Serve" chosen on the form. */}
             <span id="serve" className={s.spot} />
             <div>
-              <p className={s.label}>Tell us about you</p>
-              <h2 id="connect-title" className={s.title}>
-                Let’s get you connected.
+              <p className={s.label} data-reveal="">
+                Tell us about you
+              </p>
+              <h2 id="connect-title" className={s.title} data-reveal="lines">
+                <Words>{"Let’s get you connected."}</Words>
               </h2>
-              <ol className={s.steps}>
+              <ol className={s.steps} data-reveal-each="">
                 {steps.map((step) => (
                   <li key={step}>{step}</li>
                 ))}
