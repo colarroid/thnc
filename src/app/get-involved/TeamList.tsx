@@ -9,8 +9,8 @@ import s from "./page.module.css";
 
 type Photo = { src: string; alt: string; at: string };
 
-/** For the departments without a photo of their own. */
-const everyone: Photo = {
+/** Worship's own, and beside the departments without one. */
+const singing: Photo = {
   src: "/images/connect/singing.webp",
   alt: "Three singers leading worship at Hope Nation",
   at: "57% 40%",
@@ -36,6 +36,7 @@ const photos: Record<string, Photo[] | undefined> = {
       at: "36% 50%",
     },
   ],
+  Worship: [singing],
   Discipleship: [
     {
       src: "/images/connect/discipleship.webp",
@@ -58,7 +59,7 @@ const photos: Record<string, Photo[] | undefined> = {
     },
   ],
 };
-const shown = [everyone, ...Object.values(photos).flatMap((own) => own ?? [])];
+const shown = Object.values(photos).flatMap((own) => own ?? []);
 
 /** How long each photo stays, in a department with more than one. */
 const EACH_MS = 5000;
@@ -67,7 +68,7 @@ const EACH_MS = 5000;
     is open. On phones a department's own photos open with it instead. */
 export default function TeamList() {
   const [open, setOpen] = useState(serving[0].name);
-  const own = photos[open] ?? [everyone];
+  const own = photos[open] ?? [singing];
   const [turn, setTurn] = useState(0);
   const photo = own[turn % own.length];
 

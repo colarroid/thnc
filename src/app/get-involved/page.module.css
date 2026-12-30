@@ -529,18 +529,8 @@
   }
 
   /* The singers stay at the top; a department's own photo opens with it. */
+  /* Each department's photos open with it instead. */
   .picture {
-    position: relative;
-    top: 0;
-    height: auto;
-    aspect-ratio: 5 / 4;
-  }
-
-  .picture div:first-child {
-    opacity: 1;
-  }
-
-  .picture div + div {
     display: none;
   }
 
