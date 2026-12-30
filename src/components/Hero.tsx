@@ -1,9 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import { Playfair_Display } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import { OPENING, playOpening } from "@/lib/opening";
 import { site } from "@/lib/site";
 import { trackLoading } from "@/lib/siteProgress";
 import { useNavBar } from "@/lib/useNavBar";
@@ -64,6 +71,28 @@ export default function Hero() {
     };
   }, []);
 
+  // ---------- then the film opens out, from a small window ----------
+  const frameRef = useRef<HTMLDivElement>(null);
+  const filmRef = useRef<HTMLDivElement>(null);
+  const [rolling, setRolling] = useState(false);
+  const [opened, setOpened] = useState(false);
+  useLayoutEffect(() => {
+    if (!loaded || !frameRef.current || !filmRef.current) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cancel = still
+      ? undefined
+      : playOpening(frameRef.current, filmRef.current);
+    const timers = [
+      window.setTimeout(() => setRolling(true), still ? 0 : OPENING.shows),
+      // What is heavy waits until it is over.
+      window.setTimeout(() => setOpened(true), still ? 0 : OPENING.ends + 600),
+    ];
+    return () => {
+      cancel?.();
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, [loaded]);
+
   // ---------- whether any of the hero is on screen ----------
   const [heroGone, setHeroGone] = useState(false);
   useEffect(() => {
@@ -90,7 +119,7 @@ export default function Hero() {
   // ---------- behind the title: worship film, played while it shows ----------
   // (Visitors who ask for less motion see its first picture instead.)
   const videoRef = useRef<HTMLVideoElement>(null);
-  const playing = loaded && !heroGone && !menuOpen;
+  const playing = rolling && !heroGone && !menuOpen;
   useEffect(() => {
     const v = videoRef.current;
     if (!v || !playing) return;
@@ -154,7 +183,7 @@ export default function Hero() {
       {/* ---------------- top edge (always on screen) ---------------- */}
       <header
         data-theme="light"
-        className={`${s.top} ${loaded ? s.in : ""} ${menuOpen ? "" : scrolled ? s.scrolled : s.onDark}`}
+        className={`${s.top} ${s.late} ${loaded ? s.in : ""} ${menuOpen ? "" : scrolled ? s.scrolled : s.onDark}`}
       >
         {/* Clear, in white, over the film; a light frosted bar once scrolled. */}
         <div className={s.frame}>
@@ -215,32 +244,34 @@ export default function Hero() {
         onClose={closeMenu}
         toggleRef={menuButtonRef}
         year={year}
-        ready={loaded}
+        ready={opened}
         eager={menuIntent}
       />
 
       {/* ---------------- hero ---------------- */}
       <section ref={sectionRef} className={s.hero} aria-labelledby="hero-title">
-        <div className={s.stage}>
-          <div className={s.backdrop} aria-hidden="true">
-            {/* Its first picture is behind it, in the CSS. Upright phones get
+        <div className={`${s.stage} ${loaded ? s.open : ""}`}>
+          <div ref={frameRef} className={s.backdrop} aria-hidden="true">
+            <div ref={filmRef} className={s.film}>
+              {/* Its first picture is behind it, in the CSS. Upright phones get
                 their own cut, framed on the people in each shot. */}
-            <video ref={videoRef} muted loop playsInline preload="metadata">
-              <source
-                src="/video/hero-phone.mp4"
-                type="video/mp4"
-                media="(max-width: 767px) and (orientation: portrait)"
-              />
-              <source src="/video/hero.mp4" type="video/mp4" />
-            </video>
+              <video ref={videoRef} muted loop playsInline preload="metadata">
+                <source
+                  src="/video/hero-phone.mp4"
+                  type="video/mp4"
+                  media="(max-width: 767px) and (orientation: portrait)"
+                />
+                <source src="/video/hero.mp4" type="video/mp4" />
+              </video>
+            </div>
           </div>
 
           <h1 id="hero-title" className="sr-only">
             {site.name}
           </h1>
 
-          {/* Rises into view as the loader clears. */}
-          <div className={`${s.titleBlock} ${loaded ? s.in : ""}`}>
+          {/* Rises into view as the film fills the screen. */}
+          <div className={`${s.titleBlock} ${s.late} ${loaded ? s.in : ""}`}>
             <p className={`${s.title} ${s.headline} ${playfair.className}`}>
               <span className={s.titleLine}>
                 <span>No one is </span>
@@ -263,7 +294,7 @@ export default function Hero() {
           </div>
 
           {/* ---------------- bottom centre ---------------- */}
-          <div className={`${s.scrollWrap} ${loaded ? s.in : ""}`}>
+          <div className={`${s.scrollWrap} ${s.late} ${loaded ? s.in : ""}`}>
             <button type="button" className={s.scroll} onClick={scrollOn}>
               Scroll down to discover
             </button>

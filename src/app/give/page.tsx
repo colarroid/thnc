@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import CopyNumber from "@/components/CopyNumber";
 import Footer from "@/components/Footer";
@@ -45,9 +46,17 @@ export default function Give() {
               {accounts.map(({ name, number, currency, spoken }) => (
                 <li key={number} className={s.account}>
                   <div className={s.row}>
+                    <Image
+                      className={s.bank}
+                      src="/images/providus-bank.webp"
+                      alt={bank}
+                      width={480}
+                      height={400}
+                      quality={90}
+                      sizes="130px"
+                    />
                     <div className={s.details}>
                       <h3 className={s.name}>{name}</h3>
-                      <p className={s.bank}>{bank}</p>
                       <p className={s.number}>
                         <span>{number}</span>
                         <CopyNumber

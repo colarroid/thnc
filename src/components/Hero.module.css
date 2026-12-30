@@ -26,11 +26,17 @@
 .backdrop {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+}
+
+.film {
+  position: absolute;
+  inset: 0;
   background: #0c0908 url("/video/hero-poster.webp") center / cover;
 }
 
 @media (max-width: 767px) and (orientation: portrait) {
-  .backdrop {
+  .film {
     background-image: url("/video/hero-phone.webp");
   }
 }
@@ -55,6 +61,28 @@
     linear-gradient(to bottom, rgba(12, 9, 8, 0.4), transparent 24%),
     linear-gradient(to right, rgba(12, 9, 8, 0.4), transparent 75%),
     rgba(12, 9, 8, 0.45);
+}
+
+/* It opens out of a small window (opening.ts) once the loader has gone. */
+.stage:not(.open) .backdrop {
+  visibility: hidden;
+}
+
+/* The title, scroll prompt and top bar come once the film is nearly there;
+   the bar last, as it is white and needs the film behind it. */
+.late {
+  --wait: 1.5s;
+}
+
+.top.late {
+  --wait: 2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .late,
+  .top.late {
+    --wait: 0s;
+  }
 }
 
 /* What lies on the film is white, as is the top bar while it is clear and
@@ -111,11 +139,11 @@
 
 /* Staggered: the title's lines, one after the other. */
 .titleBlock.in .title .titleLine:first-child > span {
-  transition-delay: 0.5s;
+  transition-delay: calc(0.5s + var(--wait, 0s));
 }
 
 .titleBlock.in .title .titleLine + .titleLine > span {
-  transition-delay: 0.65s;
+  transition-delay: calc(0.65s + var(--wait, 0s));
 }
 
 /* ---------- buttons: one solid, one outlined ---------- */
@@ -127,8 +155,8 @@
   opacity: 0;
   transform: translateY(2rem);
   transition:
-    opacity 0.9s ease 0.9s,
-    transform 1.2s cubic-bezier(0.19, 1, 0.22, 1) 0.9s;
+    opacity 0.9s ease calc(0.9s + var(--wait, 0s)),
+    transform 1.2s cubic-bezier(0.19, 1, 0.22, 1) calc(0.9s + var(--wait, 0s));
 }
 
 .titleBlock.in .buttons {
@@ -241,7 +269,7 @@
   pointer-events: none;
   opacity: 0;
   transition:
-    opacity 0.8s ease 0.2s,
+    opacity 0.8s ease calc(0.2s + var(--wait, 0s)),
     transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
@@ -380,7 +408,7 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   display: flex;
   justify-content: center;
   opacity: 0;
-  transition: opacity 0.8s ease 0.6s;
+  transition: opacity 0.8s ease calc(0.6s + var(--wait, 0s));
 }
 
 .scrollWrap.in {
