@@ -37,6 +37,7 @@
 
 .slides img {
   object-fit: cover;
+  object-position: var(--at);
   scale: 1.08;
   transition: scale 9s cubic-bezier(0.2, 0.6, 0.35, 1);
 }
@@ -198,6 +199,12 @@
 }
 
 @media (max-width: 767px) {
+  .slides [data-near] img {
+    object-position: var(--phone);
+    transform: scale(1.27);
+    transform-origin: var(--phone);
+  }
+
   .belong {
     min-height: 74rem;
     padding: 30rem var(--edge) 7.2rem;

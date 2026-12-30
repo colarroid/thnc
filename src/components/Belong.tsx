@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Chevron } from "./heroButton";
@@ -8,12 +8,13 @@ import Words from "./Words";
 import s from "./Belong.module.css";
 
 // The church at worship, most of it at the seventh anniversary. `at` keeps the
-// people in sight, and clear of the card where the picture allows.
-const slides = [
+// people in sight, and clear of the card where the picture allows. `phone` moves
+// in closer there, to that spot, to lift their faces above the card.
+const slides: { image: string; at: string; phone?: string }[] = [
   { image: "hall", at: "50% 65%" },
   { image: "praise", at: "72% 30%" },
   { image: "choir", at: "64% 25%" },
-  { image: "singing", at: "55% 30%" },
+  { image: "girls", at: "51% 100%", phone: "68% 100%" },
   { image: "prayer", at: "58% 35%" },
   { image: "clapping", at: "72% 35%" },
   { image: "ministry", at: "54% 20%" },
@@ -54,8 +55,12 @@ export default function Belong() {
   return (
     <section ref={ref} className={s.belong} aria-labelledby="belong-title">
       <div className={s.slides} aria-hidden="true">
-        {slides.map(({ image, at: focus }, i) => (
-          <div key={image} data-on={i === at || undefined}>
+        {slides.map(({ image, at: focus, phone }, i) => (
+          <div
+            key={image}
+            data-on={i === at || undefined}
+            data-near={phone && ""}
+          >
             {i <= upTo && (
               <Image
                 src={`/images/connect/${image}.webp`}
@@ -64,7 +69,7 @@ export default function Belong() {
                 quality={90}
                 // They fill a tall space: far wider than the screen on phones.
                 sizes="(max-width: 767px) 330vw, (max-width: 991px) 170vw, 100vw"
-                style={{ objectPosition: focus }}
+                style={{ "--at": focus, "--phone": phone } as CSSProperties}
               />
             )}
           </div>

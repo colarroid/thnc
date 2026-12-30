@@ -60,7 +60,7 @@ export const how = [
     text: "Through Spirit-led leaders who carry Kingdom values in every domain.",
   },
   {
-    title: "Honoring every person",
+    title: "Honouring every person",
     text: "As sent with a call, a voice, and a gift. No one is left behind.",
   },
 ];
