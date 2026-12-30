@@ -172,6 +172,35 @@
   }
 }
 
+/* Tablets: a row that slides sideways, out to the screen's edges. Two show,
+   and a little of the third, so it is clear there is more. */
+@media (min-width: 768px) and (max-width: 991px) {
+  .ways {
+    display: flex;
+    margin-inline: calc(var(--side) * -1);
+    padding-inline: var(--side);
+    scroll-padding-inline: var(--side);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .ways::-webkit-scrollbar {
+    display: none;
+  }
+
+  .way {
+    flex: 0 0 44%;
+    padding-inline: 3rem;
+    scroll-snap-align: start;
+  }
+
+  .button {
+    padding-inline: 3rem;
+  }
+}
+
 /* Phones: one after another, the lines lying between them and at both ends. */
 @media (max-width: 767px) {
   .gather {
