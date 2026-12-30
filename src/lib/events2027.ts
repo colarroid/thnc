@@ -3,7 +3,7 @@ import { site } from "./site";
 
 // The church's 2027 planner. The site shows these until the events table is
 // in the database (supabase/migrations/20261230200000_events.sql, made from
-// this list); after that, change them there.
+// this list, and the changes after it); from then on, change them there.
 
 type Kind = Omit<ChurchEvent, "id" | "start" | "end">;
 
@@ -44,7 +44,13 @@ export const events2027: ChurchEvent[] = [
   ),
   ...on(
     "01-02 02-06 03-06 04-03 05-01 06-05 07-03 08-07 09-04 10-02 11-06 12-04",
-    { title: "When Men Pray", department: "men", visit: true },
+    {
+      title: "When Men Pray",
+      department: "men",
+      from: "07:00",
+      place: "Online, on Zoom",
+      image: "/images/events/when-men-pray.webp",
+    },
   ),
   ...on(
     "01-02 02-06 03-06 04-03 05-01 06-05 07-03 08-07 09-04 10-02 11-06 12-04",

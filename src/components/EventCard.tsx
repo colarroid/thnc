@@ -42,7 +42,8 @@ export function EventPicture({ event }: { event: ChurchEvent }) {
           <span>{days[0]}</span> {days[1]}
         </p>
       )}
-      <span className={s.department}>{name}</span>
+      {/* A flyer says whose it is. */}
+      {!event.image && <span className={s.department}>{name}</span>}
     </div>
   );
 }

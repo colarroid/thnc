@@ -31,6 +31,7 @@ export type ChurchEvent = {
   place?: string;
   /** Where to join online. */
   link?: string;
+  /** Its own picture, square: a web address, or a path on this site. */
   image?: string;
   /** For leaders and workers: on the calendar, but not put forward. */
   leaders?: boolean;
@@ -109,10 +110,12 @@ export function comingUp(events: ChurchEvent[], now: number) {
 }
 
 /** The few for the home page: the big ones of the next 30 days first, then
-    whatever is soonest that anyone can come to. Given in order of date. */
+    whatever is soonest that anyone can come to or has its own picture. Given in order of date. */
 export function highlights(events: ChurchEvent[], now: number, most: number) {
   const soon = today(now + 30 * DAY);
-  const open = comingUp(events, now).filter((e) => e.visit || e.featured);
+  const open = comingUp(events, now).filter(
+    (e) => e.visit || e.featured || e.image,
+  );
   const big = (e: ChurchEvent) => Boolean(e.featured && e.start <= soon);
   return [...open.filter(big), ...open.filter((e) => !big(e))]
     .slice(0, most)
