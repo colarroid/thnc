@@ -3,38 +3,36 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Chevron } from "@/components/heroButton";
-import { teams } from "@/lib/connect";
+import { serving } from "@/lib/connect";
 import s from "./page.module.css";
 
 type Photo = { src: string; alt: string; at: string };
 
-/** For the teams without a photo of their own. */
+/** For the departments without a photo of their own. */
 const everyone: Photo = {
   src: "/images/connect/singing.webp",
   alt: "Three singers leading worship at Hope Nation",
   at: "57% 40%",
 };
 
-const photos: Partial<Record<(typeof teams)[number]["name"], Photo>> = {
-  "Child Care": {
+const photos: Record<string, Photo | undefined> = {
+  Childcare: {
     src: "/images/connect/child-care.webp",
     alt: "A teacher with the children at Hope Nation, one of them with his arms in the air",
     at: "62% 50%",
   },
-  Media: {
+  "Creative and Media": {
     src: "/images/connect/media.webp",
     alt: "A member of the media team filming a service at Hope Nation",
     at: "48% 30%",
   },
 };
-const shown = [everyone, ...Object.values(photos)];
+const shown = [everyone, ...Object.values(photos).filter((p) => p != null)];
 
-/** The serving teams, each opening on what it does, beside a photo of the one
-    that is open. On phones a team's own photo opens with it instead. */
+/** The departments, each opening on what it does and its teams, beside a photo of the one that
+    is open. On phones a department's own photo opens with it instead. */
 export default function TeamList() {
-  const [open, setOpen] = useState<(typeof teams)[number]["name"]>(
-    teams[0].name,
-  );
+  const [open, setOpen] = useState(serving[0].name);
   const photo = photos[open] ?? everyone;
 
   return (
@@ -64,7 +62,7 @@ export default function TeamList() {
         </h2>
         <ul className={s.list} data-reveal-each="">
           {/* One name between them: opening one closes the last. */}
-          {teams.map(({ name, text }, i) => {
+          {serving.map(({ name, teams, text }, i) => {
             const own = photos[name];
             return (
               <li key={name}>
@@ -77,6 +75,13 @@ export default function TeamList() {
                     <h3>{name}</h3>
                   </summary>
                   <p className={s.text}>{text}</p>
+                  {teams && (
+                    <ul className={`${s.text} ${s.inside}`}>
+                      {teams.map((team) => (
+                        <li key={team}>{team}</li>
+                      ))}
+                    </ul>
+                  )}
                   {own && (
                     <div className={s.own}>
                       <Image src={own.src} alt={own.alt} fill sizes="92vw" />

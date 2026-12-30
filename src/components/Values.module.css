@@ -109,8 +109,10 @@
   min-height: 34rem;
   padding: 2.6rem;
   border-radius: 1.2rem;
-  /* Our own streaks of black and red; each card shows another part. */
-  background: #0c090a url("/images/streaks.webp") 8% 40% / 96rem auto;
+  /* A still of the hero's moving colour (HeroGlow.tsx), a little dimmed for
+     the text; each card shows another part. */
+  background: #1a0f20 url("/images/glow.webp") 8% 40% / 96rem auto;
+  box-shadow: inset 0 0 0 100rem rgba(9, 9, 9, 0.18);
   color: #fff;
   scroll-snap-align: start;
 }

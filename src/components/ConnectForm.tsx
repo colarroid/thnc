@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { joinUs, type ConnectState } from "@/app/connect";
-import { genders, statuses, teams, type Kind } from "@/lib/connect";
+import { genders, serving, statuses, type Kind } from "@/lib/connect";
 import { departments } from "@/lib/events";
 import { Field, Pick, Trap, useForm } from "./FormFields";
 import f from "./ContactForm.module.css";
@@ -22,7 +22,7 @@ const kinds: { value: Kind; label: string }[] = [
   { value: "connect", label: "Join a group" },
   { value: "serve", label: "Serve on a team" },
 ];
-const places = [...teams.map(({ name }) => name), "I’m not sure yet"];
+const places = [...serving.map(({ name }) => name), "I’m not sure yet"];
 
 /** The Get Involved page's form: who someone is, to put them in the right
     group, or on a team. */

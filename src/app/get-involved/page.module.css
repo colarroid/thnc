@@ -162,11 +162,11 @@
   list-style: none;
 }
 
-.list li {
+.list > li {
   border-top: 1px solid var(--line);
 }
 
-/* Each row opens on what the team does. */
+/* Each row opens on the teams in the department. */
 .list details {
   interpolate-size: allow-keywords;
 }
@@ -234,6 +234,20 @@
 .list details p {
   max-width: 34em;
   padding: 0 5rem 2.8rem 0;
+}
+
+.inside {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 3rem;
+  margin-top: -0.8rem;
+  padding: 0 5rem 2.8rem 0;
+  list-style: none;
+}
+
+.inside li {
+  font-weight: 500;
+  color: var(--fg);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -407,7 +421,7 @@
     padding-bottom: 8rem;
   }
 
-  /* The singers stay at the top; a team's own photo opens with it. */
+  /* The singers stay at the top; a department's own photo opens with it. */
   .picture {
     position: relative;
     top: 0;

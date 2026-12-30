@@ -6,42 +6,42 @@ export const statuses = ["Single", "Married"] as const;
 /** To join a group, or a serving team. */
 export type Kind = "connect" | "serve";
 
-/** The serving teams, on the Get Involved page and in its form. */
-export const teams = [
+/** The departments to serve in, on the Get Involved page and in its form, and
+    the teams in each. */
+export const serving: { name: string; text: string; teams?: string[] }[] = [
   {
-    name: "Evangelism",
-    text: "Takes the church to the streets and shares the hope we have, as at Street Church.",
-  },
-  {
-    name: "Child Care",
-    text: "Looks after the children, so that families can worship.",
-  },
-  {
-    name: "Church Care",
+    name: "Hospitality",
     text: "Cares for the people of the church.",
+    teams: ["Welfare", "Church Care", "Ushering"],
+  },
+  {
+    name: "Creative and Media",
+    text: "Captures our services in photos and video, runs the sound, screens and equipment, and shares the life and message of the church online through the week.",
+    teams: [
+      "Audio Visuals",
+      "Photography",
+      "Social Media",
+      "Sound and Technical",
+      "Online Church",
+    ],
+  },
+  {
+    name: "Worship",
+    text: "Leads the church in worship.",
+    teams: ["Hope Levites"],
   },
   {
     name: "Discipleship",
     text: "Helps people grow in their faith.",
+    teams: ["Sunday School", "Prayer"],
   },
   {
-    name: "Hope Ops",
-    text: "Works behind the scenes, so that everything runs well.",
+    name: "Childcare",
+    text: "Looks after the children, so that families can worship.",
   },
   {
-    name: "Media",
-    text: "Captures our services in photos and video, for everyone who joins us online.",
+    name: "Administration",
+    text: "Works behind the scenes, so that everything runs well, and plans and hosts the church’s events, from the first idea to the day itself.",
+    teams: ["Hope Ops", "Events"],
   },
-  {
-    name: "Sound & Technical",
-    text: "Runs the sound, screens and equipment, so that everyone can hear and take part.",
-  },
-  {
-    name: "Events",
-    text: "Plans and hosts the church’s events, from the first idea to the day itself.",
-  },
-  {
-    name: "Social Media",
-    text: "Shares the life and message of the church online through the week.",
-  },
-] as const;
+];
