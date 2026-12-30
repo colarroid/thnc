@@ -1,5 +1,4 @@
-// Links used by the hero's edges, the menu and the footer. They point at the current
-// thehopenation.church pages until this site has its own.
+// The church's current website, which this one replaces.
 const CHURCH = "https://thehopenation.church";
 
 /** Menu and footer links to the current website are switched off: they show,
@@ -40,7 +39,7 @@ export const site = {
   },
   menu: [
     { label: "Home", href: "/" },
-    { label: "About Hope Nation", href: `${CHURCH}/about-us` },
+    { label: "About Hope Nation", href: "/about-us" },
     { label: "Leadership", href: "/leadership" },
     { label: "Plan Your Visit", href: "/plan-your-visit" },
     { label: "Events", href: "/events" },

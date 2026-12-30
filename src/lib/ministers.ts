@@ -7,6 +7,9 @@ export type Minister = {
   slug?: string;
   /** Paragraphs; *asterisks* mark a title in italics. */
   bio?: string[];
+  /** For the card on the Leadership page. Taken from their bios, not quotes
+      of theirs, so it says where each comes from. */
+  message?: { title: string; from: string; text: string };
 };
 
 const PHOTOS = "/images/ministers";
@@ -17,6 +20,11 @@ export const ministers: Minister[] = [
     slug: "olumide-owolabi",
     role: "Senior Pastor",
     photo: `${PHOTOS}/olumide-owolabi.webp`,
+    message: {
+      title: "Built, Not Self-Made",
+      from: "The message of Pastor Olumide’s book",
+      text: "God made man, and only God can define him.",
+    },
     bio: [
       "Olumide Owolabi is a pastor, author and business leader. He and his wife, Pastor ImisiOluwa Owolabi, serve together as Lead Pastors of The Hope Nation Church.",
       "He is the author of *Built, Not Self-Made: A Man’s Guide to Building With God*. Drawing on Psalm 127, the book challenges the idea of the self-made man. Its message is simple: God made man, and only God can define him.",
@@ -29,6 +37,11 @@ export const ministers: Minister[] = [
     slug: "imisioluwa-owolabi",
     role: "Senior Pastor",
     photo: `${PHOTOS}/imisioluwa-owolabi.webp`,
+    message: {
+      title: "Faith and leadership",
+      from: "What Pastor ImisiOluwa believes",
+      text: "They are not separate journeys, but one cohesive calling.",
+    },
     bio: [
       "ImisiOluwa Owolabi is a transformational leader, pastor, strategist, certified therapist, and legacy builder who seamlessly integrates faith, strategy, and innovation to inspire sustainable hope and global leadership.",
       "She is the President of Hope365 Ministries and Founder of Dreams Meet Strategy (DMS), a globally-focused academy and consulting firm that helps individuals and organizations birth ideas, structure sustainable businesses, elevate leadership, and shape lasting legacies.",

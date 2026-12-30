@@ -3,7 +3,6 @@
 import { Fragment, useEffect, useRef } from "react";
 import { Montserrat } from "next/font/google";
 import Link from "next/link";
-import { site } from "@/lib/site";
 import HarvestMark, { REGROW_MS, regrow } from "./HarvestMark";
 import { Chevron } from "./heroButton";
 import IntroFilm from "./IntroFilm";
@@ -16,9 +15,6 @@ const STATEMENT =
 
 // Matches the top line of the year's lettering, for the line above it.
 const montserrat = Montserrat({ subsets: ["latin"], weight: "700" });
-
-const learnMore =
-  site.menu.find((m) => m.label === "About Hope Nation")?.href ?? "/";
 
 // The title, letter by letter (words kept whole so lines never break mid-word).
 const TITLE = STATEMENT.replaceAll("*", "");
@@ -157,14 +153,9 @@ export default function Intro() {
           </div>
 
           <p className={s.about} data-reveal="">
-            <a
-              className={s.more}
-              href={learnMore}
-              target="_blank"
-              rel="noopener"
-            >
+            <Link className={s.more} href="/about-us">
               Learn more
-            </a>
+            </Link>
           </p>
 
           <div className={s.line} data-reveal="grow" aria-hidden="true" />

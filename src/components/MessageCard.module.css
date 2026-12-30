@@ -1,0 +1,130 @@
+.card {
+  position: relative;
+  display: grid;
+  border-radius: 2.4rem;
+  background: #f6f2ee;
+}
+
+.messages {
+  display: grid;
+}
+
+.messages > div {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 4.8rem;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 1.2rem;
+  transition:
+    opacity 0.3s,
+    translate 0.3s,
+    visibility 0.3s;
+}
+
+/* The next one comes in as the last goes. */
+.messages > div[data-on] {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+  transition:
+    opacity 0.6s 0.2s,
+    translate 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+    visibility 0s;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 5.6rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.from {
+  margin: 1.2rem 0 0;
+  font-size: max(1.8rem, 13px);
+  line-height: 1.4;
+  color: #655a52;
+}
+
+.text {
+  max-width: 17em;
+  margin: 5.6rem 0 6rem;
+  font-family: var(--f-serif);
+  font-size: 4rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.7em;
+  margin-top: auto;
+  padding: 0.6rem 0;
+  font-size: max(1.8rem, 14px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.more svg {
+  height: 0.72em;
+  transition: translate 0.3s;
+}
+
+.more:hover {
+  color: #d40027;
+}
+
+.more:hover svg {
+  translate: 0.3em 0;
+}
+
+/* ---------- whose words: in the lower right ---------- */
+.names {
+  position: absolute;
+  right: 4.8rem;
+  bottom: 4.8rem;
+  display: flex;
+  column-gap: 2.4rem;
+}
+
+.names button {
+  padding: 0.6rem 0;
+  border-bottom: 2px solid transparent;
+  font-size: max(1.7rem, 13px);
+  line-height: 1.4;
+  color: #655a52;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.names button:hover,
+.names [aria-pressed="true"] {
+  color: #1a1410;
+}
+
+.names [aria-pressed="true"] {
+  border-color: #1a1410;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .messages > div,
+  .messages > div[data-on] {
+    translate: 0;
+    transition: none;
+  }
+}
+
+/* Computers only: there is no room beside the people on smaller screens. */
+@media (max-width: 991px) {
+  .card {
+    display: none;
+  }
+}
