@@ -77,12 +77,13 @@ export function serviceById(id: string) {
   return entry.id === id ? entry : undefined;
 }
 
-/** "2 days"; within the last day, "9h 05m". */
+/** "2 days 9h"; within the last day, "9h 05m". */
 export function timeLeft(seconds: number) {
   const minutes = Math.ceil(seconds / 60);
   const days = Math.floor(minutes / 1440);
-  if (days) return days === 1 ? "1 day" : `${days} days`;
-  return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
+  const hours = Math.floor(minutes / 60) % 24;
+  if (days) return `${days} ${days === 1 ? "day" : "days"} ${hours}h`;
+  return `${hours}h ${String(minutes % 60).padStart(2, "0")}m`;
 }
 
 /** "2d 9h 05m"; within the last day, without the days. */
