@@ -1,0 +1,267 @@
+/* ---------- the groups ---------- */
+.groups,
+.cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.groups {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  max-width: 124rem;
+  margin: 7rem auto 0;
+}
+
+.groups > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.groups > li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.groups h3 {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 4rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.groups h3 button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 3.2rem 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  color: var(--fg);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.groups h3 button:hover {
+  color: #d40027;
+}
+
+.groups h3 svg {
+  flex: none;
+  height: max(1.8rem, 13px);
+  margin: 0 1rem 0 2rem;
+  transition: rotate 0.5s var(--ease);
+}
+
+.groups > li[data-open] h3 svg {
+  rotate: 90deg;
+}
+
+.groups :focus-visible {
+  outline: 2px solid #a14a12;
+  outline-offset: 2px;
+}
+
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.6s var(--ease),
+    opacity 0.4s,
+    visibility 0.6s;
+}
+
+.fold > div {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.groups > li[data-open] .fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+
+/* ---------- the cards ---------- */
+.cards {
+  display: flex;
+  gap: 1.6rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards:focus-visible {
+  outline-offset: -2px;
+}
+
+.cards li {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  /* Four across. */
+  width: calc((100% - 4.8rem) / 4);
+  min-height: 34rem;
+  padding: 2.6rem;
+  border-radius: 1.2rem;
+  /* Our own streaks of black and red; each card shows another part. */
+  background: #0c090a url("/images/streaks.webp") 8% 40% / 96rem auto;
+  color: #fff;
+  scroll-snap-align: start;
+}
+
+.cards li:nth-child(2) {
+  background-position: 88% 12%;
+}
+
+.cards li:nth-child(3) {
+  background-position: 30% 96%;
+}
+
+.cards li:nth-child(4) {
+  background-position: 96% 78%;
+}
+
+.cards li:nth-child(5) {
+  background-position: 52% 30%;
+}
+
+.cards h4 {
+  margin: 0 0 auto;
+  font-family: var(--f-serif);
+  font-size: 3.2rem;
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.cards p {
+  margin: 2.8rem 0 0;
+  font-size: max(1.7rem, 14px);
+  line-height: 1.5;
+}
+
+.cards .verse {
+  margin-top: 1.6rem;
+  font-size: max(1.4rem, 12px);
+  color: #f0c9a4;
+}
+
+.arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  padding: 1.6rem 2px 2.4rem;
+}
+
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: max(4.8rem, 40px);
+  height: max(4.8rem, 40px);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.arrows button:hover:enabled {
+  border-color: #d40027;
+  color: #d40027;
+}
+
+.arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.arrows svg {
+  height: max(1.4rem, 11px);
+}
+
+.arrows button:first-child svg {
+  rotate: 180deg;
+}
+
+/* Nothing to slide while four fit. */
+@media (min-width: 992px) {
+  .cards:not(:has(> :nth-child(5))) + .arrows {
+    visibility: hidden;
+    height: 0;
+    padding-block: 0 3.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold,
+  .groups h3 svg {
+    transition: none;
+  }
+}
+
+@media (max-width: 991px) {
+  .groups {
+    margin-top: 5rem;
+  }
+
+  .groups h3 {
+    font-size: 3rem;
+  }
+
+  .groups h3 button {
+    padding: 2.4rem 0;
+  }
+
+  .cards li {
+    width: 25rem;
+    min-height: 28rem;
+    padding: 2.2rem;
+  }
+
+  .cards h4 {
+    font-size: 2.6rem;
+  }
+}
+
+/* Phones: the cards run off the side of the screen. */
+@media (max-width: 767px) {
+  .groups {
+    margin-top: 3.2rem;
+  }
+
+  .groups h3 {
+    font-size: 2.6rem;
+  }
+
+  .groups h3 button {
+    padding: 2rem 0;
+  }
+
+  .fold {
+    margin-right: calc(var(--edge) * -1);
+  }
+
+  .cards {
+    padding-right: var(--edge);
+  }
+
+  .arrows {
+    padding-right: var(--edge);
+  }
+
+  .cards p {
+    font-size: 1.5rem;
+  }
+
+  .cards .verse {
+    font-size: 1.3rem;
+  }
+}

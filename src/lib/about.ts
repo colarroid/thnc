@@ -167,70 +167,86 @@ export const cornerstones: Verse[] = [
   },
 ];
 
-export const values: Verse[] = [
+/** The church's thirteen core values. The groups and their names are ours. */
+export const values: { name: string; values: Verse[] }[] = [
   {
-    title: "God is good",
-    text: "We live the Agape Way: love is our lens for life and leadership.",
-    verse: "Psalm 100:5, 1 John 4:16",
+    name: "Rooted in the Gospel",
+    values: [
+      {
+        title: "God is good",
+        text: "We live the Agape Way: love is our lens for life and leadership.",
+        verse: "Psalm 100:5, 1 John 4:16",
+      },
+      {
+        title: "Salvation",
+        text: "We joyfully embrace our identity in Christ as saved, secure, and sent.",
+        verse: "Romans 1:16, 2 Corinthians 5:17",
+      },
+      {
+        title: "The Gospel of Christ",
+        text: "We preach and translate the Gospel in ways that transform lives and cultures.",
+        verse: "Romans 1:16, Acts 4:12",
+      },
+      {
+        title: "The Word",
+        text: "We are rooted in the transformative power of God’s Word.",
+        verse: "2 Timothy 3:16–17, Hebrews 4:12",
+      },
+    ],
   },
   {
-    title: "Salvation",
-    text: "We joyfully embrace our identity in Christ as saved, secure, and sent.",
-    verse: "Romans 1:16, 2 Corinthians 5:17",
+    name: "Led by His presence",
+    values: [
+      {
+        title: "His presence",
+        text: "God’s presence is our pursuit: it defines our atmosphere and fuels our mission.",
+        verse: "Exodus 33:14, Psalm 16:11",
+      },
+      {
+        title: "Intercession",
+        text: "We are a praying people, standing in the gap for our church, communities, and nations.",
+        verse: "Ezekiel 22:30, 1 Thessalonians 5:17",
+      },
+      {
+        title: "Hearing the voice of God",
+        text: "We are a prophetic people who listen, discern, and obey His leading.",
+        verse: "John 10:27, Amos 3:7",
+      },
+      {
+        title: "The supernatural",
+        text: "We walk in the Spirit and believe in signs, wonders, and miracles as normal Kingdom life.",
+        verse: "Mark 16:17–18, Acts 2:17",
+      },
+    ],
   },
   {
-    title: "The Gospel of Christ",
-    text: "We preach and translate the Gospel in ways that transform lives and cultures.",
-    verse: "Romans 1:16, Acts 4:12",
-  },
-  {
-    title: "His presence",
-    text: "God’s presence is our pursuit: it defines our atmosphere and fuels our mission.",
-    verse: "Exodus 33:14, Psalm 16:11",
-  },
-  {
-    title: "The Word",
-    text: "We are rooted in the transformative power of God’s Word.",
-    verse: "2 Timothy 3:16–17, Hebrews 4:12",
-  },
-  {
-    title: "Intercession",
-    text: "We are a praying people, standing in the gap for our church, communities, and nations.",
-    verse: "Ezekiel 22:30, 1 Thessalonians 5:17",
-  },
-  {
-    title: "Hearing the voice of God",
-    text: "We are a prophetic people who listen, discern, and obey His leading.",
-    verse: "John 10:27, Amos 3:7",
-  },
-  {
-    title: "The supernatural",
-    text: "We walk in the Spirit and believe in signs, wonders, and miracles as normal Kingdom life.",
-    verse: "Mark 16:17–18, Acts 2:17",
-  },
-  {
-    title: "Healthy family and community",
-    text: "We intentionally build strong marriages, families, and authentic covenant communities.",
-    verse: "Psalm 68:6, Ephesians 5:21–33",
-  },
-  {
-    title: "Honor",
-    text: "We value every person, gift, and grace with Christlike humility and respect.",
-    verse: "Romans 12:10, 1 Peter 2:17",
-  },
-  {
-    title: "Generosity",
-    text: "We reflect the heart of our Father by giving freely and sacrificially.",
-    verse: "2 Corinthians 9:6–8, Acts 20:35",
-  },
-  {
-    title: "Hope",
-    text: "We are a glorious church, igniting hope and light in dark places.",
-    verse: "Romans 15:13, Colossians 1:27",
-  },
-  {
-    title: "Kingdom advancement",
-    text: "We are committed to evangelism, discipleship, and stewarding an Ekklesia mindset in every sphere.",
-    verse: "Matthew 6:10, Isaiah 9:7",
+    name: "Sent to people",
+    values: [
+      {
+        title: "Healthy family and community",
+        text: "We intentionally build strong marriages, families, and authentic covenant communities.",
+        verse: "Psalm 68:6, Ephesians 5:21–33",
+      },
+      {
+        title: "Honor",
+        text: "We value every person, gift, and grace with Christlike humility and respect.",
+        verse: "Romans 12:10, 1 Peter 2:17",
+      },
+      {
+        title: "Generosity",
+        text: "We reflect the heart of our Father by giving freely and sacrificially.",
+        verse: "2 Corinthians 9:6–8, Acts 20:35",
+      },
+      {
+        title: "Hope",
+        text: "We are a glorious church, igniting hope and light in dark places.",
+        verse: "Romans 15:13, Colossians 1:27",
+      },
+      {
+        title: "Kingdom advancement",
+        text: "We are committed to evangelism, discipleship, and stewarding an Ekklesia mindset in every sphere.",
+        verse: "Matthew 6:10, Isaiah 9:7",
+      },
+    ],
   },
 ];

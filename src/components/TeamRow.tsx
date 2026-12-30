@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { bioPath, type Team } from "@/lib/ministers";
 import MessageCard from "./MessageCard";
 import RowArrows from "./RowArrows";
@@ -13,6 +13,14 @@ import s from "./Teams.module.css";
 export default function TeamRow({ team }: { team: Team }) {
   const rowRef = useRef<HTMLUListElement>(null);
   const speakers = team.members.filter((m) => m.message);
+  // Whose message the card shows, and whether the pointer keeps it there.
+  const [at, setAt] = useState(0);
+  const [held, setHeld] = useState(false);
+  const show = (i: number) => {
+    if (i < 0) return;
+    setAt(i);
+    setHeld(true);
+  };
   const titleId = `${team.id}-title`;
   return (
     <section id={team.id} className={s.team} aria-labelledby={titleId}>
@@ -39,7 +47,14 @@ export default function TeamRow({ team }: { team: Team }) {
           aria-labelledby={titleId}
         >
           {team.members.map((m) => (
-            <li key={m.name} className={s.person}>
+            <li
+              key={m.name}
+              className={s.person}
+              onMouseEnter={() => show(speakers.indexOf(m))}
+              onMouseLeave={() => setHeld(false)}
+              onFocus={() => show(speakers.indexOf(m))}
+              onBlur={() => setHeld(false)}
+            >
               <div className={s.photo} data-reveal="image">
                 <Image
                   src={m.photo}
@@ -69,7 +84,9 @@ export default function TeamRow({ team }: { team: Team }) {
             </li>
           ))}
         </ul>
-        {speakers.length > 0 && <MessageCard people={speakers} />}
+        {speakers.length > 0 && (
+          <MessageCard people={speakers} at={at} held={held} go={setAt} />
+        )}
       </div>
     </section>
   );

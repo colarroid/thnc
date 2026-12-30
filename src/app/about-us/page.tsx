@@ -1,7 +1,9 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Beliefs from "@/components/Beliefs";
+import Values from "@/components/Values";
 import Footer from "@/components/Footer";
 import GlowHero from "@/components/GlowHero";
 import h from "@/components/Hero.module.css";
@@ -121,27 +123,19 @@ export default function About() {
             className={`${s.section} ${s.sand}`}
             aria-labelledby="how-title"
           >
-            <p className={g.label}>Our how</p>
-            <h2 id="how-title" className={g.title}>
-              How we live out the vision.
-            </h2>
-            <ul className={s.how} data-reveal-each="">
-              {how.map(({ title, text }) => (
-                <li key={title}>
-                  <h3>{title}</h3>
-                  <p className={g.text}>{text}</p>
-                </li>
-              ))}
-            </ul>
-            <h2 className={`${g.label} ${s.strategyTitle}`}>Our strategy</h2>
-            <dl className={s.strategy} data-reveal-each="">
-              {strategy.map(({ title, text }) => (
-                <div key={title}>
-                  <dt>{title}</dt>
-                  <dd className={g.text}>{text}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className={s.how}>
+              <div>
+                <p className={g.label}>Our how</p>
+                <h2 id="how-title" className={g.title}>
+                  How we live out the vision.
+                </h2>
+              </div>
+              <Rows name="how" items={how} />
+            </div>
+            <div className={s.how}>
+              <h2 className={g.title}>Our strategy.</h2>
+              <Rows name="strategy" items={strategy} />
+            </div>
           </section>
 
           <section
@@ -161,23 +155,18 @@ export default function About() {
             className={`${s.section} ${s.ruled}`}
             aria-labelledby="values-title"
           >
-            <div className={s.values}>
-              {/* The title takes the first places, so the thirteen values
-                  fill the rest without a gap. */}
-              <div className={s.valuesHead}>
-                <p className={g.label}>Core values</p>
-                <h2 id="values-title" className={g.title}>
-                  What matters to us.
-                </h2>
-              </div>
-              {values.map(({ title, text, verse }) => (
-                <div key={title} className={s.value} data-reveal="fade">
-                  <h3>{title}</h3>
-                  <p className={g.text}>{text}</p>
-                  <p className={s.verse}>{whole(verse)}</p>
-                </div>
-              ))}
+            <div className={s.narrow}>
+              <p className={g.label}>Core values</p>
+              <h2 id="values-title" className={g.title}>
+                What matters to us.
+              </h2>
             </div>
+            <Values
+              groups={values.map(({ name, values }) => ({
+                name,
+                values: values.map((v) => ({ ...v, verse: whole(v.verse) })),
+              }))}
+            />
           </section>
 
           <section
@@ -190,19 +179,36 @@ export default function About() {
               <h2 id="cornerstones-title" className={g.title}>
                 The truths we stand on.
               </h2>
-              <ol className={s.stones} data-reveal-each="">
-                {cornerstones.map(({ title, text, verse }, i) => (
-                  <li key={title}>
-                    <span className={s.number} aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <h3>{title}</h3>
-                    <p className={g.text}>{text}</p>
-                    <p className={s.verse}>{whole(verse)}</p>
-                  </li>
-                ))}
-              </ol>
             </div>
+            <ol
+              className={s.stones}
+              style={
+                {
+                  "--of": cornerstones.length - 1,
+                  "--all": cornerstones.map((_, i) => `--stone-${i}`).join(),
+                } as CSSProperties
+              }
+            >
+              {cornerstones.map(({ title, text, verse }, i) => (
+                <li
+                  key={title}
+                  style={
+                    {
+                      "--i": i,
+                      "--own": `--stone-${i}`,
+                      "--next": `--stone-${i + 1}`,
+                    } as CSSProperties
+                  }
+                >
+                  <span className={s.number} aria-hidden="true">
+                    {two(i + 1)} / {two(cornerstones.length)}
+                  </span>
+                  <h3>{title}</h3>
+                  <p className={g.text}>{text}</p>
+                  <p className={s.stoneVerse}>{whole(verse)}</p>
+                </li>
+              ))}
+            </ol>
           </section>
 
           <section
@@ -253,5 +259,32 @@ export default function About() {
       </main>
       <Footer />
     </>
+  );
+}
+
+const two = (n: number) => String(n).padStart(2, "0");
+
+/** Titles that open on their text. One name between them: opening one closes
+    the last. */
+function Rows({
+  name,
+  items,
+}: {
+  name: string;
+  items: { title: string; text: string }[];
+}) {
+  return (
+    <ul className={`${g.list} ${s.rows}`} data-reveal-each="">
+      {items.map(({ title, text }, i) => (
+        <li key={title}>
+          <details name={name} open={i === 0}>
+            <summary>
+              <h3>{title}</h3>
+            </summary>
+            <p className={g.text}>{text}</p>
+          </details>
+        </li>
+      ))}
+    </ul>
   );
 }

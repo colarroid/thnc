@@ -71,8 +71,8 @@
 }
 
 .names button {
+  position: relative;
   padding: 0.6rem 0;
-  border-bottom: 2px solid transparent;
   font-size: max(1.7rem, 13px);
   line-height: 1.4;
   color: #655a52;
@@ -85,11 +85,45 @@
   color: #1a1410;
 }
 
-.names [aria-pressed="true"] {
-  border-color: #1a1410;
+/* A line under the one shown, filling until the next one's turn. */
+.names [aria-pressed="true"]::after,
+.names i {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #d5cbc1;
+}
+
+.names i {
+  z-index: 1;
+  background: #d40027;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.names [aria-pressed="true"] i {
+  animation: fill 6s linear forwards;
+}
+
+.card[data-held] .names i,
+.card:hover .names i,
+.card:focus-within .names i {
+  animation-play-state: paused;
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .names [aria-pressed="true"] i {
+    transform: none;
+    animation: none;
+  }
+
   .messages > div,
   .messages > div[data-on] {
     translate: 0;
