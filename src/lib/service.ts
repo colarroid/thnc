@@ -77,13 +77,19 @@ export function serviceById(id: string) {
   return entry.id === id ? entry : undefined;
 }
 
-/** "2 days 9h"; within the last day, "9h 05m". */
+/** "2 days 9h", or "1 day 40m" when no whole hour is over; within the last
+    day "9h 05m", and within the last hour "40m". */
 export function timeLeft(seconds: number) {
-  const minutes = Math.ceil(seconds / 60);
-  const days = Math.floor(minutes / 1440);
-  const hours = Math.floor(minutes / 60) % 24;
-  if (days) return `${days} ${days === 1 ? "day" : "days"} ${hours}h`;
-  return `${hours}h ${String(minutes % 60).padStart(2, "0")}m`;
+  const total = Math.ceil(seconds / 60);
+  const days = Math.floor(total / 1440);
+  const hours = Math.floor(total / 60) % 24;
+  const minutes = total % 60;
+  if (days) {
+    const rest = hours ? ` ${hours}h` : minutes ? ` ${minutes}m` : "";
+    return `${days} ${days === 1 ? "day" : "days"}${rest}`;
+  }
+  if (!hours) return `${minutes}m`;
+  return `${hours}h ${String(minutes).padStart(2, "0")}m`;
 }
 
 /** "2d 9h 05m"; within the last day, without the days. */
