@@ -58,7 +58,7 @@ export default function TeamList() {
       <div>
         <p className={s.label}>Serve</p>
         <h2 id="teams-title" className={s.title}>
-          Use your gifts on a team.
+          Use your gifts in a team.
         </h2>
         <ul className={s.list} data-reveal-each="">
           {/* One name between them: opening one closes the last. */}
