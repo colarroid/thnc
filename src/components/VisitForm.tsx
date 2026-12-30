@@ -3,7 +3,7 @@
 import { useActionState, useSyncExternalStore } from "react";
 import { planVisit, type VisitState } from "@/app/plan-your-visit/actions";
 import { parties } from "@/lib/parties";
-import { visitDays } from "@/lib/service";
+import { visitDays, type ChurchEvent } from "@/lib/events";
 import { Field, Pick, Trap, useForm } from "./FormFields";
 import s from "./ContactForm.module.css";
 
@@ -20,20 +20,25 @@ const BLANK = {
 // The days depend on today's date, so only the browser knows them. As one
 // string, it stays the same until they change.
 const never = () => () => {};
-const days = () =>
-  visitDays(Date.now())
+const days = (events: ChurchEvent[]) =>
+  visitDays(events, Date.now())
     .map((d) => d.label)
     .join("|");
 
-/** The Plan Your Visit page's form, to say you are coming. */
-export default function VisitForm() {
+/** The Plan Your Visit page's form, to say you are coming on a Sunday or to
+    one of the `events`. */
+export default function VisitForm({ events }: { events: ChurchEvent[] }) {
   const [state, send, pending] = useActionState(planVisit, EMPTY);
   const { values, wrong, set, field, onSubmit, formRef, thanksRef } = useForm(
     state,
     send,
     BLANK,
   );
-  const options = useSyncExternalStore(never, days, () => "").split("|");
+  const options = useSyncExternalStore(
+    never,
+    () => days(events),
+    () => "",
+  ).split("|");
   const { sent, failed } = state;
 
   if (sent)

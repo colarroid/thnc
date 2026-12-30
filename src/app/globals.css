@@ -14,6 +14,11 @@
   --f-serif: var(--font-reckless), Georgia, serif;
   --f-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   --edge: 6rem;
+  /* The home page's sections, as wide as "Who we are": the middle ten of its
+     twelve columns (Intro.module.css). */
+  --side: calc(
+    (100% - min(100%, 192rem)) / 2 + (min(100%, 192rem) - 56rem) / 12 + 10rem
+  );
   --txt-edge: 1.4rem;
 }
 
@@ -75,6 +80,7 @@ html {
   }
   :root {
     --edge: 4rem;
+    --side: var(--edge);
   }
 }
 

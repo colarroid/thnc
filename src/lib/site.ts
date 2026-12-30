@@ -36,7 +36,7 @@ export const site = {
     { label: "About Hope Nation", href: `${CHURCH}/about-us` },
     { label: "Leadership", href: "/leadership" },
     { label: "Plan Your Visit", href: "/plan-your-visit" },
-    { label: "Events", href: `${CHURCH}/events/` },
+    { label: "Events", href: "/events" },
     { label: "Get Involved", href: `${CHURCH}/get-involved` },
     { label: "Watch", href: "/watch" },
     { label: "Promise of the Year", href: "/promise-of-the-year" },

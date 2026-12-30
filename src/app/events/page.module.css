@@ -1,0 +1,83 @@
+.page {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.coming {
+  padding: 13rem var(--edge) 16rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  margin-bottom: 6.4rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 7.2rem;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.button {
+  --fill: #d40027;
+  --on-fill: #fff;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.8em;
+  padding: 1.05em 1.7em;
+  background: #1a1410;
+  color: #fff;
+  font-size: max(1.8rem, 13px);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.button svg {
+  height: 0.72em;
+}
+
+.none {
+  margin: 0;
+  font-size: max(2rem, 15px);
+  line-height: 1.5;
+}
+
+@media (max-width: 991px) {
+  .coming {
+    padding-block: 10rem;
+  }
+
+  .head {
+    margin-bottom: 4.8rem;
+  }
+
+  .title {
+    font-size: 4.8rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .coming {
+    padding-block: 7rem 8rem;
+  }
+
+  .head {
+    margin-bottom: 3.2rem;
+  }
+
+  .title {
+    font-size: 3.6rem;
+  }
+
+  /* The hero has the same button, just above. */
+  .button {
+    display: none;
+  }
+}

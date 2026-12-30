@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { Chevron } from "./heroButton";
+import Pillars from "./Pillars";
 import s from "./Gather.module.css";
 
 const { map } = site.contact;
@@ -59,7 +60,7 @@ const ways = [
 ];
 
 /** The three ways to join the church, side by side with a line between them
-    and at both ends. */
+    and at both ends; then what they will find there. */
 export default function Gather() {
   return (
     <section className={s.gather} aria-labelledby="gather-title">
@@ -100,6 +101,7 @@ export default function Gather() {
           </article>
         ))}
       </div>
+      <Pillars />
     </section>
   );
 }

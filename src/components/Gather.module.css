@@ -2,7 +2,7 @@
 .gather {
   position: relative;
   z-index: 3;
-  padding: 20rem var(--edge);
+  padding: 20rem var(--side);
   /* Ruled off from its neighbours, right across the screen. */
   border-block: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
 }
@@ -212,8 +212,9 @@
     height: 1px;
   }
 
+  /* The first of the big lines below has its own. */
   .way:last-child::after {
-    inset: auto 0 0;
+    content: none;
   }
 
   .icon {

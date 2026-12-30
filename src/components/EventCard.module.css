@@ -1,0 +1,152 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6.4rem 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+}
+
+/* Lit from the left and the top corner, and deeper at the foot. */
+.picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 2.4rem;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 10% 62%,
+      rgb(255 255 255 / 0.34),
+      transparent 56%
+    ),
+    radial-gradient(circle at 98% 0, rgb(255 255 255 / 0.24), transparent 40%),
+    radial-gradient(circle at 104% 104%, rgb(0 0 0 / 0.34), transparent 62%),
+    var(--colour);
+  color: #fff;
+}
+
+.picture img {
+  object-fit: cover;
+}
+
+.date {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 3.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  font-variant-numeric: lining-nums;
+}
+
+.date span {
+  display: block;
+  font-size: 1.9em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.department {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  padding: 0.5em 0.8em;
+  border-radius: 0.8rem;
+  background: rgb(0 0 0 / 0.28);
+  font-size: max(1.4rem, 11px);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.card h3 {
+  margin: 2.4rem 0 0;
+  font-family: var(--f-serif);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/* The whole card is the link. */
+.card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2.4rem;
+}
+
+.card h3 a:focus-visible {
+  outline: none;
+}
+
+.card h3 a:focus-visible::after {
+  outline: 2px solid #a14a12;
+  outline-offset: 4px;
+}
+
+.card > p {
+  margin: 1rem 0 0;
+  font-size: max(1.8rem, 13px);
+  line-height: 1.45;
+  color: var(--txt-body);
+}
+
+@media (hover: hover) {
+  .card h3 a {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px
+      no-repeat;
+    transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card:hover h3 a {
+    background-size: 100% 1px;
+  }
+}
+
+@media (max-width: 991px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4.8rem 1.6rem;
+  }
+
+  .date {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .cards {
+    gap: 3.6rem 1.4rem;
+  }
+
+  .picture {
+    border-radius: 1.2rem;
+  }
+
+  .date {
+    font-size: 2.2rem;
+  }
+
+  .department {
+    top: 1rem;
+    left: 1rem;
+    border-radius: 0.6rem;
+    font-size: 11px;
+  }
+
+  .card h3 {
+    margin-top: 1.4rem;
+    font-size: 2.1rem;
+  }
+
+  .card > p {
+    margin-top: 0.6rem;
+    font-size: 1.4rem;
+  }
+}

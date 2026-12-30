@@ -1,4 +1,5 @@
 import type { Viewport } from "next";
+import ComingUp from "@/components/ComingUp";
 import Footer from "@/components/Footer";
 import Gather from "@/components/Gather";
 import Hero from "@/components/Hero";
@@ -14,6 +15,7 @@ export default function Home() {
         <Hero />
         <Intro />
         <Gather />
+        <ComingUp />
       </main>
       <Footer />
     </>

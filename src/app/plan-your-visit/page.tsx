@@ -8,6 +8,7 @@ import h from "@/components/Hero.module.css";
 import { Chevron } from "@/components/heroButton";
 import SiteHeader from "@/components/SiteHeader";
 import VisitForm from "@/components/VisitForm";
+import { getEvents } from "@/lib/eventStore";
 import { site } from "@/lib/site";
 import rows from "../give/page.module.css";
 import s from "./page.module.css";
@@ -68,7 +69,8 @@ const steps = [
   },
 ];
 
-export default function PlanYourVisit() {
+export default async function PlanYourVisit() {
+  const events = (await getEvents()).filter((e) => e.visit);
   return (
     <>
       <SiteHeader />
@@ -159,7 +161,7 @@ export default function PlanYourVisit() {
                 <Link href="/watch">Watch online instead</Link>
               </p>
             </div>
-            <VisitForm />
+            <VisitForm events={events} />
           </section>
 
           <section className={s.where} aria-labelledby="where-title">

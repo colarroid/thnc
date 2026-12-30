@@ -2,7 +2,8 @@
 
 import { appendFile, mkdir } from "node:fs/promises";
 import { parties } from "@/lib/parties";
-import { visitDays } from "@/lib/service";
+import { visitDays } from "@/lib/events";
+import { getEvents } from "@/lib/eventStore";
 import { site } from "@/lib/site";
 import { database } from "@/lib/supabase";
 
@@ -32,7 +33,9 @@ export async function planVisit(
   const phone = read("phone");
   const party = read("party");
   const message = read("message");
-  const day = visitDays(Date.now()).find((d) => d.label === read("day"));
+  const day = visitDays(await getEvents(), Date.now()).find(
+    (d) => d.label === read("day"),
+  );
 
   const errors: VisitState["errors"] = {};
   if (!name) errors.name = "Add your name.";
