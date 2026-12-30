@@ -3,6 +3,8 @@
   position: relative;
   z-index: 3;
   padding: 20rem var(--side);
+  /* As behind the teaching series on the Watch page. */
+  background: #e9e1d6;
   /* Ruled off from its neighbours, right across the screen. */
   border-block: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
 }

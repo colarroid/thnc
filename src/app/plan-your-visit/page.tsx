@@ -22,50 +22,55 @@ export const metadata: Metadata = {
 
 const times = [
   {
+    name: "Sunday School",
+    text: "A time to break down God’s Word, ask questions and grow in our understanding of Scripture. There are also dedicated sessions for children and teenagers.",
+    day: "Sundays",
+    time: "7:30 AM",
+  },
+  {
+    name: "Sunday Service",
+    text: "Join us for life-changing teachings, worship and fellowship as we gather to grow in faith and experience God’s presence.",
+    day: "Sundays",
+    time: "8:20 AM",
+  },
+  {
     name: "Daily Prayers",
-    text: "Online, until 6AM.",
+    text: "Start your weekday mornings in prayer as we gather online to seek God, pray together and commit our day to Him.",
     day: "Monday to Friday",
-    time: "5:30AM",
+    time: "5:30 AM",
     link: { href: site.zoom, label: "Join on Zoom" },
   },
   {
     name: "Feed",
-    text: "Our Friday evening teaching, online.",
+    text: "Our weekday service is a time to grow in God’s Word, deepen our understanding of Scripture and fellowship together.",
     day: "Fridays",
-    time: "7:00PM",
+    time: "7:00 PM",
     link: { href: site.zoom, label: "Join on Zoom" },
-  },
-  {
-    name: "Sunday School",
-    text: "For the whole family, children and teens included, before the main service.",
-    day: "Sundays",
-    time: "7:30AM",
-  },
-  {
-    name: "Sunday Service",
-    text: "Powerful teachings, vibrant worship, and a community rooted in hope, love, and faith in Christ.",
-    day: "Sundays",
-    time: "8:20AM",
   },
 ];
 
 const steps = [
   {
     title: "Say you’re coming",
-    text: "Fill in the short form below, so we can look out for you.",
-    link: { href: "#coming", label: "Fill in the form" },
+    text: (
+      <>
+        Let us know you’re visiting by{" "}
+        <a href="#coming">filling out the short form below</a>, so we can look
+        out for you.
+      </>
+    ),
   },
   {
     title: "Meet your host",
-    text: "Someone will welcome you at the door and show you around.",
+    text: "Someone from our welcome team will be at the door to receive you and help you find your way around.",
   },
   {
     title: "Bring the family",
-    text: "Sunday School starts at 7:30AM, so everyone has a place.",
+    text: "There’s a place for everyone! Our Sunday School has dedicated sessions for children and teenagers, while everyone can take part in learning and growing together.",
   },
   {
     title: "Find your people",
-    text: "After the service, meet the pastors and the departments.",
+    text: "Get to know people, make new friends and find your place in the Hope Nation family.",
   },
 ];
 
@@ -75,17 +80,20 @@ export default async function PlanYourVisit() {
     <>
       <SiteHeader />
       <main>
-        <GlowHero status={<Countdown />} lines={["Plan your", "visit"]}>
+        <GlowHero
+          status={<Countdown />}
+          lines={["We’ve saved", "a seat for you"]}
+        >
+          <a className={`ink ${h.button} ${h.solid}`} href="#coming">
+            Say you’re coming <Chevron />
+          </a>
           <a
-            className={`ink ${h.button} ${h.solid}`}
+            className={`ink ${h.button}`}
             href={map}
             target="_blank"
             rel="noopener"
           >
             Get Directions <Chevron />
-          </a>
-          <a className={`ink ${h.button}`} href="#coming">
-            Say you’re coming <Chevron />
           </a>
         </GlowHero>
 
@@ -93,21 +101,16 @@ export default async function PlanYourVisit() {
           <section className={s.first} aria-labelledby="first-title">
             <p className={s.label}>New here?</p>
             <h2 id="first-title" className={s.line}>
-              Your first Sunday with us
+              Plan your first Sunday with us
             </h2>
             <ol className={s.steps} data-reveal-each="">
-              {steps.map(({ title, text, link }, i) => (
+              {steps.map(({ title, text }, i) => (
                 <li key={title}>
                   <span className={s.number} aria-hidden="true">
                     {i + 1}
                   </span>
                   <h3>{title}</h3>
                   <p>{text}</p>
-                  {link && (
-                    <a className={`ink ${s.button}`} href={link.href}>
-                      {link.label} <Chevron />
-                    </a>
-                  )}
                 </li>
               ))}
             </ol>
@@ -187,7 +190,7 @@ export default async function PlanYourVisit() {
                 Get Directions <Chevron />
               </a>
               <p className={s.call}>
-                Can’t find us? Call{" "}
+                Call{" "}
                 {phones.map((phone, i) => (
                   <span key={phone}>
                     {i > 0 && " or "}
