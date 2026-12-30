@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import { joinNewsletter, type NewsletterState } from "@/app/newsletter";
+import { Trap } from "./FormFields";
 import s from "./Footer.module.css";
 
 const START: NewsletterState = { step: "email" };
@@ -90,10 +91,7 @@ export default function Newsletter() {
           </div>
         </div>
       )}
-      {/* Off screen: a box only robots fill in. */}
-      <div className="sr-only" aria-hidden="true">
-        <input name="website" tabIndex={-1} autoComplete="off" />
-      </div>
+      <Trap />
       <p id="newsletter-status" role="status" className={s.problem}>
         {error}
       </p>

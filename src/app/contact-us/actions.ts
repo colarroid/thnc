@@ -1,9 +1,8 @@
 "use server";
 
-import { appendFile, mkdir } from "node:fs/promises";
 import { enquiries } from "@/lib/enquiries";
 import { site } from "@/lib/site";
-import { database } from "@/lib/supabase";
+import { save, screen, TOO_MANY } from "@/lib/submissions";
 
 type Field = "name" | "enquiry" | "subject" | "message" | "email";
 
@@ -53,19 +52,14 @@ export async function sendMessage(
       errors[field] = `Shorten the ${field} to ${max} characters or fewer.`;
   if (Object.keys(errors).length) return { errors };
 
-  // A box people can't see: only a robot fills it in.
-  if (read("website")) return { sent };
-
   try {
-    const db = database();
-    if (db) {
-      const { error } = await db.from("contact_messages").insert(row);
-      if (error) throw new Error(`contact_messages: ${error.message}`);
-    } else {
-      // Development, before the keys are set: kept in a file.
-      await mkdir(".data", { recursive: true });
-      await appendFile(".data/messages.jsonl", JSON.stringify(row) + "\n");
-    }
+    const { spam, allowed } = await screen("contact", formData, {
+      email: row.email,
+      short: [row.name, row.subject],
+      long: row.message,
+    });
+    if (!allowed) return { failed: TOO_MANY };
+    await save("contact_messages", row, spam);
     return { sent };
   } catch (e) {
     console.error("Contact message failed:", e);

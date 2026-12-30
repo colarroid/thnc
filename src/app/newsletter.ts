@@ -1,6 +1,7 @@
 "use server";
 
 import { appendFile, mkdir } from "node:fs/promises";
+import { withMark, screen, TOO_MANY } from "@/lib/submissions";
 import { database } from "@/lib/supabase";
 
 type Field = "email" | "firstName" | "lastName";
@@ -67,34 +68,38 @@ export async function joinNewsletter(
   const next: NewsletterState = naming
     ? { step: "done", typed }
     : { step: "name", typed };
-  // A box people can't see: only a robot fills it in.
-  if (read("website")) return { step: "done" };
-
   const address = { email: email.toLowerCase() };
   const name = { first_name: firstName, last_name: lastName };
   try {
+    const { spam, allowed } = await screen("newsletter", formData, {
+      email,
+      short: [firstName, lastName],
+    });
+    if (!allowed) return again(TOO_MANY);
     const db = database();
     if (db) {
       const list = db.from("newsletter_subscribers");
       // Joining twice is fine, and gets the same answer: the form shouldn't
       // tell anyone whose address is on the list. Nor can it change a name
       // that is already there.
-      const { error } = naming
-        ? await list
-            .update(name)
-            .eq("email", address.email)
-            .is("first_name", null)
-        : await list.upsert(address, {
-            onConflict: "email",
-            ignoreDuplicates: true,
-          });
+      const { error } = await withMark(spam, (mark) =>
+        naming
+          ? list
+              .update({ ...name, ...mark })
+              .eq("email", address.email)
+              .is("first_name", null)
+          : list.upsert(
+              { ...address, ...mark },
+              { onConflict: "email", ignoreDuplicates: true },
+            ),
+      );
       if (error) throw new Error(`newsletter_subscribers: ${error.message}`);
     } else {
       // Development, before the keys are set: kept in a file.
       await mkdir(".data", { recursive: true });
       await appendFile(
         ".data/newsletter.jsonl",
-        JSON.stringify(naming ? { ...address, ...name } : address) + "\n",
+        JSON.stringify({ ...address, ...(naming && name), spam }) + "\n",
       );
     }
     return next;

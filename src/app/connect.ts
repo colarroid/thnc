@@ -1,9 +1,8 @@
 "use server";
 
-import { appendFile, mkdir } from "node:fs/promises";
 import { genders, statuses, type Kind } from "@/lib/connect";
 import { site } from "@/lib/site";
-import { database } from "@/lib/supabase";
+import { save, screen, TOO_MANY } from "@/lib/submissions";
 
 type Field = "name" | "phone" | "email" | "gender" | "status" | "team";
 
@@ -59,9 +58,6 @@ export async function joinUs(
   if (Object.keys(errors).length) return { errors };
 
   const sent = { name, gender, status };
-  // A box people can't see: only a robot fills it in.
-  if (read("website")) return { sent };
-
   const row = {
     kind,
     name,
@@ -72,15 +68,12 @@ export async function joinUs(
     team: team || null,
   };
   try {
-    const db = database();
-    if (db) {
-      const { error } = await db.from("connections").insert(row);
-      if (error) throw new Error(`connections: ${error.message}`);
-    } else {
-      // Development, before the keys are set: kept in a file.
-      await mkdir(".data", { recursive: true });
-      await appendFile(".data/connections.jsonl", JSON.stringify(row) + "\n");
-    }
+    const { spam, allowed } = await screen("connect", formData, {
+      email,
+      short: [name, phone, team],
+    });
+    if (!allowed) return { failed: TOO_MANY };
+    await save("connections", row, spam);
     return { sent };
   } catch (e) {
     console.error("Connection not saved:", e);

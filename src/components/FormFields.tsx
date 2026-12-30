@@ -63,15 +63,27 @@ export function useForm<Name extends string>(
   return { values, wrong, set, field, onSubmit, formRef, thanksRef };
 }
 
-/** A box people can't see: only a robot fills it in. */
-export const Trap = () => (
-  <div className="sr-only" aria-hidden="true">
-    <label>
-      Leave this empty
-      <input name="website" tabIndex={-1} autoComplete="off" />
-    </label>
-  </div>
-);
+/** What tells people from robots (submissions.ts): a box people can't see, and
+    how long the form was open, added as it is sent. */
+export function Trap() {
+  const ref = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const form = ref.current?.form;
+    const opened = performance.now();
+    const add = (e: FormDataEvent) =>
+      e.formData.set("took", String(Math.round(performance.now() - opened)));
+    form?.addEventListener("formdata", add);
+    return () => form?.removeEventListener("formdata", add);
+  }, []);
+  return (
+    <div className="sr-only" aria-hidden="true">
+      <label>
+        Leave this empty
+        <input ref={ref} name="website" tabIndex={-1} autoComplete="off" />
+      </label>
+    </div>
+  );
+}
 
 /** A box with its label resting in it. The label moves up out of the way once
     the box is in use or filled in, and a line draws itself underneath. */

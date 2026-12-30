@@ -1,11 +1,10 @@
 "use server";
 
-import { appendFile, mkdir } from "node:fs/promises";
 import { parties } from "@/lib/parties";
 import { visitDays } from "@/lib/events";
 import { getEvents } from "@/lib/eventStore";
 import { site } from "@/lib/site";
-import { database } from "@/lib/supabase";
+import { save, screen, TOO_MANY } from "@/lib/submissions";
 
 type Field = "name" | "email" | "phone" | "day" | "party" | "message";
 
@@ -59,9 +58,6 @@ export async function planVisit(
   if (!day || Object.keys(errors).length) return { errors };
 
   const sent = { name, day: day.label };
-  // A box people can't see: only a robot fills it in.
-  if (read("website")) return { sent };
-
   const row = {
     visit_on: day.date,
     service: day.label,
@@ -72,15 +68,13 @@ export async function planVisit(
     message: message || null,
   };
   try {
-    const db = database();
-    if (db) {
-      const { error } = await db.from("visits").insert(row);
-      if (error) throw new Error(`visits: ${error.message}`);
-    } else {
-      // Development, before the keys are set: kept in a file.
-      await mkdir(".data", { recursive: true });
-      await appendFile(".data/visits.jsonl", JSON.stringify(row) + "\n");
-    }
+    const { spam, allowed } = await screen("visit", formData, {
+      email,
+      short: [name, phone],
+      long: message,
+    });
+    if (!allowed) return { failed: TOO_MANY };
+    await save("visits", row, spam);
     return { sent };
   } catch (e) {
     console.error("Visit not saved:", e);
