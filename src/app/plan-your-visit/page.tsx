@@ -41,7 +41,7 @@ const times = [
     link: { href: site.zoom, label: "Join on Zoom" },
   },
   {
-    name: "Feed",
+    name: "FEED",
     text: "Our weekday service is a time to grow in God’s Word, deepen our understanding of Scripture and fellowship together.",
     day: "Fridays",
     time: "7:00 PM",

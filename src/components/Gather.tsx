@@ -45,8 +45,8 @@ const ways = [
   },
   {
     icon: MARK,
-    title: "Feed",
-    text: "Join us every Friday at 7:00 PM for Feed, our online weekday service. Come be part of a time of the Word and fellowship.",
+    title: "FEED",
+    text: "Join us every Friday at 7:00 PM for FEED, our online weekday service. Come be part of a time of the Word and fellowship.",
     href: site.zoom,
     action: "Join on Zoom",
   },

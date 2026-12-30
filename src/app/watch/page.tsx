@@ -62,7 +62,7 @@ const ways = [
 // those two open a search of the channel.
 const series = [
   {
-    title: "Feed",
+    title: "FEED",
     href: playlist("PLqmrNcbZJf5YGm-DtuvTws4hMHzCzmV2s"),
     image: thumbnail("36ApUFC8oLQ"),
   },

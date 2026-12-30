@@ -15,9 +15,10 @@ set image_url  = '/images/events/24-hour-prayers.webp',
 where title = '24-Hour Prayers';
 
 update public.events
-set image_url  = '/images/events/feed.webp',
+set title      = 'FEED',
+    image_url  = '/images/events/feed.webp',
     updated_at = now()
-where title = 'Feed';
+where title in ('Feed', 'FEED');
 
 update public.events
 set image_url  = '/images/events/tikvah-hour.webp',
@@ -36,3 +37,8 @@ update public.events
 set image_url  = '/images/events/street-church.webp',
     updated_at = now()
 where title = 'Street Church';
+
+update public.events
+set image_url  = '/images/events/fasting-and-prayers.webp',
+    updated_at = now()
+where title = 'Fasting & Prayers';

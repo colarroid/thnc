@@ -12,7 +12,7 @@ const pillars = [
   {
     name: "Powerful teachings",
     href: "/watch",
-    parts: ["Sunday School", "Feed", "Recalibrate", "Sermons online"],
+    parts: ["Sunday School", "FEED", "Recalibrate", "Sermons online"],
     colour: "#d40027",
     label: ["#1a1410", "#ffd9a0"],
   },

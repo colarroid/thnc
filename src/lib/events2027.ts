@@ -39,7 +39,11 @@ export const events2027: ChurchEvent[] = [
   // ---------- every month ----------
   ...on(
     "01-01 02-01 03-01 04-01 05-01 06-01 07-01 08-01 09-01 10-01 11-01 12-01",
-    { title: "Fasting & Prayers", department: "general" },
+    {
+      title: "Fasting & Prayers",
+      department: "general",
+      image: "/images/events/fasting-and-prayers.webp",
+    },
     3,
   ),
   ...on(
@@ -96,7 +100,7 @@ export const events2027: ChurchEvent[] = [
   ...on(
     "01-15 01-22 01-29 02-05 02-12 02-19 02-26 03-05 03-12 03-19 04-09 04-16 04-23 05-07 05-14 05-21 05-28 06-04 06-11 06-18 06-25 07-16 07-23 07-30 08-06 08-13 08-20 08-27 09-10 09-17 09-24 10-08 10-15 10-22 10-29 11-05 11-12 11-19 11-26 12-10 12-17 12-24",
     {
-      title: "Feed",
+      title: "FEED",
       department: "general",
       from: "19:00",
       link: site.zoom,

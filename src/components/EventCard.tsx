@@ -41,14 +41,20 @@ export function EventPicture({
           ];
 
   // The tag: the day over the time. Without a time, a flyer has the date
-  // there; a colour card says that itself.
+  // there (several days: the month over them, to keep it narrow); a colour
+  // card says that itself.
   const [from, to] = [event.start, event.end].map((day) =>
     sayDay(day).slice(0, 3),
   );
-  const day = from === to ? from : `${from} – ${to}`;
-  const time = event.from
-    ? sayTime(event.from).replace(/(?=[AP]M)/, " ")
-    : event.image && days.join(" ").replace(/([a-z]{3})[a-z]+$/i, "$1");
+  const [month, lastMonth] = months.map((name) => name.slice(0, 3));
+  let day = from === to ? from : `${from} – ${to}`;
+  let time = "";
+  if (event.from) time = sayTime(event.from).replace(/(?=[AP]M)/, " ");
+  else if (event.image && from === to) time = `${first} ${month}`;
+  else if (event.image) {
+    day = month === lastMonth ? month : `${month} – ${lastMonth}`;
+    time = `${first} – ${last}`;
+  }
 
   return (
     <div
