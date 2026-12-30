@@ -101,19 +101,10 @@ export default function About() {
             className={`${s.section} ${s.ruled}`}
             aria-labelledby="story-title"
           >
-            <div className={s.head}>
-              <div>
-                <p className={g.label}>Our story</p>
-                <h2 id="story-title" className={g.title}>
-                  It began with friends, hungry for God.
-                </h2>
-              </div>
-              <p className={g.text}>
-                The Hope Nation Church, formerly known as TFOLC Hope Nation, is
-                an apostolic ministry birthed out of The Fountain of Life Church
-                (TFOLC).
-              </p>
-            </div>
+            <p className={g.label}>Our story</p>
+            <h2 id="story-title" className={g.title}>
+              It began with friends, hungry for God.
+            </h2>
             <ol className={s.story} data-reveal-each="">
               {story.map(({ year, when, text }) => (
                 <li key={when}>

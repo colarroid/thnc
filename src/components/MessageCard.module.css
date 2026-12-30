@@ -1,6 +1,6 @@
 .card {
-  position: relative;
   display: grid;
+  grid-template-rows: 1fr auto;
   border-radius: 2.4rem;
   background: #f6f2ee;
 }
@@ -54,7 +54,7 @@
 
 .text {
   max-width: 17em;
-  margin: 5.6rem 0 6rem;
+  margin: 5.6rem 0 0;
   font-family: var(--f-serif);
   font-size: 4rem;
   line-height: 1.25;
@@ -62,36 +62,11 @@
   text-wrap: balance;
 }
 
-.more {
-  display: inline-flex;
-  align-items: center;
-  column-gap: 0.7em;
-  margin-top: auto;
-  padding: 0.6rem 0;
-  font-size: max(1.8rem, 14px);
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.more svg {
-  height: 0.72em;
-  transition: translate 0.3s;
-}
-
-.more:hover {
-  color: #d40027;
-}
-
-.more:hover svg {
-  translate: 0.3em 0;
-}
-
 /* ---------- whose words: in the lower right ---------- */
 .names {
-  position: absolute;
-  right: 4.8rem;
-  bottom: 4.8rem;
   display: flex;
+  justify-content: flex-end;
+  padding: 0 4.8rem 4.8rem;
   column-gap: 2.4rem;
 }
 

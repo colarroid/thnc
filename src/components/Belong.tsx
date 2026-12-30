@@ -9,11 +9,11 @@ import s from "./Belong.module.css";
 // The church at worship, most of it at the seventh anniversary. `at` keeps the
 // people in sight, and clear of the card where the picture allows.
 const slides = [
+  { image: "hall", at: "50% 65%" },
   { image: "clapping", at: "72% 35%" },
   { image: "praise", at: "72% 30%" },
   { image: "choir", at: "64% 25%" },
   { image: "singing", at: "55% 30%" },
-  { image: "hall", at: "50% 65%" },
   { image: "prayer", at: "58% 35%" },
   { image: "ministry", at: "54% 20%" },
 ];

@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { bioPath, type Minister } from "@/lib/ministers";
-import { Chevron } from "./heroButton";
+import type { Minister } from "@/lib/ministers";
 import s from "./MessageCard.module.css";
 
 /** A card beside the people it speaks for: what each of them stands for, one
@@ -19,9 +17,6 @@ export default function MessageCard({ people }: { people: Minister[] }) {
             <h3 className={s.title}>{person.message!.title}</h3>
             <p className={s.from}>{person.message!.from}</p>
             <p className={s.text}>{person.message!.text}</p>
-            <Link href={bioPath(person) ?? "/leadership"} className={s.more}>
-              Read {person.name.split(" ")[0]}’s bio <Chevron />
-            </Link>
           </div>
         ))}
       </div>

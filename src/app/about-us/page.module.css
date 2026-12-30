@@ -66,17 +66,6 @@
 }
 
 /* ---------- story ---------- */
-.head {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: end;
-  column-gap: 10rem;
-}
-
-.head > p {
-  max-width: 32em;
-}
-
 /* One line through all the dates, a dot on it for each. It fills with red as
    the page is scrolled (all red where the browser cannot do that), and fades
    out past "Today". --at: how far down the line runs. */
@@ -408,7 +397,6 @@
   }
 
   .pair,
-  .head,
   .leaders {
     column-gap: 5rem;
   }
@@ -562,7 +550,6 @@
   }
 
   .pair,
-  .head,
   .how,
   .leaders,
   .strategy div {
@@ -579,7 +566,6 @@
     font-size: 2.2rem;
   }
 
-  .head,
   .leaders {
     row-gap: 2.8rem;
   }
