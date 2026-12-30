@@ -43,6 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Links within a page glide; a new page starts at its top at once.
+      data-scroll-behavior="smooth"
       className={`${reckless.variable} ${schabo.variable} ${inter.variable}`}
     >
       <body>
