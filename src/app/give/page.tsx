@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,6 +19,12 @@ export const metadata: Metadata = {
   description: `Give to ${site.name} by bank transfer in naira, dollars, euros or pounds.`,
 };
 
+const scripture = {
+  text: "“And God is able to make all grace abound toward you, that you, always having all sufficiency in all things, may have an abundance for every good work.”",
+  verse: "2 Corinthians 9:8 (NKJV)",
+};
+const words = scripture.text.split(" ");
+
 export default function Give() {
   return (
     <>
@@ -24,7 +32,12 @@ export default function Give() {
       <main>
         <GlowHero
           status="Give under a minute."
-          lines={["Your giving", "helps carry", "hope further"]}
+          lines={[
+            "It may leave",
+            "your hand, but",
+            "it will never",
+            "leave your life.",
+          ]}
         >
           <PayOnline />
           <Link className={`ink ${h.button}`} href="/contact-us">
@@ -80,6 +93,22 @@ export default function Give() {
               <Link href="/contact-us">Contact us</Link>
             </p>
           </section>
+
+          <figure className={s.scripture}>
+            <blockquote>
+              <p>
+                {words.map((word, i) => (
+                  <Fragment key={i}>
+                    {i > 0 && " "}
+                    <span style={{ "--at": i / words.length } as CSSProperties}>
+                      {word}
+                    </span>
+                  </Fragment>
+                ))}
+              </p>
+            </blockquote>
+            <figcaption>{scripture.verse}</figcaption>
+          </figure>
         </div>
       </main>
       <Footer />

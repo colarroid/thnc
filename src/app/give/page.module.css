@@ -156,6 +156,56 @@
   text-underline-offset: 0.2em;
 }
 
+/* ---------- the scripture ---------- */
+.scripture {
+  margin: 0;
+  padding: 16rem var(--edge) 17rem;
+  background: #ebe4dc;
+  text-align: center;
+  view-timeline: --scripture block;
+}
+
+.scripture blockquote {
+  max-width: 21em;
+  margin: 0 auto;
+  font-family: var(--f-serif);
+  font-size: 6.4rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.scripture p {
+  margin: 0;
+}
+
+.scripture figcaption {
+  margin-top: 4.8rem;
+  font-size: max(1.8rem, 14px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: #8a5a22;
+}
+
+/* Its words light up one after another as it is scrolled in (all lit where
+   the browser cannot do that). --at: the word's place, 0 to 1. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scripture span {
+      animation: light linear both;
+      animation-timeline: --scripture;
+      animation-range: cover calc(18% + var(--at) * 26%) cover
+        calc(22% + var(--at) * 26%);
+    }
+  }
+}
+
+@keyframes light {
+  from {
+    color: color-mix(in srgb, var(--fg) 22%, transparent);
+  }
+}
+
 @media (max-width: 1440px) {
   .label,
   .accounts {
@@ -192,6 +242,14 @@
 
   .currency {
     font-size: 7.6rem;
+  }
+
+  .scripture {
+    padding-block: 12rem;
+  }
+
+  .scripture blockquote {
+    font-size: 4.4rem;
   }
 }
 
@@ -236,6 +294,20 @@
 
   .help {
     margin-top: 4.4rem;
+    font-size: 1.6rem;
+  }
+
+  .scripture {
+    padding-block: 9rem;
+  }
+
+  .scripture blockquote {
+    font-size: 3rem;
+    line-height: 1.25;
+  }
+
+  .scripture figcaption {
+    margin-top: 2.8rem;
     font-size: 1.6rem;
   }
 }

@@ -29,7 +29,7 @@ export default async function Events() {
       <main>
         <GlowHero
           status={next ? `Next: ${next.title}, ${sayWhen(next)}` : "What’s on"}
-          lines={["There’s always", "something on"]}
+          lines={["Catch up on", "Hope Nation"]}
         >
           <a className={`ink ${h.button} ${h.solid}`} href="#calendar">
             View Full Calendar <Chevron />
