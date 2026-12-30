@@ -172,7 +172,7 @@ export default function About() {
                 Core values
               </p>
               <h2 id="values-title" className={g.title} data-reveal="lines">
-                <Words>{"What matters to us."}</Words>
+                <Words>{"What guides us."}</Words>
               </h2>
             </div>
             <Values

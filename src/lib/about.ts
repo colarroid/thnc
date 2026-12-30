@@ -172,10 +172,10 @@ export const cornerstones: Verse[] = [
   },
 ];
 
-/** The church's fourteen core values. The groups and their names are ours. */
+/** The church's fourteen core values. The groups are ours. */
 export const values: { name: string; values: Verse[] }[] = [
   {
-    name: "Rooted in the Gospel",
+    name: "Established in Christ",
     values: [
       {
         title: "God is good",
@@ -200,7 +200,7 @@ export const values: { name: string; values: Verse[] }[] = [
     ],
   },
   {
-    name: "Led by His presence",
+    name: "Empowered by His Spirit",
     values: [
       {
         title: "His presence",
@@ -230,7 +230,7 @@ export const values: { name: string; values: Verse[] }[] = [
     ],
   },
   {
-    name: "Sent to people",
+    name: "Devoted to People",
     values: [
       {
         title: "Healthy family and community",
