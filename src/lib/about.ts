@@ -172,7 +172,7 @@ export const cornerstones: Verse[] = [
   },
 ];
 
-/** The church's thirteen core values. The groups and their names are ours. */
+/** The church's fourteen core values. The groups and their names are ours. */
 export const values: { name: string; values: Verse[] }[] = [
   {
     name: "Rooted in the Gospel",
@@ -206,6 +206,11 @@ export const values: { name: string; values: Verse[] }[] = [
         title: "His presence",
         text: "God’s presence is our pursuit: it defines our atmosphere and fuels our mission.",
         verse: "Exodus 33:14, Psalm 16:11",
+      },
+      {
+        title: "Worship",
+        text: "Worship is more than a song. It is honour, a response to His love and presence. It is surrender, love, and awe expressed from the heart.",
+        verse: "John 4:23–24, Psalm 95:6",
       },
       {
         title: "Intercession",
