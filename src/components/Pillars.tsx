@@ -12,7 +12,7 @@ const pillars = [
   {
     name: "Powerful teachings",
     href: "/watch",
-    parts: ["Sunday School", "FEED", "Recalibrate", "Sermons online"],
+    parts: ["Sunday School", "FEED", "Sermons online"],
     colour: "#d40027",
     label: ["#1a1410", "#ffd9a0"],
   },
@@ -26,7 +26,7 @@ const pillars = [
   {
     name: "Community",
     href: "/get-involved",
-    parts: ["Men of Hope", "Tikvah Woman", "Child Care", "Church Care"],
+    parts: ["Men of Hope", "Tikvah Woman", "Child Care"],
     colour: "#a3245a",
     label: ["#ffc95c", "#3a2200"],
   },
