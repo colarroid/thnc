@@ -8,11 +8,7 @@
 
 .row {
   position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) clamp(150px, 16vw, 300px);
-  align-items: start;
-  column-gap: clamp(10px, 1vw, 18px);
-  padding: clamp(10px, 1vw, 16px) 0 clamp(14px, 1.4vw, 22px);
+  padding: clamp(16px, 1.6vw, 28px) 0 clamp(20px, 2vw, 34px);
   border-top: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
 }
 
@@ -45,6 +41,8 @@
 }
 
 .name {
+  display: block;
+  width: fit-content;
   font-size: clamp(50px, 7vw, 160px);
   font-weight: 500;
   line-height: 0.88;
@@ -54,34 +52,26 @@
   padding-bottom: 0.06em;
   transition:
     opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-    color 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+    color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .name:focus-visible {
   outline: none;
 }
 
-.number {
-  padding-top: 0.5em;
-  font-size: 14px;
-  line-height: 1.4;
-  font-variant-numeric: tabular-nums;
-}
-
+/* All on one line under the name (on phones). */
 .parts {
   display: flex;
-  flex-direction: column;
-  padding-top: 0.5em;
+  column-gap: 2.2em;
+  margin-top: clamp(12px, 1.2vw, 22px);
   font-family: var(--f-body);
   font-size: 16px;
   line-height: 1.45;
+  white-space: nowrap;
 }
 
 .parts > span {
-  transition:
-    color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .parts > :nth-child(2) {
@@ -103,12 +93,10 @@
 
 .row:is(:hover, :focus-within) .name {
   color: var(--colour);
-  transform: translateX(0.06em);
 }
 
 .row:is(:hover, :focus-within) .parts > span {
   color: var(--colour);
-  transform: translateX(0.6em);
 }
 
 .list:has(.row:hover) .row:not(:hover) .name,
@@ -161,6 +149,44 @@
   scale: 0.92;
 }
 
+/* Tablets and computers: the list in a column of its own, at the row's right. */
+@media (min-width: 768px) {
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(150px, 16vw, 300px);
+    align-items: start;
+    column-gap: clamp(10px, 1vw, 18px);
+    padding: clamp(10px, 1vw, 16px) 0 clamp(14px, 1.4vw, 22px);
+  }
+
+  .name {
+    transition:
+      opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+      color 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .parts {
+    flex-direction: column;
+    margin-top: 0;
+    padding-top: 0.5em;
+  }
+
+  .parts > span {
+    transition:
+      color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .row:is(:hover, :focus-within) .name {
+    transform: translateX(0.06em);
+  }
+
+  .row:is(:hover, :focus-within) .parts > span {
+    transform: translateX(0.6em);
+  }
+}
+
 @media (max-width: 991px) {
   .name {
     font-size: 7.2vw;
@@ -170,8 +196,7 @@
 /* Phones: the row mid-screen lights up, in white, and the others fade. */
 @media (max-width: 767px) {
   .row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    padding: 14px 0 20px;
+    padding: 16px 0 18px;
   }
 
   .row::before {
@@ -179,20 +204,17 @@
   }
 
   .name {
+    /* The big letters' own margin, so they line up with the list below. */
+    margin-left: -0.04em;
     font-size: 10.4vw;
     line-height: 0.9;
   }
 
-  .number {
-    padding-top: 0.15em;
-  }
-
   .parts {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2px 16px;
-    padding-top: 14px;
+    /* Sized by the screen, so that the longest still fits. */
+    column-gap: 3.4vw;
+    margin-top: 12px;
+    font-size: min(3.2vw, 16px);
   }
 
   .row:is(:hover, :focus-within, [data-on]) .name,
@@ -206,14 +228,6 @@
 
   .row[data-on]::before {
     transform: scaleX(1);
-  }
-
-  .row[data-on] .name {
-    transform: translateX(0.04em);
-  }
-
-  .row[data-on] .parts > span {
-    transform: translateX(0.4em);
   }
 
   .list[data-live] .row:not([data-on]) .name {

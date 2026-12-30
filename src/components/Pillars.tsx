@@ -60,9 +60,6 @@ export default function Pillars() {
             <Link href={href} className={s.name}>
               {name}
             </Link>
-            <span className={s.number} aria-hidden="true">
-              ({String(i + 1).padStart(2, "0")})
-            </span>
             <span className={s.parts}>
               {parts.map((part) => (
                 <span key={part}>{part}</span>
