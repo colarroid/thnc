@@ -1,0 +1,254 @@
+/* A picture across the whole screen, and a dark glass card over its left
+   (the layout is bethel.com's "We are building a new campus"). */
+.belong {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  min-height: min(90vh, 100rem);
+  padding: 12rem var(--side);
+  background: #1a1410;
+  color: #fff;
+  overflow: hidden;
+}
+
+.slides,
+.slides > div {
+  position: absolute;
+  inset: 0;
+}
+
+/* Their layers stay under the card. */
+.slides {
+  isolation: isolate;
+}
+
+/* The next one fades in over the last, which is still there under it. */
+.slides > div {
+  opacity: 0;
+  transition: opacity 0s 1.6s;
+}
+
+.slides > div[data-on] {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 1.6s ease;
+}
+
+.slides img {
+  object-fit: cover;
+  scale: 1.08;
+  transition: scale 9s cubic-bezier(0.2, 0.6, 0.35, 1);
+}
+
+.slides > div[data-on] img {
+  scale: 1;
+}
+
+.slides::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgb(9 9 9 / 0.45), transparent 65%),
+    linear-gradient(to top, rgb(9 9 9 / 0.4), transparent 30%);
+}
+
+.card {
+  position: relative;
+  width: min(62rem, 100%);
+  padding: 5.4rem 4.8rem;
+  border-radius: 1.6rem;
+  background: rgb(20 17 15 / 0.66);
+  backdrop-filter: blur(14px);
+}
+
+.label {
+  margin: 0;
+  font-size: max(1.5rem, 12px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e3c39c;
+}
+
+.card h2 {
+  margin: 2.8rem 0 0;
+  font-family: var(--f-serif);
+  font-size: 6.4rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.card > p:not(.label) {
+  margin: 2rem 0 0;
+  font-size: max(2.1rem, 15px);
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.86);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 4rem;
+}
+
+.button {
+  --fill: #fff;
+  --on-fill: #1a1410;
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.8em;
+  padding: 1.05em 1.9em;
+  border: 1px solid #fff;
+  font-size: max(1.8rem, 14px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.button svg {
+  height: 0.72em;
+}
+
+.solid {
+  --fill: #d40027;
+  --on-fill: #fff;
+  background: #fff;
+  color: #1a1410;
+}
+
+/* ---------- which picture it is ---------- */
+.controls {
+  position: absolute;
+  right: var(--side);
+  bottom: 4rem;
+  display: flex;
+  align-items: center;
+}
+
+/* A thin line in a box tall enough to press. */
+.mark {
+  width: 5rem;
+  padding: 1.6rem 0.4rem;
+}
+
+.mark i {
+  display: block;
+  height: 2px;
+  background: rgb(255 255 255 / 0.4);
+}
+
+.mark i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.mark[aria-current] i::after {
+  transform: none;
+}
+
+/* It fills while its picture shows (EVERY in Belong.tsx). */
+.mark[aria-current][data-run] i::after {
+  animation: fill 6s linear;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: max(4.4rem, 36px);
+  height: max(4.4rem, 36px);
+  margin-left: 0.6rem;
+}
+
+.pause svg {
+  width: 40%;
+}
+
+/* The people above, the card at the foot. */
+@media (max-width: 991px) {
+  .belong {
+    align-items: flex-end;
+    min-height: 92rem;
+    padding-bottom: 9rem;
+  }
+
+  .card {
+    width: min(48rem, 100%);
+    padding: 4rem 3.6rem;
+  }
+
+  .card h2 {
+    font-size: 4.6rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .belong {
+    min-height: 74rem;
+    padding: 30rem var(--edge) 7.2rem;
+  }
+
+  .card {
+    padding: 2.8rem 2.4rem;
+    border-radius: 1.2rem;
+  }
+
+  .card h2 {
+    margin-top: 1.6rem;
+    font-size: 3.2rem;
+  }
+
+  .card > p:not(.label) {
+    margin-top: 1.4rem;
+    font-size: 1.6rem;
+  }
+
+  .buttons {
+    margin-top: 2.4rem;
+  }
+
+  .button {
+    font-size: 1.6rem;
+  }
+
+  .controls {
+    right: auto;
+    left: calc(var(--edge) - 0.4rem);
+    bottom: 1.6rem;
+  }
+
+  .mark {
+    width: 4.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slides > div,
+  .slides > div[data-on],
+  .slides img {
+    transition: none;
+  }
+
+  .slides img {
+    scale: 1;
+  }
+
+  .mark[aria-current] i::after {
+    animation: none;
+  }
+}

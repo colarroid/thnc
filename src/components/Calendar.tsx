@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import Link from "next/link";
 import {
   addDays,
   departments,
@@ -10,12 +9,9 @@ import {
   sayDay,
   sayTime,
   sayWhen,
-  visitDays,
   weekday,
   type ChurchEvent,
-  type Department,
 } from "@/lib/events";
-import { Chevron } from "./heroButton";
 import s from "./Calendar.module.css";
 
 const colour = (e: ChurchEvent) =>
@@ -52,22 +48,120 @@ function layOut(events: ChurchEvent[], sunday: string) {
     });
 }
 
-/** The whole calendar, a month at a time: as a grid, or a list (always a list
-    on phones). An address ending in an event's id opens on it. */
-export default function Calendar({
+/** Events by the day they start, or the `from` day if that was earlier. */
+function DayList({
   events,
+  from,
   day,
+  on,
+  onPick: show,
 }: {
   events: ChurchEvent[];
-  /** Today, to open on. */
+  from: string;
   day: string;
+  /** Shown on wide screens too. */
+  on: boolean;
+  onPick: (event: ChurchEvent) => void;
 }) {
-  const [month, setMonth] = useState(day.slice(0, 7));
+  const days = new Map<string, ChurchEvent[]>();
+  for (const e of [...events].sort((a, b) => a.start.localeCompare(b.start))) {
+    const date = e.start < from ? from : e.start;
+    days.set(date, [...(days.get(date) ?? []), e]);
+  }
+  return (
+    <ol className={s.list} data-on={on || undefined}>
+      {[...days].map(([date, some]) => (
+        <li key={date} data-today={date === day || undefined}>
+          <p className={s.date}>
+            <b>{Number(date.slice(8))}</b> {sayDay(date).split(" ")[0]}
+          </p>
+          <ul>
+            {some.map((event) => (
+              <li key={event.id}>
+                <button
+                  type="button"
+                  style={colour(event)}
+                  aria-haspopup="dialog"
+                  onClick={() => show(event)}
+                >
+                  <i />
+                  <span>{event.title}</span>
+                  <small>
+                    {[
+                      event.start !== event.end && sayWhen(event),
+                      event.start === event.end &&
+                        event.from &&
+                        sayTime(event.from),
+                      event.tentative && "To be confirmed",
+                      departments[event.department].name,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** What a search found: everything still to come, month after month. */
+export function Found({
+  events,
+  day,
+  onPick,
+}: {
+  events: ChurchEvent[];
+  day: string;
+  onPick: (event: ChurchEvent) => void;
+}) {
+  const months = new Map<string, ChurchEvent[]>();
+  for (const e of [...events].sort((a, b) => a.start.localeCompare(b.start))) {
+    const month = (e.start < day ? day : e.start).slice(0, 7);
+    months.set(month, [...(months.get(month) ?? []), e]);
+  }
+  return (
+    <div className={s.calendar}>
+      {[...months].map(([month, some]) => (
+        <section key={month} className={s.found}>
+          <h2 className={s.title}>
+            {sayMonth(month)} <span>{month.slice(0, 4)}</span>
+          </h2>
+          <DayList events={some} from={day} day={day} on onPick={onPick} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/** The whole calendar, a month at a time: as a grid, or a list (always a list
+    on phones). */
+export default function Calendar({
+  events,
+  shown,
+  who,
+  day,
+  month,
+  onMonth: setMonth,
+  onPick: show,
+}: {
+  /** All of them, for how far the months go. */
+  events: ChurchEvent[];
+  /** Those to show. */
+  shown: ChurchEvent[];
+  /** Whose they are, when not everyone's. */
+  who?: string;
+  /** Today. */
+  day: string;
+  /** "2027-01" */
+  month: string;
+  onMonth: (month: string) => void;
+  onPick: (event: ChurchEvent) => void;
+}) {
   const [view, setView] = useState<"month" | "list">("month");
-  const [only, setOnly] = useState<Department | null>(null);
-  const [picked, setPicked] = useState<ChurchEvent | null>(null);
-  const [onForm, setOnForm] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const monthsRef = useRef<HTMLUListElement>(null);
 
   // From this month, or the first with anything on, to the last.
@@ -84,39 +178,6 @@ export default function Calendar({
   while (months[months.length - 1] < last)
     months.push(step(months[months.length - 1], 1));
 
-  const show = useCallback(
-    (event: ChurchEvent) => {
-      setPicked(event);
-      // Only the soonest are on the visit form.
-      setOnForm(
-        visitDays(events, Date.now()).some(
-          ({ date, label }) =>
-            event.start <= date &&
-            date <= event.end &&
-            label.includes(event.title),
-        ),
-      );
-      dialogRef.current?.showModal();
-    },
-    [events],
-  );
-
-  useEffect(() => {
-    const read = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      const event = events.find((e) => e.id === id);
-      if (!event) return;
-      setMonth(event.start.slice(0, 7));
-      show(event);
-    };
-    const raf = requestAnimationFrame(read);
-    window.addEventListener("hashchange", read);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("hashchange", read);
-    };
-  }, [events, show]);
-
   // The row of months can be wider than the screen: keep this one in sight.
   useEffect(() => {
     const list = monthsRef.current;
@@ -127,10 +188,6 @@ export default function Calendar({
       });
   }, [month]);
 
-  const inUse = (Object.keys(departments) as Department[]).filter((d) =>
-    events.some((e) => e.department === d),
-  );
-  const shown = events.filter((e) => !only || e.department === only);
   const monthEnd = addDays(`${step(month, 1)}-01`, -1);
   const inMonth = shown.filter(
     (e) => e.start <= monthEnd && e.end >= `${month}-01`,
@@ -144,24 +201,24 @@ export default function Calendar({
   )
     weeks.push(d);
 
-  // The list: runs of days under the day they start, or the 1st if earlier.
-  const days = new Map<string, ChurchEvent[]>();
-  for (const e of [...inMonth].sort((a, b) => a.start.localeCompare(b.start))) {
-    const on = e.start < `${month}-01` ? `${month}-01` : e.start;
-    days.set(on, [...(days.get(on) ?? []), e]);
-  }
-
-  const close = () => dialogRef.current?.close();
-
   return (
-    <section className={s.calendar} aria-labelledby="calendar-title">
-      <p className={s.back}>
-        <Link href="/events">Events</Link>
-      </p>
+    <div className={s.calendar}>
       <div className={s.head}>
-        <h1 id="calendar-title" className={s.title} aria-live="polite">
+        <h2 className={s.title} aria-live="polite">
           {sayMonth(month)} <span>{month.slice(0, 4)}</span>
-        </h1>
+        </h2>
+        <div className={s.views}>
+          {(["month", "list"] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={view === v}
+              onClick={() => setView(v)}
+            >
+              {v === "month" ? "Month" : "List"}
+            </button>
+          ))}
+        </div>
         <div className={s.steps}>
           <button
             type="button"
@@ -203,45 +260,6 @@ export default function Calendar({
           </li>
         ))}
       </ul>
-
-      <div className={s.tools}>
-        <ul className={s.filter} aria-label="Show">
-          <li>
-            <button
-              type="button"
-              aria-pressed={!only}
-              onClick={() => setOnly(null)}
-            >
-              Everything
-            </button>
-          </li>
-          {inUse.map((d) => (
-            <li key={d}>
-              <button
-                type="button"
-                aria-pressed={only === d}
-                style={{ "--colour": departments[d].colour } as CSSProperties}
-                onClick={() => setOnly(only === d ? null : d)}
-              >
-                <i />
-                {departments[d].name}
-              </button>
-            </li>
-          ))}
-        </ul>
-        <div className={s.views}>
-          {(["month", "list"] as const).map((v) => (
-            <button
-              key={v}
-              type="button"
-              aria-pressed={view === v}
-              onClick={() => setView(v)}
-            >
-              {v === "month" ? "Month" : "List"}
-            </button>
-          ))}
-        </div>
-      </div>
 
       <div className={s.grid} data-off={view === "list" || undefined}>
         <div className={s.weekdays} aria-hidden="true">
@@ -297,46 +315,17 @@ export default function Calendar({
         })}
       </div>
 
-      <ol className={s.list} data-on={view === "list" || undefined}>
-        {[...days].map(([date, on]) => (
-          <li key={date} data-today={date === day || undefined}>
-            <p className={s.date}>
-              <b>{Number(date.slice(8))}</b> {sayDay(date).split(" ")[0]}
-            </p>
-            <ul>
-              {on.map((event) => (
-                <li key={event.id}>
-                  <button
-                    type="button"
-                    style={colour(event)}
-                    aria-haspopup="dialog"
-                    onClick={() => show(event)}
-                  >
-                    <i />
-                    <span>{event.title}</span>
-                    <small>
-                      {[
-                        event.start !== event.end && sayWhen(event),
-                        event.start === event.end &&
-                          event.from &&
-                          sayTime(event.from),
-                        event.tentative && "To be confirmed",
-                        departments[event.department].name,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </small>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ol>
+      <DayList
+        events={inMonth}
+        from={`${month}-01`}
+        day={day}
+        on={view === "list"}
+        onPick={show}
+      />
       {inMonth.length === 0 && (
         <p className={s.none}>
           Nothing here in {sayMonth(month)}
-          {only && ` for ${departments[only].name}`}.
+          {who && ` for ${who}`}.
         </p>
       )}
 
@@ -344,70 +333,6 @@ export default function Calendar({
         <b>Every week</b> Daily Prayers online, Monday to Friday, 5:30AM. Sunday
         School at 7:30AM and Sunday Service at 8:20AM.
       </p>
-
-      {/* showModal keeps the keyboard inside, closes on Escape, and hands the
-          focus back. A click outside the card closes it too. */}
-      <dialog
-        ref={dialogRef}
-        className={s.modal}
-        aria-labelledby="event-title"
-        onClick={(e) => e.target === e.currentTarget && close()}
-        onClose={() => {
-          if (window.location.hash)
-            window.history.replaceState(
-              window.history.state,
-              "",
-              window.location.pathname,
-            );
-        }}
-      >
-        {picked && (
-          <div className={s.card} style={colour(picked)}>
-            <div className={s.top}>
-              <p>
-                <i />
-                {departments[picked.department].name}
-              </p>
-              <button type="button" onClick={close}>
-                Close
-              </button>
-            </div>
-            <h2 id="event-title">{picked.title}</h2>
-            <p className={s.when}>
-              {sayWhen(picked)}
-              {picked.until && ` to ${sayTime(picked.until)}`}
-            </p>
-            {picked.place && <p>{picked.place}</p>}
-            {picked.note && <p>{picked.note}</p>}
-            {picked.leaders && <p>For leaders and workers.</p>}
-            {picked.tentative && !picked.note && (
-              <p>This date is still to be confirmed.</p>
-            )}
-            {picked.end >= day && (picked.link || onForm) && (
-              <p className={s.actions}>
-                {picked.link && (
-                  <a
-                    className={`ink ${s.button}`}
-                    href={picked.link}
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    Join online <Chevron />
-                  </a>
-                )}
-                {onForm && (
-                  <Link
-                    className={`ink ${s.button}`}
-                    href="/plan-your-visit#coming"
-                  >
-                    Say you’re coming <Chevron />
-                  </Link>
-                )}
-              </p>
-            )}
-          </div>
-        )}
-      </dialog>
-    </section>
+    </div>
   );
 }

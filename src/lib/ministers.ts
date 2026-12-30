@@ -16,7 +16,7 @@ export const ministers: Minister[] = [
     name: "Olumide Owolabi",
     slug: "olumide-owolabi",
     role: "Senior Pastor",
-    photo: `${PHOTOS}/olumide-owolabi.jpg`,
+    photo: `${PHOTOS}/olumide-owolabi.webp`,
     bio: [
       "Olumide Owolabi is a pastor, author and business leader. He and his wife, Pastor ImisiOluwa Owolabi, serve together as Lead Pastors of The Hope Nation Church.",
       "He is the author of *Built, Not Self-Made: A Man’s Guide to Building With God*. Drawing on Psalm 127, the book challenges the idea of the self-made man. Its message is simple: God made man, and only God can define him.",
@@ -28,7 +28,7 @@ export const ministers: Minister[] = [
     name: "ImisiOluwa Owolabi",
     slug: "imisioluwa-owolabi",
     role: "Senior Pastor",
-    photo: `${PHOTOS}/imisioluwa-owolabi.jpg`,
+    photo: `${PHOTOS}/imisioluwa-owolabi.webp`,
     bio: [
       "ImisiOluwa Owolabi is a transformational leader, pastor, strategist, certified therapist, and legacy builder who seamlessly integrates faith, strategy, and innovation to inspire sustainable hope and global leadership.",
       "She is the President of Hope365 Ministries and Founder of Dreams Meet Strategy (DMS), a globally-focused academy and consulting firm that helps individuals and organizations birth ideas, structure sustainable businesses, elevate leadership, and shape lasting legacies.",
@@ -41,22 +41,22 @@ export const ministers: Minister[] = [
   {
     name: "Emmanuel Aina",
     role: "Associate Pastor",
-    photo: `${PHOTOS}/emmanuel-aina.jpg`,
+    photo: `${PHOTOS}/emmanuel-aina.webp`,
   },
   {
     name: "Mariam Ogungbenro",
     role: "Associate Pastor",
-    photo: `${PHOTOS}/mariam-ogungbenro.jpg`,
+    photo: `${PHOTOS}/mariam-ogungbenro.webp`,
   },
   {
     name: "Maureen Odidison",
     role: "Associate Pastor",
-    photo: `${PHOTOS}/maureen-odidison.jpg`,
+    photo: `${PHOTOS}/maureen-odidison.webp`,
   },
   {
     name: "Funke Oloyede",
     role: "Associate Pastor",
-    photo: `${PHOTOS}/funke-oloyede.jpg`,
+    photo: `${PHOTOS}/funke-oloyede.webp`,
   },
 ];
 

@@ -36,7 +36,7 @@ const ways = [
     text: "Worship with us online, from 8:20AM on YouTube.",
     action: "Go to the livestream",
     href: site.live,
-    image: "/images/watch/online.jpg",
+    image: "/images/watch/online.webp",
     alt: "A camera operator filming a service",
   },
   {
@@ -44,7 +44,7 @@ const ways = [
     text: "Take us with you, and listen wherever you are.",
     action: "Listen on Spotify",
     href: social("Spotify"),
-    image: "/images/watch/listen.jpg",
+    image: "/images/watch/listen.webp",
     alt: "A saxophonist playing during worship",
   },
   {
@@ -52,7 +52,7 @@ const ways = [
     text: "We meet in Yaba, Lagos, every Sunday at 8:20AM.",
     action: "Plan your visit",
     href: "/plan-your-visit",
-    image: "/images/watch/in-person.jpg",
+    image: "/images/watch/in-person.webp",
     alt: "The church gathered in front of the stage",
   },
 ];

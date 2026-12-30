@@ -11,14 +11,39 @@
   position: relative;
 }
 
-/* Lit from the left and the top corner, and deeper at the foot. */
 .picture {
   position: relative;
-  display: grid;
-  place-items: center;
   aspect-ratio: 1;
+}
+
+/* Under the pointer its lower right corner is cut away, as the picture inside
+   comes a little closer (the movement is oreca.com's). At rest every point of
+   the cut is in that corner; the short steps at its ends round them off. */
+.cut {
+  position: absolute;
+  inset: 0;
   border-radius: 2.4rem;
   overflow: hidden;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    0 100%
+  );
+  transition: clip-path 0.3s;
+}
+
+/* Lit from the left and the top corner, and deeper at the foot. */
+.art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
   background:
     radial-gradient(
       circle at 10% 62%,
@@ -29,9 +54,10 @@
     radial-gradient(circle at 104% 104%, rgb(0 0 0 / 0.34), transparent 62%),
     var(--colour);
   color: #fff;
+  transition: transform 0.5s cubic-bezier(0.25, 0, 0, 1);
 }
 
-.picture img {
+.art img {
   object-fit: cover;
 }
 
@@ -52,10 +78,43 @@
   white-space: nowrap;
 }
 
+/* In the corner, where the flyers have the church's logo. */
+.tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-content: center;
+  min-width: 25%;
+  min-height: 20%;
+  margin: 0;
+  padding: 1rem 1.4rem;
+  border-bottom-left-radius: 1.6rem;
+  background: #0b0b0b;
+  color: #fff;
+  font-family: var(--font-schabo), Impact, sans-serif;
+  font-size: 3.8rem;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tag span {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--f-body);
+  font-size: max(1.4rem, 10px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
 .department {
   position: absolute;
   top: 2rem;
   left: 2rem;
+  color: #fff;
   padding: 0.5em 0.8em;
   border-radius: 0.8rem;
   background: rgb(0 0 0 / 0.28);
@@ -98,6 +157,24 @@
 }
 
 @media (hover: hover) {
+  .card:hover .cut {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 77%,
+      99.6% 78.6%,
+      98.6% 79.8%,
+      74.2% 98.4%,
+      72.2% 99.6%,
+      70% 100%,
+      0 100%
+    );
+  }
+
+  .card:hover .art {
+    transform: scale(1.05);
+  }
+
   .card h3 a {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px
       no-repeat;
@@ -125,12 +202,22 @@
     gap: 3.6rem 1.4rem;
   }
 
-  .picture {
+  .cut {
     border-radius: 1.2rem;
   }
 
   .date {
     font-size: 2.2rem;
+  }
+
+  .tag {
+    padding: 0.5rem 0.9rem;
+    border-bottom-left-radius: 1rem;
+    font-size: 2.2rem;
+  }
+
+  .tag span {
+    margin-bottom: 0;
   }
 
   .department {

@@ -2283,7 +2283,7 @@
 
 /* The hero is its own component (ScholarshipHero.tsx); this band follows it. */
 .thnc-sch .sch-hero {
-  --hero-img: url("/images/scholarship/community.jpg");
+  --hero-img: url("/images/scholarship/community.webp");
   padding: 100px 0;
 }
 

@@ -26,12 +26,12 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  background: #0c0908 url("/video/hero-poster.jpg") center / cover;
+  background: #0c0908 url("/video/hero-poster.webp") center / cover;
 }
 
 @media (max-width: 767px) and (orientation: portrait) {
   .backdrop {
-    background-image: url("/video/hero-phone.jpg");
+    background-image: url("/video/hero-phone.webp");
   }
 }
 

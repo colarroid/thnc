@@ -25,14 +25,14 @@ const pillars = [
   },
   {
     name: "Community",
-    href: "/events",
+    href: "/get-involved",
     parts: ["Men of Hope", "Tikvah Woman", "Child Care", "Church Care"],
     colour: "#a3245a",
     label: ["#ffc95c", "#3a2200"],
   },
   {
     name: "Faith in Christ",
-    href: "/contact",
+    href: "/contact-us",
     parts: ["Daily Prayers", "Fasting & Prayers", "Street Church"],
     colour: "#8c1226",
     label: ["#ffb9c4", "#4a0815"],

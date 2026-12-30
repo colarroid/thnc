@@ -1,5 +1,8 @@
 /* One bar: what is next, the time left, and where to watch. */
 .strip {
+  /* Its button's menu opens over the next section. */
+  position: relative;
+  z-index: 4;
   display: flex;
   align-items: center;
   column-gap: 7rem;

@@ -167,7 +167,7 @@ export default async function PlanYourVisit() {
           <section className={s.where} aria-labelledby="where-title">
             <div className={s.picture} data-reveal="image">
               <Image
-                src="/video/hero-poster.jpg"
+                src="/video/hero-poster.webp"
                 alt="Hope Nation Church banners along the street"
                 fill
                 sizes="(max-width: 767px) 100vw, 55vw"

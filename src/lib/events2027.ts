@@ -54,7 +54,12 @@ export const events2027: ChurchEvent[] = [
   ),
   ...on(
     "01-02 02-06 03-06 04-03 05-01 06-05 07-03 08-07 09-04 10-02 11-06 12-04",
-    { title: "Tikvah Hour", department: "women", visit: true },
+    {
+      title: "Tikvah Hour",
+      department: "women",
+      image: "/images/events/tikvah-hour.webp",
+      visit: true,
+    },
   ),
   // (Not in July: the conference is on.)
   ...on("01-09 02-13 03-13 04-10 05-08 06-12 08-14 09-11 10-09 11-13 12-11", {
@@ -66,6 +71,7 @@ export const events2027: ChurchEvent[] = [
     title: "Street Church",
     department: "evangelism",
     note: "For everyone, led by Evangelism. It follows Power Up.",
+    image: "/images/events/street-church.webp",
     visit: true,
   }),
   ...on(
@@ -78,7 +84,14 @@ export const events2027: ChurchEvent[] = [
   ),
   ...on(
     "01-30 02-27 03-31 04-30 05-31 06-30 07-31 08-31 09-30 10-30 11-30 12-31",
-    { title: "24-Hour Prayers", department: "general" },
+    {
+      title: "24-Hour Prayers",
+      department: "general",
+      from: "00:00",
+      until: "00:00",
+      place: "Online",
+      image: "/images/events/24-hour-prayers.webp",
+    },
   ),
   ...on(
     "01-15 01-22 01-29 02-05 02-12 02-19 02-26 03-05 03-12 03-19 04-09 04-16 04-23 05-07 05-14 05-21 05-28 06-04 06-11 06-18 06-25 07-16 07-23 07-30 08-06 08-13 08-20 08-27 09-10 09-17 09-24 10-08 10-15 10-22 10-29 11-05 11-12 11-19 11-26 12-10 12-17 12-24",
@@ -87,6 +100,7 @@ export const events2027: ChurchEvent[] = [
       department: "general",
       from: "19:00",
       link: site.zoom,
+      image: "/images/events/feed.webp",
       note: "Our online weekday service: a time of the Word and fellowship.",
     },
   ),
@@ -120,11 +134,17 @@ export const events2027: ChurchEvent[] = [
     department: "general",
     from: "20:00",
     until: "01:00",
+    place: site.contact.address,
+    image: "/images/events/crossover.webp",
     visit: true,
     featured: true,
   }),
   ...on("01-10", {
     title: "Church Anniversary",
+    // The normal service time.
+    from: "08:20",
+    until: "12:00",
+    place: site.contact.address,
     department: "general",
     visit: true,
     featured: true,

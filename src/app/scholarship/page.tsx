@@ -181,7 +181,7 @@ export default function Scholarship() {
               </div>
               <figure className="sch-about__photo">
                 <Image
-                  src="/images/scholarship/community.jpg"
+                  src="/images/scholarship/community.webp"
                   data-reveal="image"
                   width={1400}
                   height={890}

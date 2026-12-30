@@ -22,13 +22,20 @@ export const site = {
   zoom: "https://us05web.zoom.us/j/83856100047?pwd=AqkaLrmcjDAfOue4kIBN21bT5zDVwE.1",
   socials: [
     { label: "YouTube", href: "https://www.youtube.com/@thehopenationchurch" },
-    { label: "Instagram", href: "https://www.instagram.com/thehopenationchurch" },
-    { label: "Spotify", href: "https://open.spotify.com/show/0cdAHhKAR3u2YiMeQsXIeG" },
+    {
+      label: "Instagram",
+      href: "https://www.instagram.com/thehopenationchurch",
+    },
+    {
+      label: "Spotify",
+      href: "https://open.spotify.com/show/0cdAHhKAR3u2YiMeQsXIeG",
+    },
   ],
   contact: {
     email: "info@thehopenation.church",
     phones: ["(+234) 707 610 3456", "(+234) 707 684 5799"],
-    address: "Tripple C. Event Center, 8/9 Commercial Avenue, Sabo, Yaba, Lagos, Nigeria",
+    address:
+      "Tripple C. Event Center, 8/9 Commercial Avenue, Sabo, Yaba, Lagos, Nigeria",
     map: "https://maps.app.goo.gl/wmt1V8WaLYyrikov5",
   },
   menu: [
@@ -37,7 +44,7 @@ export const site = {
     { label: "Leadership", href: "/leadership" },
     { label: "Plan Your Visit", href: "/plan-your-visit" },
     { label: "Events", href: "/events" },
-    { label: "Get Involved", href: `${CHURCH}/get-involved` },
+    { label: "Get Involved", href: "/get-involved" },
     { label: "Watch", href: "/watch" },
     { label: "Promise of the Year", href: "/promise-of-the-year" },
     { label: "Scholarship", href: "/scholarship" },

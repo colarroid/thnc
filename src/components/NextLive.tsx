@@ -46,7 +46,7 @@ export default function NextLive() {
           ))}
         </dl>
       )}
-      <LiveButton className={s.button} label="Watch live on YouTube" />
+      <LiveButton className={s.button} label="Watch live on YouTube" toLeft />
     </section>
   );
 }

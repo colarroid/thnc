@@ -8,16 +8,16 @@ import s from "./HarvestArt.module.css";
 const ART = {
   // Wide screens: the scenery carried out to both sides, filling the hero.
   wide: {
-    src: "/images/promise/field-wide.jpg",
-    width: 4702,
-    height: 1991,
+    src: "/images/promise/field-wide.webp",
+    width: 2880,
+    height: 1219,
     sizes: "(max-width: 991px) 1px, 240vh",
   },
   // Tablets and phones: the flyer as drawn.
   tall: {
-    src: "/images/promise/field-tall.jpg",
-    width: 1600,
-    height: 2030,
+    src: "/images/promise/field-tall.webp",
+    width: 1200,
+    height: 1523,
     sizes: "(max-width: 991px) 100vw, 1px",
   },
 };

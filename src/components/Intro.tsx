@@ -181,7 +181,7 @@ export default function Intro() {
             {/* Only a picture until this section has its own film (give it a src). */}
             {SHOW_FILM && (
               <IntroFilm
-                poster="/images/supernatural-harvest.jpg"
+                poster="/images/supernatural-harvest.webp"
                 alt="Pastor ImisiOluwa Owolabi preaching on Supernatural Harvest"
               />
             )}

@@ -5,7 +5,17 @@ const files = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // The calendar was a page of its own. (An event's #id is carried over.)
+  redirects: async () => [
+    {
+      source: "/events/calendar",
+      destination: "/events?view=calendar",
+      permanent: false,
+    },
+  ],
   images: {
+    // 90 for the church's own photographs, filling the screen.
+    qualities: [75, 90],
     remotePatterns: [
       // The sermons’ pictures, from YouTube.
       new URL("https://i.ytimg.com/vi/**"),

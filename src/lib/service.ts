@@ -1,3 +1,6 @@
+import type { Entry } from "./addToCalendar";
+import { site } from "./site";
+
 // When the church is live, in Lagos time (UTC+1 all year): every Sunday from
 // 8:20AM to 12PM, and the special services listed here.
 const special = [
@@ -38,6 +41,40 @@ export function nextService(now: number) {
     ...next,
     seconds: Math.max(0, Math.ceil((next.opens - now) / 1000)),
   };
+}
+
+/** A service for someone's own calendar. The Sunday one comes back weekly. */
+export function serviceEntry({
+  name,
+  opens,
+  closes,
+}: {
+  name: string;
+  opens: number;
+  closes: number;
+}): Entry {
+  // Shifted by the hour, so that UTC reads as Lagos time.
+  const [start, from] = new Date(opens + HOUR).toISOString().split("T");
+  const until = new Date(closes + HOUR).toISOString().split("T")[1];
+  return {
+    id: `live-${start}`,
+    title: name === "Live" ? "Sunday Service" : name,
+    start,
+    end: start,
+    from: from.slice(0, 5),
+    until: until.slice(0, 5),
+    place: "Online, on YouTube",
+    link: site.live,
+    weekly: name === "Live",
+  };
+}
+
+/** The service on a day, by its id above. */
+export function serviceById(id: string) {
+  const midnight = Date.parse(`${id.replace(/^live-/, "")}T00:00:00+01:00`);
+  if (Number.isNaN(midnight)) return;
+  const entry = serviceEntry(nextService(midnight));
+  return entry.id === id ? entry : undefined;
 }
 
 /** "2 days"; within the last day, "9h 05m". */

@@ -1,12 +1,28 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { departments, MONTHS, sayWhen, type ChurchEvent } from "@/lib/events";
+import {
+  departments,
+  MONTHS,
+  sayDay,
+  sayTime,
+  sayWhen,
+  type ChurchEvent,
+} from "@/lib/events";
 import s from "./EventCard.module.css";
 
 /** An event's picture. Without one of its own: its department's colour,
     softly lit, with the date on it. */
-export function EventPicture({ event }: { event: ChurchEvent }) {
+export function EventPicture({
+  event,
+  named = true,
+  sizes = "(max-width: 767px) 46vw, (max-width: 991px) 45vw, 21vw",
+}: {
+  event: ChurchEvent;
+  /** Say whose it is, unless a flyer does. */
+  named?: boolean;
+  sizes?: string;
+}) {
   const { name, colour } = departments[event.department];
   const [first, last] = [event.start, event.end].map((day) =>
     Number(day.slice(8)),
@@ -24,39 +40,71 @@ export function EventPicture({ event }: { event: ChurchEvent }) {
             `${last} ${months[1].slice(0, 3)}`,
           ];
 
+  // The tag: the day over the time. Without a time, a flyer has the date
+  // there; a colour card says that itself.
+  const [from, to] = [event.start, event.end].map((day) =>
+    sayDay(day).slice(0, 3),
+  );
+  const day = from === to ? from : `${from} – ${to}`;
+  const time = event.from
+    ? sayTime(event.from).replace(/(?=[AP]M)/, " ")
+    : event.image && days.join(" ").replace(/([a-z]{3})[a-z]+$/i, "$1");
+
   return (
     <div
       className={s.picture}
       style={{ "--colour": colour } as CSSProperties}
       data-reveal="image"
     >
-      {event.image ? (
-        <Image
-          src={event.image}
-          alt=""
-          fill
-          sizes="(max-width: 767px) 46vw, (max-width: 991px) 45vw, 24vw"
-        />
-      ) : (
-        <p className={s.date} aria-hidden="true">
-          <span>{days[0]}</span> {days[1]}
+      <div className={s.cut}>
+        <div className={s.art}>
+          {event.image ? (
+            <Image src={event.image} alt="" fill sizes={sizes} />
+          ) : (
+            <p className={s.date} aria-hidden="true">
+              <span>{days[0]}</span> {days[1]}
+            </p>
+          )}
+        </div>
+        {/* The line under the picture says it in full. */}
+        <p className={s.tag} aria-hidden="true">
+          {time && <span>{day}</span>} {time || day}
         </p>
-      )}
-      {/* A flyer says whose it is. */}
-      {!event.image && <span className={s.department}>{name}</span>}
+        {named && !event.image && <span className={s.department}>{name}</span>}
+      </div>
     </div>
   );
 }
 
-/** Events side by side, each opening on the full calendar. */
-export default function EventCards({ events }: { events: ChurchEvent[] }) {
+/** Events side by side, each opening on the Events page. */
+export default function EventCards({
+  events,
+  onPick,
+}: {
+  events: ChurchEvent[];
+  /** Opens it right there instead. */
+  onPick?: (event: ChurchEvent) => void;
+}) {
   return (
     <ul className={s.cards}>
       {events.map((event) => (
         <li key={event.id} className={s.card}>
           <EventPicture event={event} />
           <h3>
-            <Link href={`/events/calendar#${event.id}`}>{event.title}</Link>
+            <Link
+              href={`/events#${event.id}`}
+              onClick={
+                onPick &&
+                ((e) => {
+                  // Not when it is for a new tab.
+                  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+                  e.preventDefault();
+                  onPick(event);
+                })
+              }
+            >
+              {event.title}
+            </Link>
           </h3>
           <p>
             {sayWhen(event)}

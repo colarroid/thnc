@@ -1,36 +1,19 @@
 .calendar {
   --rule: color-mix(in srgb, var(--fg) 14%, transparent);
-  padding: 17rem var(--edge) 14rem;
-}
-
-.back {
-  margin: 0 0 2rem;
-  font-size: max(1.7rem, 13px);
-  line-height: 1.4;
-}
-
-.back a {
-  color: var(--txt-desc);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.back a:hover {
-  color: var(--red-bright);
 }
 
 /* ---------- the month, and the way to the others ---------- */
 .head {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 3rem;
+  gap: 1.6rem;
 }
 
 .title {
   margin: 0;
   font-family: var(--f-serif);
-  font-size: 9.6rem;
+  font-size: 6rem;
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -74,8 +57,7 @@
   }
 }
 
-.months,
-.filter {
+.months {
   display: flex;
   margin: 0;
   padding: 0;
@@ -84,14 +66,13 @@
   scrollbar-width: none;
 }
 
-.months::-webkit-scrollbar,
-.filter::-webkit-scrollbar {
+.months::-webkit-scrollbar {
   display: none;
 }
 
 .months {
   position: relative;
-  margin-top: 5rem;
+  margin: 2.4rem 0 2.8rem;
   border-bottom: 1px solid var(--rule);
 }
 
@@ -123,68 +104,43 @@
   font-weight: 600;
 }
 
-.months button:focus-visible,
-.filter button:focus-visible {
+.months button:focus-visible {
   outline-offset: -2px;
 }
 
-/* ---------- what to show, and how ---------- */
-.tools {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3rem;
-  margin: 2.8rem 0;
+.found + .found {
+  margin-top: 6.4rem;
 }
 
-.filter {
-  column-gap: 0.6rem;
+.found .title {
+  margin-bottom: 2.4rem;
 }
 
-.filter li {
+/* ---------- as a grid or a list ---------- */
+.views {
   flex: none;
+  display: flex;
+  margin-left: auto;
+  padding: 0.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 10em;
 }
 
-.filter button,
 .views button {
-  display: inline-flex;
-  align-items: center;
-  column-gap: 0.6em;
   padding: 0.6em 1em;
   border-radius: 10em;
   font-size: max(1.6rem, 13px);
   line-height: 1.4;
-  white-space: nowrap;
   color: var(--txt-body);
 }
 
-.filter i,
-.list i,
-.top i {
-  flex: none;
-  width: 0.65em;
-  height: 0.65em;
-  border-radius: 50%;
-  background: var(--colour);
-}
-
-.filter button:hover,
 .views button:hover {
   background: color-mix(in srgb, var(--fg) 6%, transparent);
 }
 
-.filter button[aria-pressed="true"],
 .views button[aria-pressed="true"] {
   background: #1a1410;
   color: #fff;
-}
-
-.views {
-  flex: none;
-  display: flex;
-  padding: 0.3rem;
-  border: 1px solid var(--rule);
-  border-radius: 10em;
 }
 
 /* ---------- the month as a grid ---------- */
@@ -364,6 +320,11 @@
 }
 
 .list i {
+  flex: none;
+  width: 0.65em;
+  height: 0.65em;
+  border-radius: 50%;
+  background: var(--colour);
   font-size: max(1.6rem, 13px);
 }
 
@@ -398,127 +359,9 @@
   color: var(--fg);
 }
 
-/* ---------- one event ---------- */
-.modal {
-  width: min(64rem, 100vw - 2 * var(--edge));
-  max-width: none;
-  max-height: calc(100dvh - 4rem);
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 2rem;
-  background: #f6f2ee;
-  color: #1a1410;
-  font-family: var(--f-body);
-}
-
-.modal::backdrop {
-  background: rgb(26 20 16 / 0.55);
-}
-
-.modal[open] {
-  animation: rise 0.35s cubic-bezier(0.22, 0.8, 0.24, 1);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 1.6rem;
-  }
-}
-
-html:has(.modal[open]) {
-  overflow: hidden;
-}
-
-.card {
-  padding: 3.2rem 4rem 4.4rem;
-}
-
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: max(1.7rem, 13px);
-}
-
-.top p {
-  display: flex;
-  align-items: center;
-  column-gap: 0.6em;
-  margin: 0;
-  color: var(--txt-desc);
-}
-
-.top button {
-  margin-right: -1rem;
-  padding: 1rem;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.card h2 {
-  margin: 3.6rem 0 0;
-  font-family: var(--f-serif);
-  font-size: 5.2rem;
-  font-weight: 400;
-  line-height: 1.08;
-  text-wrap: balance;
-}
-
-.card > p {
-  margin: 1.4rem 0 0;
-  font-size: max(1.9rem, 14px);
-  line-height: 1.55;
-  color: var(--txt-body);
-}
-
-.card > .when {
-  margin-top: 2rem;
-  font-size: max(2.2rem, 16px);
-  color: var(--fg);
-}
-
-.card > .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: 3.6rem;
-}
-
-.button {
-  --fill: #d40027;
-  --on-fill: #fff;
-  display: inline-flex;
-  align-items: center;
-  column-gap: 0.8em;
-  padding: 1.05em 1.7em;
-  background: #1a1410;
-  color: #fff;
-  font-size: max(1.8rem, 14px);
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.button svg {
-  height: 0.72em;
-}
-
 @media (max-width: 991px) {
-  .calendar {
-    padding: 13rem var(--edge) 10rem;
-  }
-
   .title {
-    font-size: 6.4rem;
-  }
-
-  .months {
-    margin-top: 3.6rem;
-  }
-
-  .tools {
-    gap: 2rem;
+    font-size: 4.4rem;
   }
 
   /* Names on two lines where they need them, and no times. */
@@ -540,43 +383,14 @@ html:has(.modal[open]) {
 
 /* Phones: the list alone. */
 @media (max-width: 767px) {
-  .calendar {
-    padding: 11rem var(--edge) 8rem;
-  }
-
-  .back {
-    margin-bottom: 1.2rem;
-    font-size: 1.5rem;
-  }
-
-  .head {
-    align-items: center;
-    gap: 1.4rem;
-  }
-
   .title {
     font-size: 3.1rem;
     white-space: nowrap;
   }
 
-  .months,
-  .filter {
-    margin-inline: calc(var(--edge) * -1);
-    padding-inline: var(--edge);
-  }
-
   .months {
-    margin-top: 2.4rem;
-  }
-
-  .tools {
-    margin: 1.6rem 0;
-  }
-
-  .filter {
-    flex: 1;
-    min-width: 0;
-    margin-inline: calc(var(--edge) * -1);
+    margin: 1.6rem calc(var(--edge) * -1) 1.6rem;
+    padding-inline: var(--edge);
   }
 
   .grid,
@@ -623,24 +437,5 @@ html:has(.modal[open]) {
 
   .always b {
     display: block;
-  }
-
-  .card {
-    padding: 1.6rem 2.4rem 3.2rem;
-  }
-
-  .card h2 {
-    margin-top: 2rem;
-    font-size: 3.4rem;
-  }
-
-  .button {
-    font-size: 1.6rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .modal[open] {
-    animation: none;
   }
 }

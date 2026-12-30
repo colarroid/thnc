@@ -1,30 +1,40 @@
 "use client";
 
+import { serviceEntry } from "@/lib/service";
 import { site } from "@/lib/site";
 import { useNextService } from "@/lib/useNextService";
+import AddToCalendar from "./AddToCalendar";
 import { Chevron } from "./heroButton";
 
-// YouTube asks to subscribe, which is what its reminders hang on.
-const subscribe = `${site.socials.find((l) => l.label === "YouTube")!.href}?sub_confirmation=1`;
-
-/** "Notify me" until a service starts, then the livestream while it is on. */
+/** "Add to calendar" until a service starts, then the livestream while it is
+    on. */
 export default function LiveButton({
   className,
   label = "Watch Live",
+  toLeft,
 }: {
   className: string;
   /** What it says during a service. */
   label?: string;
+  toLeft?: boolean;
 }) {
-  const { live } = useNextService();
+  const service = useNextService();
+  if (!service.live)
+    return (
+      <AddToCalendar
+        event={serviceEntry(service)}
+        className={className}
+        toLeft={toLeft}
+      />
+    );
   return (
     <a
       className={`ink ${className}`}
-      href={live ? site.live : subscribe}
+      href={site.live}
       target="_blank"
       rel="noopener"
     >
-      {live ? label : "Notify me"} <Chevron />
+      {label} <Chevron />
     </a>
   );
 }

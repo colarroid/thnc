@@ -1,0 +1,218 @@
+.events {
+  --rule: color-mix(in srgb, var(--fg) 16%, transparent);
+  padding: 11rem var(--side) 16rem;
+  /* The tabs land under the header. */
+  scroll-margin-top: 0;
+}
+
+/* The tabs on the left, what to show on the right, over one line. */
+.bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 4rem;
+  margin-bottom: 5.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.tabs {
+  display: flex;
+  column-gap: 4.8rem;
+}
+
+.tabs button {
+  margin-bottom: -1px;
+  padding: 0 0 2rem;
+  border-bottom: 3px solid transparent;
+  font-family: var(--f-serif);
+  font-size: 5.6rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--txt-desc);
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.tabs button:hover {
+  color: var(--fg);
+}
+
+.tabs button[aria-selected="true"] {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+.tools {
+  flex: 0 1 68rem;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: 1.6rem;
+  padding-bottom: 2rem;
+}
+
+.pick {
+  /* The list's own colours (ContactForm.module.css). */
+  --option: var(--txt-body);
+  --option-at: var(--red-bright);
+  --ink: var(--fg);
+  position: relative;
+  font-size: max(1.9rem, 14px);
+}
+
+.pick > button,
+.search {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: max(6.8rem, 46px);
+  padding: 0 1.1em;
+  border: 1px solid var(--rule);
+  font-size: max(1.9rem, 14px);
+  line-height: 1.3;
+  transition: border-color 0.3s;
+}
+
+.pick > button {
+  justify-content: space-between;
+  column-gap: 1em;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.pick > button:hover,
+.pick > button[aria-expanded="true"],
+.search:hover,
+.search:focus-within {
+  border-color: var(--fg);
+}
+
+.pick > button svg {
+  flex: none;
+  width: 0.7em;
+  transition: rotate 0.3s;
+}
+
+.pick > button[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+
+.pick > [role="listbox"] {
+  top: calc(100% - 1px);
+  z-index: 5;
+  max-height: 24em;
+}
+
+.search {
+  column-gap: 0.8em;
+  cursor: text;
+}
+
+.search svg {
+  flex: none;
+  width: 1.15em;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+}
+
+.search input::placeholder {
+  color: var(--txt-desc);
+  opacity: 1;
+}
+
+.none {
+  font-size: max(2.2rem, 16px);
+  line-height: 1.5;
+}
+
+.none p {
+  margin: 0;
+}
+
+.none button {
+  margin-top: 1.2rem;
+  padding: 0.6rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.none button:hover {
+  color: var(--red-bright);
+}
+
+/* The tabs keep the line, and the rest goes under it. */
+@media (max-width: 991px) {
+  .events {
+    padding-block: 8rem 10rem;
+    scroll-margin-top: 2rem;
+  }
+
+  .bar {
+    display: block;
+    margin-bottom: 4rem;
+    border-bottom: 0;
+  }
+
+  .tabs {
+    column-gap: 3.2rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .tabs button {
+    padding-bottom: 1.4rem;
+    font-size: 4.4rem;
+  }
+
+  .tools {
+    padding: 2.4rem 0 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .events {
+    padding-block: 5.6rem 8rem;
+    scroll-margin-top: 3rem;
+  }
+
+  .bar {
+    margin-bottom: 2.8rem;
+  }
+
+  .tabs {
+    column-gap: 2.4rem;
+  }
+
+  .tabs button {
+    padding-bottom: 1rem;
+    border-bottom-width: 2px;
+    font-size: 3.2rem;
+  }
+
+  .tools {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.8rem;
+    padding-top: 1.6rem;
+  }
+
+  .pick > button,
+  .search {
+    height: 48px;
+    padding-inline: 1em;
+  }
+
+  /* (Smaller, and iPhones zoom in on it.) */
+  .search input {
+    font-size: 16px;
+  }
+}

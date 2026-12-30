@@ -125,7 +125,8 @@ export function Pick({
   options: readonly string[];
   value: string;
   onPick: (value: string) => void;
-  invalid: boolean;
+  /** Left out where it is not a question on a form. */
+  invalid?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(0); // the highlighted option
@@ -178,9 +179,11 @@ export function Pick({
         aria-expanded={open}
         aria-controls={`${id}-list`}
         aria-activedescendant={open ? `${id}-${at}` : undefined}
-        aria-required="true"
+        aria-required={invalid !== undefined || undefined}
         aria-invalid={invalid}
-        aria-describedby={`field-${name}-error`}
+        aria-describedby={
+          invalid === undefined ? undefined : `field-${name}-error`
+        }
         onClick={() => (open ? setOpen(false) : show())}
         onKeyDown={onKeyDown}
         onBlur={() => setOpen(false)}
