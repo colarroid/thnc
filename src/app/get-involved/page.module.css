@@ -67,18 +67,18 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
   margin: 7rem 0 0;
   padding: 0;
-  border: 1px solid var(--line);
-  border-left: 0;
   list-style: none;
 }
 
-.grid li {
-  display: flex;
-  flex-direction: column;
-  padding: 3.6rem 3.2rem;
-  border-left: 1px solid var(--line);
+.grid h3 {
+  margin: 2.4rem 0 0.6rem;
+  font-family: var(--f-serif);
+  font-size: 3.6rem;
+  font-weight: 400;
+  line-height: 1.1;
 }
 
 .who {
@@ -88,32 +88,127 @@
   color: var(--txt-desc);
 }
 
-.grid h3 {
-  margin: 6rem 0 1.6rem;
+/* A card that turns over: the banner, and what the group is about. */
+.flip {
+  position: relative;
+  aspect-ratio: 1;
+  perspective: 140rem;
+  cursor: pointer;
+}
+
+.faces {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+.flip[data-open] .faces {
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.6rem;
+  background: #1a0f20 url("/images/glow.webp") 8% 40% / 96rem auto;
+  color: #fff;
+  backface-visibility: hidden;
+}
+
+.front img {
+  object-fit: cover;
+}
+
+.back {
+  display: flex;
+  flex-direction: column;
+  padding: 3rem;
+  background-position: 88% 12%;
+  transform: rotateY(180deg);
+}
+
+.grid li:nth-child(even) .back {
+  background-position: 30% 96%;
+}
+
+.back p {
+  margin: 0;
   font-family: var(--f-serif);
-  font-size: 4rem;
-  font-weight: 400;
-  line-height: 1.1;
+  font-size: 2.8rem;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+/* A plus, turned to a cross while the card is over. */
+.turn {
+  position: absolute;
+  right: 1.6rem;
+  bottom: 1.6rem;
+  width: max(4.4rem, 36px);
+  height: max(4.4rem, 36px);
+  border-radius: 50%;
+  background:
+    linear-gradient(#1a1410, #1a1410) center / 36% 1.5px no-repeat,
+    linear-gradient(#1a1410, #1a1410) center / 1.5px 36% no-repeat,
+    #fff;
+  cursor: pointer;
+  transition: rotate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip[data-open] .turn {
+  rotate: 135deg;
+}
+
+.turn:focus-visible {
+  outline: 2px solid #a14a12;
+  outline-offset: 3px;
 }
 
 .next {
   display: flex;
   flex-direction: column;
   margin-top: auto;
-  padding-top: 4rem;
-  font-size: max(1.7rem, 13px);
+  /* Clear of the button. */
+  padding: 1.6rem 4.4rem 0 0;
+  font-size: max(1.5rem, 12px);
   line-height: 1.5;
-  color: var(--txt-desc);
+  color: #f0c9a4;
 }
 
 .next span:first-child {
-  color: var(--fg);
+  color: #fff;
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
 .next:hover span:first-child {
-  color: #d40027;
+  text-decoration-thickness: 2px;
+}
+
+/* No turning: one side fades into the other. */
+@media (prefers-reduced-motion: reduce) {
+  .faces,
+  .flip[data-open] .faces,
+  .back {
+    transform: none;
+    transition: none;
+  }
+
+  .back {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .flip[data-open] .back {
+    opacity: 1;
+  }
+
+  .turn {
+    transition: none;
+  }
 }
 
 /* ---------- the teams, beside a picture ---------- */
@@ -326,6 +421,14 @@
   color: #d40027;
 }
 
+/* Two by two while four would be too small to read on. */
+@media (max-width: 1239px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 4rem;
+  }
+}
+
 @media (max-width: 991px) {
   .title {
     font-size: 4.8rem;
@@ -336,17 +439,11 @@
   }
 
   .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: 5rem;
   }
 
-  .grid li:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
-
   .grid h3 {
-    margin-top: 4rem;
-    font-size: 3.4rem;
+    font-size: 3.2rem;
   }
 
   .teams {
@@ -387,32 +484,35 @@
     gap: 2.8rem;
   }
 
-  /* One under another, ruled off from each other. */
+  /* They slide sideways, off the side of the screen. */
   .grid {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 4rem;
-    border-inline: 0;
-    border-top: 0;
+    display: flex;
+    gap: 1.2rem;
+    margin: 4rem calc(var(--side) * -1) 0;
+    padding: 0 var(--side);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--side);
+    scrollbar-width: none;
   }
 
   .grid li {
-    padding: 2.4rem 0;
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .who,
-  .next {
-    font-size: 1.4rem;
+    flex: 0 0 78%;
+    scroll-snap-align: start;
   }
 
   .grid h3 {
-    margin: 0.8rem 0;
-    font-size: 2.8rem;
+    margin-top: 1.8rem;
+    font-size: 2.6rem;
   }
 
-  .next {
-    padding-top: 1.6rem;
+  .back {
+    padding: 2.4rem;
+  }
+
+  .back p {
+    font-size: 2.2rem;
   }
 
   .teams {
@@ -468,5 +568,19 @@
 
   .call {
     margin-top: 2.8rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .grid li {
+    flex-basis: 86%;
+  }
+
+  .back {
+    padding: 2rem;
+  }
+
+  .back p {
+    font-size: 2rem;
   }
 }
