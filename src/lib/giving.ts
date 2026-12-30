@@ -16,7 +16,7 @@ export const accounts: {
     spoken: "Nigerian naira",
   },
   {
-    name: "The Hope Nation-Project Account",
+    name: "The Hope Nation-Project",
     number: "1306544869",
     currency: "NGN",
     spoken: "Nigerian naira",
