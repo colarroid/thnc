@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import Ink from "@/components/Ink";
 import "./globals.css";
 
@@ -51,6 +53,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <div className="grain" aria-hidden="true" />
         <Ink />
+        {/* Visits and loading speed, in the Vercel dashboard. No cookies. */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
