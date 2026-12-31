@@ -3,6 +3,7 @@ import Belong from "@/components/Belong";
 import ComingUp from "@/components/ComingUp";
 import Footer from "@/components/Footer";
 import Gather from "@/components/Gather";
+import GiveBanner from "@/components/GiveBanner";
 import Hero from "@/components/Hero";
 import Intro from "@/components/Intro";
 
@@ -18,6 +19,7 @@ export default function Home() {
         <Gather />
         <Belong />
         <ComingUp />
+        <GiveBanner />
       </main>
       <Footer />
     </>

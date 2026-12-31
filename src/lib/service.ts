@@ -10,6 +10,12 @@ const special = [
     opens: Date.parse("2026-12-31T20:00:00+01:00"),
     closes: Date.parse("2027-01-01T01:00:00+01:00"),
   },
+  {
+    name: "Church Anniversary",
+    when: "Sunday 10 January at 7:30AM",
+    opens: Date.parse("2027-01-10T07:30:00+01:00"),
+    closes: Date.parse("2027-01-10T12:00:00+01:00"),
+  },
 ];
 
 const MINUTE = 60 * 1000;

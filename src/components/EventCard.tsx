@@ -5,7 +5,7 @@ import {
   departments,
   MONTHS,
   sayDay,
-  sayWhen,
+  sayTime,
   type ChurchEvent,
 } from "@/lib/events";
 import s from "./EventCard.module.css";
@@ -40,7 +40,7 @@ export function EventPicture({
           ];
 
   // The tag, the same on every event: "Sat" over "2 Jan" or, for several
-  // days, "Jan" over "1 – 3". The time is in the line under the picture.
+  // days, "Jan" over "1 – 3". The time is under the title.
   const [month, lastMonth] = months.map((name) => name.slice(0, 3));
   const tag =
     event.start === event.end
@@ -66,8 +66,7 @@ export function EventPicture({
             </p>
           )}
         </div>
-        {/* The line under the picture says it in full. */}
-        <p className={s.tag} aria-hidden="true">
+        <p className={s.tag}>
           <span>{tag[0]}</span> {tag[1]}
         </p>
         {named && !event.image && <span className={s.department}>{name}</span>}
@@ -106,10 +105,16 @@ export default function EventCards({
               {event.title}
             </Link>
           </h3>
-          <p>
-            {sayWhen(event)}
-            {event.tentative && " (to be confirmed)"}
-          </p>
+          {(event.from || event.tentative) && (
+            <p>
+              {[
+                event.from && sayTime(event.from),
+                event.tentative && "To be confirmed",
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            </p>
+          )}
         </li>
       ))}
     </ul>

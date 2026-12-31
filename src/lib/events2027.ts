@@ -42,6 +42,7 @@ export const events2027: ChurchEvent[] = [
     {
       title: "Fasting & Prayers",
       department: "general",
+      from: "19:00",
       image: "/images/events/fasting-and-prayers.webp",
     },
     3,
@@ -61,6 +62,7 @@ export const events2027: ChurchEvent[] = [
     {
       title: "Tikvah Hour",
       department: "women",
+      from: "07:00",
       image: "/images/events/tikvah-hour.webp",
       visit: true,
     },
@@ -74,6 +76,7 @@ export const events2027: ChurchEvent[] = [
   ...on("01-09 02-13 03-13 04-10 05-08 06-12 08-14 09-11 10-09 11-13 12-11", {
     title: "Street Church",
     department: "evangelism",
+    from: "09:00",
     note: "For everyone, led by Evangelism. It follows Power Up.",
     image: "/images/events/street-church.webp",
     visit: true,
@@ -145,8 +148,7 @@ export const events2027: ChurchEvent[] = [
   }),
   ...on("01-10", {
     title: "Church Anniversary",
-    // The normal service time.
-    from: "08:20",
+    from: "07:30",
     until: "12:00",
     place: site.contact.address,
     department: "general",
