@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { currentFor, isOff, site } from "@/lib/site";
 import JoinOnline from "./JoinOnline";
+import SocialIcon from "./SocialIcon";
 import s from "./Menu.module.css";
 
 const BibleScene = dynamic(() => import("./BibleScene"), { ssr: false });
@@ -280,26 +281,22 @@ export default function Menu({ open, onClose, toggleRef, year, ready, eager }: P
         </nav>
 
         <div className={s.contact}>
-          <div className={s.contactItem}>
-            <span className={s.contactLabel}>Join us online</span>
-            <a href={site.live} target="_blank" rel="noopener" className={s.contactLink}>
-              Watch the live stream
-            </a>
-          </div>
-          <div className={s.contactItem}>
-            <span className={s.contactLabel}>Follow us</span>
-            <span className={s.contactRow}>
-              {site.socials.slice(0, 2).map((so) => (
-                <a key={so.label} href={so.href} target="_blank" rel="noopener" className={s.contactLink}>
-                  {so.label}
+          <span id="menu-follow" className={s.contactLabel}>
+            Follow us
+          </span>
+          <ul className={s.socials} aria-labelledby="menu-follow">
+            {site.socials.map(({ label, href }) => (
+              <li key={label}>
+                <a href={href} target="_blank" rel="noopener" aria-label={label}>
+                  <SocialIcon label={label} />
                 </a>
-              ))}
-            </span>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Tablets and phones: the Join Online button (and, on phones,
-            the ©) close the menu, as the header has no room for them. */}
+        {/* Phones: the Join Online button and the © close the menu, as the
+            header has no room for them. */}
         <div className={s.foot}>
           <JoinOnline className={`ink ${s.footBtn}`} timerClassName={s.footTimer} onClick={onClose} />
           <p className={s.footCopy}>

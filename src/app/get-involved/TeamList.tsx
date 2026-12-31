@@ -51,6 +51,13 @@ const photos: Record<string, Photo[] | undefined> = {
       at: "62% 50%",
     },
   ],
+  Outreach: [
+    {
+      src: "/images/connect/outreach.webp",
+      alt: "People from the neighbourhood listening at a Hope Nation outreach on the street",
+      at: "76% 50%",
+    },
+  ],
   Administration: [
     {
       src: "/images/connect/administration.webp",

@@ -34,7 +34,7 @@ export const site = {
     email: "info@thehopenation.church",
     phones: ["(+234) 707 610 3456", "(+234) 707 684 5799"],
     address:
-      "Tripple C. Event Center, 8/9 Commercial Avenue, Sabo, Yaba, Lagos, Nigeria",
+      "Tripple C Event Center, 8/9 Commercial Avenue, Sabo, Yaba, Lagos, Nigeria",
     map: "https://maps.app.goo.gl/wmt1V8WaLYyrikov5",
   },
   menu: [

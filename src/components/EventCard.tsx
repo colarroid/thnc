@@ -5,7 +5,6 @@ import {
   departments,
   MONTHS,
   sayDay,
-  sayTime,
   sayWhen,
   type ChurchEvent,
 } from "@/lib/events";
@@ -40,21 +39,16 @@ export function EventPicture({
             `${last} ${months[1].slice(0, 3)}`,
           ];
 
-  // The tag: the day over the time. Without a time, a flyer has the date
-  // there (several days: the month over them, to keep it narrow); a colour
-  // card says that itself.
-  const [from, to] = [event.start, event.end].map((day) =>
-    sayDay(day).slice(0, 3),
-  );
+  // The tag, the same on every event: "Sat" over "2 Jan" or, for several
+  // days, "Jan" over "1 – 3". The time is in the line under the picture.
   const [month, lastMonth] = months.map((name) => name.slice(0, 3));
-  let day = from === to ? from : `${from} – ${to}`;
-  let time = "";
-  if (event.from) time = sayTime(event.from).replace(/(?=[AP]M)/, " ");
-  else if (event.image && from === to) time = `${first} ${month}`;
-  else if (event.image) {
-    day = month === lastMonth ? month : `${month} – ${lastMonth}`;
-    time = `${first} – ${last}`;
-  }
+  const tag =
+    event.start === event.end
+      ? [sayDay(event.start).slice(0, 3), `${first} ${month}`]
+      : [
+          month === lastMonth ? month : `${month} – ${lastMonth}`,
+          `${first} – ${last}`,
+        ];
 
   return (
     <div
@@ -74,7 +68,7 @@ export function EventPicture({
         </div>
         {/* The line under the picture says it in full. */}
         <p className={s.tag} aria-hidden="true">
-          {time && <span>{day}</span>} {time || day}
+          <span>{tag[0]}</span> {tag[1]}
         </p>
         {named && !event.image && <span className={s.department}>{name}</span>}
       </div>
