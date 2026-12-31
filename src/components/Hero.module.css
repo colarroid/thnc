@@ -504,7 +504,7 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
   width: 9.6rem;
   height: 9.6rem;
   border-style: solid;
-  border-color: color-mix(in srgb, var(--fg) 18%, transparent);
+  border-color: color-mix(in srgb, var(--red) 22%, transparent);
   /* The progress arc traces this one, so it holds still once grown. */
   animation: ringIn 1.3s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
@@ -610,7 +610,7 @@ html[data-nav="away"] .top:not(:has(:focus-visible)) {
 
 .loaderProgress path {
   fill: none;
-  stroke: var(--fg);
+  stroke: var(--red);
   stroke-width: 1.5px;
   vector-effect: non-scaling-stroke;
   stroke-linecap: butt;
