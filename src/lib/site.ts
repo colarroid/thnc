@@ -14,8 +14,9 @@ export function currentFor(href: string, pathname: string) {
 
 export const site = {
   name: "The Hope Nation Church",
-  /** Its address, for Google and for links people share. */
-  url: "https://thehopenation.church",
+  /** Its address, for Google and for links people share. With "www", as in
+      Vercel, which sends the one without it here: never redirect it back. */
+  url: "https://www.thehopenation.church",
   joinOnline: "/watch",
   /** YouTube opens the service here while one is on; otherwise, the channel. */
   live: "https://www.youtube.com/@thehopenationchurch/live",
