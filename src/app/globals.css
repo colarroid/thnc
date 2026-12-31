@@ -199,11 +199,11 @@ button {
   opacity: 0.85;
 }
 
-/* ---------- scroll bar: a thin, quiet line that brightens when used ---------- */
+/* ---------- scroll bar: one colour that shows on both paper and black ---------- */
 /* Chrome, Edge, Safari */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
@@ -211,22 +211,16 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.16);
-  border-radius: 6px;
+  min-height: 48px;
+  background-color: #857a70;
+  border-radius: 10px;
   border: 1px solid transparent;
   background-clip: padding-box;
 }
 
-html:has(main[data-theme="light"])::-webkit-scrollbar-thumb {
-  background-color: rgba(26, 20, 16, 0.3);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.38);
-}
-
+::-webkit-scrollbar-thumb:hover,
 ::-webkit-scrollbar-thumb:active {
-  background-color: var(--red-bright);
+  background-color: #d40027;
 }
 
 ::-webkit-scrollbar-corner,
@@ -235,15 +229,10 @@ html:has(main[data-theme="light"])::-webkit-scrollbar-thumb {
   background: transparent;
 }
 
-/* Firefox (it has no rounded-thumb styling, so: thin, same colours) */
+/* Firefox (it has no rounded-thumb styling, so: the same colour) */
 @supports (-moz-appearance: none) {
   html {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
-  }
-
-  html:has(main[data-theme="light"]) {
-    scrollbar-color: rgba(26, 20, 16, 0.35) transparent;
+    scrollbar-color: #857a70 transparent;
   }
 }
 
