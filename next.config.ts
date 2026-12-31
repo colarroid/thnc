@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
       destination: `${site.url}/:path*`,
       permanent: false,
     },
+    // The church's email stays on this SiteGround server, which had it here.
+    {
+      source: "/webmail/:path*",
+      destination: "https://gtxm1225.siteground.biz/webmail/",
+      permanent: false,
+    },
     // The calendar was a page of its own. (An event's #id is carried over.)
     {
       source: "/events/calendar",
