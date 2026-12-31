@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Ink from "@/components/Ink";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 // The church's serif, served from this site (thehopenation.church won't let
@@ -32,6 +33,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  // Each page is its own original, whichever address it is opened at.
+  alternates: { canonical: "./" },
   title: "The Hope Nation Church",
   description:
     "The Hope Nation Church, Lagos. A home for worship, family, purpose and hope.",

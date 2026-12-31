@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { oldPages } from "./src/lib/oldPages";
 
 const files = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL;
 
@@ -12,6 +13,7 @@ const nextConfig: NextConfig = {
       destination: "/events?view=calendar",
       permanent: false,
     },
+    ...oldPages,
   ],
   images: {
     // 90 for the church's own photographs, filling the screen.
